@@ -12,7 +12,7 @@
    IDEA   年輪：一年一圈，捲動就是時間；橙色實線是今年（第 79 圈）；老照片隨年份出現
    PICTURE 滿版照片＋疊在上面的年輪線稿；捲動時照片收成相框、年輪一圈圈長出來
    COLOUR 白底、林綠 #0e5a32 為主、新芽綠作線、柿橙 #f26a1b 只給 7／9／80 與主要按鈕
-   TYPE   Manrope 200（7ogether 9o、時間）＋ Noto Sans TC
+   TYPE   Manrope 300（7ogether 9o）、200（時間）＋ Noto Sans TC
    LAYOUT 桌機：標題左欄、照片收向右側；手機：標題在上、照片收到下半 */
 
 .nav{position:fixed;inset:0 0 auto;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px;padding:0 max(5vw,16px);padding-top:env(safe-area-inset-top,0px);color:#fff;transition:background .4s,color .4s,box-shadow .4s}
@@ -59,7 +59,7 @@
 .pith.full b{color:var(--ember)}
 .copy{position:absolute;z-index:4;left:max(5vw,16px);top:50%;transform:translateY(-50%);width:var(--cw);color:color-mix(in srgb,#fff calc(100% - var(--a)*100%),var(--title))}
 .kicker{margin:0 0 18px;font-size:15px;opacity:.85}
-h1{margin:0;font:200 clamp(56px,7.2vw,116px)/.95 var(--num);letter-spacing:-.04em;white-space:nowrap}
+h1{margin:0;font:300 clamp(56px,7.2vw,116px)/.95 var(--num);letter-spacing:-.04em;white-space:nowrap}
 .sub{margin:22px 0 0;font:300 clamp(20px,2.1vw,28px)/1.45 var(--sans);letter-spacing:.06em}
 .when{margin:26px 0 0;font-size:16px;line-height:1.7}
 .when b{font:500 clamp(20px,1.8vw,24px) var(--num);margin-right:.4em}
@@ -130,7 +130,8 @@ h1{margin:0;font:200 clamp(56px,7.2vw,116px)/.95 var(--num);letter-spacing:-.04e
 
 /* 地圖：右欄的卡片，捲過流程後放大成滿版，再一個一個拉線標出地點 */
 .mapstage{position:relative;z-index:2;width:100vw;margin-inline:calc(50% - 50vw);pointer-events:none}
-.motion .mapstage{position:sticky;top:0;height:100svh;margin-bottom:-100svh}
+.motion .mapstage{position:sticky;top:0;height:100svh}
+.mapgo .wrap{margin-top:-100svh}
 .mapwin{position:absolute;inset:0;overflow:hidden;background:#fcf8ef;pointer-events:auto}
 .map{position:absolute;left:0;top:0;width:2560px;aspect-ratio:2560/1807;transform-origin:0 0}
 .map>img{position:absolute;inset:0;width:100%;height:100%}
@@ -167,7 +168,7 @@ h1{margin:0;font:200 clamp(56px,7.2vw,116px)/.95 var(--num);letter-spacing:-.04e
 @media (max-width:480px){.tl li{grid-template-columns:4.3em 40px minmax(0,1fr);column-gap:8px}}
 
 /* 這一年：三欄照片，各欄捲動速度不同 */
-.now{padding-top:0}
+.now{padding-top:clamp(56px,7vw,110px)}
 .gal{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr) minmax(0,1fr);gap:clamp(12px,1.6vw,22px);margin-top:clamp(28px,3vw,44px);align-items:start}
 .col{display:grid;gap:clamp(12px,1.6vw,22px)}
 .gal .ph{position:relative;border-radius:22px;margin:0}
@@ -459,7 +460,7 @@ h1{margin:0;font:200 clamp(56px,7.2vw,116px)/.95 var(--num);letter-spacing:-.04e
       if(x.y<=y)cur=x;
     });
     capY.textContent='民國 '+(Math.max(1,y)+BASE)+' 年';
-    capT.textContent=y>=N?'橙色那一圈，是今年。':(cur&&y===cur.y?cur.cap:'');
+    capT.textContent=y<N&&cur&&y===cur.y?cur.cap:'';
   }
   const R=H.rings(document.getElementById('rings'),{n:N,seed:79,onYear:year});
   let intro=H.reduce?1:0;
