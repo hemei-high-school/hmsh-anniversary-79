@@ -23,7 +23,7 @@
 .nav a{text-decoration:none;display:inline-block;padding:10px 0}
 .nav ul a:hover{color:var(--ember)}
 
-.hero{--p:0;--a:0;--b:0;--b2:0;--c:0;--cw:min(40vw,520px);--rw:min(116svh,calc((69vw - var(--cw) - 3vw)*1.84));position:relative}
+.hero{--p:0;--q:0;--a:0;--b:0;--b2:0;--c:0;--cw:min(40vw,520px);--rw:min(116svh,calc((69vw - var(--cw) - 3vw)*1.84));position:relative}
 .motion .hero{height:480svh}
 .stage{position:sticky;top:0;height:100svh;min-height:560px;overflow:hidden;background:var(--paper)}
 .ph{position:absolute;margin:0;overflow:hidden;background:linear-gradient(150deg,#16703f,#08321c 62%,#0f4a2a)}
@@ -34,9 +34,11 @@
 .main::before{content:"";position:absolute;inset:0;z-index:1;background:#08321c;opacity:calc(var(--a)*.86)}
 .main::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(4,26,14,.9),rgba(4,26,14,.72) 38%,rgba(4,26,14,.3) 68%,rgba(4,26,14,.15));opacity:calc(1 - var(--a))}
 .slot{position:absolute;z-index:3;border-radius:22px;overflow:hidden;background:#d9d2c3;box-shadow:0 30px 60px -30px rgba(8,50,28,.45)}
-.p2{width:min(25vw,360px);aspect-ratio:3/2;left:max(44vw,calc(5vw + var(--cw) + 28px));bottom:7svh;transform:translateY(calc((1 - var(--b))*80svh))}
-.p3{width:min(18vw,260px);aspect-ratio:4/3;right:3vw;top:8svh;opacity:0;transform:translateY(60px);transition:opacity .9s var(--ease),transform 1.2s var(--ease)}
-.p3.has{opacity:1;transform:none}
+.p2{--w:min(25vw,360px);width:var(--w);aspect-ratio:3/2;left:max(44vw,calc(5vw + var(--cw) + 28px));top:calc(9svh + (1 - var(--q))*(83svh - var(--w)/1.5));transform:translate(calc(var(--q)*-1.5vw),calc((1 - var(--b))*80svh))}
+.p3{--w:min(18vw,260px);width:var(--w);aspect-ratio:4/3;right:3vw;top:calc(9svh + var(--q)*(83svh - var(--w)*.75));opacity:0;translate:0 60px;transition:opacity .9s var(--ease),translate 1.2s var(--ease)}
+.p3.has{opacity:1;translate:0 0}
+.slot img{transform:translateY(calc((var(--q) - .5)*-9%)) scale(1.14)}
+.p3 img{transform:translateY(calc((var(--q) - .5)*9%)) scale(1.14)}
 .era{inset:0;opacity:0;transform:translateY(12%) scale(1.06);transition:opacity .9s var(--ease),transform 1.2s var(--ease)}
 .era.on{opacity:1;transform:none}
 .era.past{transform:translateY(-6%) scale(.98)}
@@ -48,10 +50,10 @@
 .ring{fill:none;stroke:var(--rc);stroke-width:.8;vector-effect:non-scaling-stroke}
 .ring.r10{stroke-width:1.5}
 .ring.rnow{stroke:var(--ember);stroke-width:2.8}
-.core{fill:#08321c;stroke:var(--rc);stroke-width:1;vector-effect:non-scaling-stroke}
+.core{fill:#08321c;stroke:var(--rc);stroke-width:1;vector-effect:non-scaling-stroke;opacity:calc((var(--a) - .8)*5)}
 .bark{fill:var(--rc);fill-opacity:.16;stroke:var(--rc);stroke-width:1.2;vector-effect:non-scaling-stroke;opacity:0}
 .crack{fill:none;stroke:var(--rc);stroke-width:1;stroke-linejoin:round;vector-effect:non-scaling-stroke;opacity:0}
-.pith{z-index:3;width:calc(var(--rw)*.12);aspect-ratio:1;transform:translate(-50%,-50%);display:grid;place-content:center;justify-items:center;color:#fff;pointer-events:none;text-align:center}
+.pith{z-index:3;width:calc(var(--rw)*.12);aspect-ratio:1;transform:translate(-50%,-50%) scale(calc(.9 + var(--a)*.1));opacity:calc((var(--a) - .9)*10);display:grid;place-content:center;justify-items:center;color:#fff;pointer-events:none;text-align:center}
 .pith b{font:200 calc(var(--rw)*.046)/1 var(--num);letter-spacing:-.03em;transition:color .5s}
 .pith small{font-size:max(11px,calc(var(--rw)*.014));opacity:.8;margin-top:2px}
 .pith.full b{color:var(--ember)}
@@ -63,7 +65,8 @@ h1{margin:0;font:200 clamp(56px,7.2vw,116px)/.95 var(--num);letter-spacing:-.04e
 .when b{font:500 clamp(20px,1.8vw,24px) var(--num);margin-right:.4em}
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
 .capt{position:absolute;z-index:4;left:max(5vw,16px);bottom:8svh;margin:0;width:var(--cw);max-width:22em;font-size:15px;color:var(--soft);padding-top:14px;border-top:1px solid var(--line);opacity:var(--a);transform:translateY(calc((1 - var(--a))*16px))}
-.capt b{display:block;font:200 30px/1.1 var(--num);color:var(--title);margin-bottom:4px}
+.capt b{display:block;font:200 30px/1.1 var(--num);color:var(--title)}
+.capt span:not(:empty){display:block;margin-top:4px}
 .cue{position:absolute;z-index:4;left:50%;bottom:20px;transform:translateX(-50%);display:grid;justify-items:center;gap:8px;font-size:13px;color:#fff;opacity:calc(1 - var(--a)*4)}
 .cue i{display:block;width:1px;height:42px;background:linear-gradient(#fff,transparent);transform-origin:top;animation:cue 2.2s var(--ease) infinite}
 @keyframes cue{0%{transform:scaleY(0)}60%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
@@ -76,8 +79,8 @@ h1{margin:0;font:200 clamp(56px,7.2vw,116px)/.95 var(--num);letter-spacing:-.04e
   .hero{--rw:min(96vw,62svh)}
   .rings,.pith{left:50%;top:77svh}
   .pith small{display:none}
-  .p2{width:50vw;left:auto;right:4vw;bottom:auto;top:50svh}
-  .p3{width:38vw;right:auto;left:4vw;top:52svh}
+  .p2{--w:50vw;left:auto;right:4vw;top:calc(52svh - var(--q)*4svh)}
+  .p3{--w:38vw;right:auto;left:4vw;top:calc(50svh + var(--q)*6svh)}
   .era figcaption{left:8px;bottom:8px;font-size:12px;padding:3px 9px}
   .era.empty::before{display:none}
   .capt{display:none}
@@ -87,7 +90,8 @@ h1{margin:0;font:200 clamp(56px,7.2vw,116px)/.95 var(--num);letter-spacing:-.04e
 @supports not (color:color-mix(in srgb,red 50%,blue)){.copy{color:#fff}.rings{--rc:#cfe8c0}.main{clip-path:none}.slot,.capt{display:none}}
 
 /* 流程 */
-.flow .wrap{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:clamp(32px,5vw,88px);align-items:start}
+.flow{padding-bottom:0}
+.flow .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(32px,5vw,88px);align-items:start}
 .flow header{grid-column:1/-1}
 .legend{display:flex;flex-wrap:wrap;gap:8px 24px;list-style:none;padding:0;margin:22px 0 0;font-size:15px;color:var(--soft)}
 .legend i{display:inline-block;width:26px;height:1.5px;vertical-align:middle;margin-right:10px;background:var(--forest)}
@@ -105,19 +109,61 @@ h1{margin:0;font:200 clamp(56px,7.2vw,116px)/.95 var(--num);letter-spacing:-.04e
 .rail::before,.tl li.o .rail::after{content:"";position:absolute;left:12px;top:0;bottom:-38px;width:1.5px;background:var(--forest);transform-origin:top}
 .tl li.o .rail::after{left:30px;background:var(--ember)}
 .tl li:first-child .rail::before,.tl li.br .rail::after{top:15px}
-.tl li:last-child .rail::before,.tl li:last-child .rail::after{bottom:-10px;mask:linear-gradient(#000 40%,transparent);-webkit-mask:linear-gradient(#000 40%,transparent)}
+.tl li.end{padding-bottom:0}
+.tl li.end .rail::before{bottom:auto;height:15px}
+.tl li.end h3{color:var(--forest)}
 .rail i{position:absolute;top:9px;left:7px;width:12px;height:12px;border-radius:50%;background:var(--paper);border:1.5px solid var(--forest);z-index:1}
 .tl li.o .rail i{left:25px;border-color:var(--ember)}
 .rail svg{position:absolute;left:0;top:-31px;width:44px;height:44px;overflow:visible;fill:none;stroke:var(--ember);stroke-width:1.5}
-.js .rail::before,.js .tl li.o .rail::after{transform:scaleY(0);transition:transform 1.3s var(--ease) calc(var(--i,0)*90ms + .2s)}
-.js .tl li.in .rail::before,.js .tl li.in.o .rail::after{transform:none}
-.where{position:sticky;top:96px;background:var(--mist);border-radius:28px;padding:clamp(24px,2.6vw,36px)}
-.where h3{margin-bottom:10px}
-.where dl{margin:0}
-.where div{padding:14px 0;border-top:1px solid var(--line)}
-.where dt{font-weight:500}
-.where dd{margin:2px 0 0;color:var(--soft);font-size:15px}
-@media (max-width:860px){.flow .wrap{grid-template-columns:minmax(0,1fr)}.where{position:static}}
+.rail svg path{stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--f,1))}
+/* 線隨捲動往下畫：--f 是這一列畫到哪（0–1），由腳本依位置計算 */
+.motion .tl li{--f:0}
+.motion .rail::before,.motion .tl li.o .rail::after{transform:scaleY(var(--f))}
+.motion .tl li.br .rail::after,.motion .tl li.end .rail::before{transform:scaleY(clamp(0,calc(var(--f)*3 - 1),1))}
+.rail i{transition:background .4s,transform .4s var(--ease)}
+.motion .tl li .rail i{transform:scale(.6)}
+.motion .tl li.lit .rail i{transform:none;background:var(--forest)}
+.motion .tl li.o.lit .rail i,.motion .tl li.end.lit .rail i{background:var(--ember)}
+.motion .tl li.end.lit .rail i{background:var(--forest);box-shadow:0 0 0 5px color-mix(in srgb,var(--forest) 18%,transparent)}
+.flow .wrap{position:relative;z-index:1}
+.mapslot{position:sticky;top:96px;height:min(calc(100svh - 150px),640px)}
+
+/* 地圖：右欄的卡片，捲過流程後放大成滿版，再一個一個拉線標出地點 */
+.mapstage{position:relative;z-index:2;width:100vw;margin-inline:calc(50% - 50vw);pointer-events:none}
+.motion .mapstage{position:sticky;top:0;height:100svh;margin-bottom:-100svh}
+.mapwin{position:absolute;inset:0;overflow:hidden;background:#fcf8ef;pointer-events:auto}
+.map{position:absolute;left:0;top:0;width:2560px;aspect-ratio:2560/1807;transform-origin:0 0}
+.map>img{position:absolute;inset:0;width:100%;height:100%}
+.map::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 60px 30px #fcf8ef;pointer-events:none}
+.map svg{position:absolute;inset:0;width:100%;height:100%;z-index:1;overflow:visible}
+.ld{fill:none;stroke:var(--forest);stroke-width:1.6;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .8s var(--ease)}
+.pin{fill:var(--forest);stroke:#fff;stroke-width:3;vector-effect:non-scaling-stroke;transform-box:fill-box;transform-origin:center;transform:scale(0);transition:transform .5s var(--ease)}
+.halo{fill:var(--forest);opacity:0;transform-box:fill-box;transform-origin:center}
+.k-o .ld{stroke:var(--ember)}.k-o .pin,.k-o .halo{fill:var(--ember)}
+.mk.on .ld{stroke-dashoffset:0;transition-delay:.25s}
+.mk.on .pin{transform:none}
+.mk.on .halo{animation:halo 2.4s var(--ease) .3s infinite}
+@keyframes halo{0%{opacity:.35;transform:scale(1)}100%{opacity:0;transform:scale(3.2)}}
+.lab{position:absolute;z-index:2;left:var(--x);top:var(--y);width:max-content;max-width:min(260px,62vw);padding:11px 16px 12px;border-radius:16px;background:rgba(255,255,255,.95);box-shadow:0 18px 40px -22px rgba(8,50,28,.5);color:#16251c;font-size:14px;line-height:1.5;opacity:0;translate:0 -50%;transform:translateY(10px);transition:opacity .6s var(--ease),transform .8s var(--ease)}
+.lab.l{translate:-100% -50%}
+.mk.on+.lab,.lab.on{opacity:1;transform:none;transition-delay:.7s}
+.lab b{display:block;font-size:16px;font-weight:500;color:#0e5a32}
+.lab.o b{color:#c24f0b}
+.lab time{font:500 14px var(--num);color:#0e5a32;margin-right:.5em}
+.lab.o time{color:#c24f0b}
+.lab span{display:block}
+.maphead{position:absolute;z-index:3;left:max(5vw,16px);top:88px;max-width:24em;opacity:0;transform:translateY(12px);transition:opacity .6s var(--ease),transform .8s var(--ease)}
+.maphead.on{opacity:1;transform:none}
+.maphead h3{margin:0;font-size:clamp(20px,1.8vw,26px);color:#0e5a32}
+.maphead p{margin:4px 0 0;font-size:15px;color:#4a5a50}
+.mapspace{height:240svh}
+@media (max-width:860px){.flow .wrap{grid-template-columns:minmax(0,1fr)}.mapslot{display:none}.mapspace{height:300svh}.maphead{top:76px}.lab{font-size:13px;padding:9px 12px}.lab b{font-size:15px}}
+/* 不要動態：地圖放在流程下方，地點全部直接顯示 */
+.flow:not(.mapgo){display:flex;flex-direction:column}
+.flow:not(.mapgo) .mapstage{order:2;margin-top:48px;overflow-x:auto;pointer-events:auto}
+.flow:not(.mapgo) .mapwin{position:relative;width:max(100%,900px);aspect-ratio:2560/1807}
+.flow:not(.mapgo) .map{width:100%}
+.flow:not(.mapgo) .mapspace,.flow:not(.mapgo) .maphead{display:none}
 @media (max-width:480px){.tl li{grid-template-columns:4.3em 40px minmax(0,1fr);column-gap:8px}}
 
 /* 這一年：三欄照片，各欄捲動速度不同 */
@@ -210,17 +256,35 @@ h1{margin:0;font:200 clamp(56px,7.2vw,116px)/.95 var(--num);letter-spacing:-.04e
         <a class="btn ghost" href="#call">特刊徵稿</a>
       </div>
     </div>
-    <p class="capt" aria-live="off"><b id="capY">第 1 年</b><span id="capT">一年長一圈。</span></p>
+    <p class="capt" aria-live="off"><b id="capY">民國 37 年</b><span id="capT"></span></p>
     <div class="cue" aria-hidden="true"><span>往下捲動，走過 79 年</span><i></i></div>
   </div>
 </header>
 
 <main>
 <section class="band flow" id="flow">
+  <div class="mapstage" id="mapstage">
+    <div class="mapwin">
+      <div class="map" id="map">
+        <img src="img/map.jpg" alt="和美高中校園鳥瞰地圖" width="2560" height="1807" loading="lazy">
+        <svg viewBox="0 0 2560 1807" aria-hidden="true">
+          <g class="mk"><path class="ld" pathLength="1" d="M898 1650L660 1590L590 1590"/><circle class="halo" cx="898" cy="1650" r="15"/><circle class="pin" cx="898" cy="1650" r="15"/></g>
+          <g class="mk"><path class="ld" pathLength="1" d="M2029 680L2110 330L2170 330"/><circle class="halo" cx="2029" cy="680" r="15"/><circle class="pin" cx="2029" cy="680" r="15"/></g>
+          <g class="mk"><path class="ld" pathLength="1" d="M937 1004L770 380L700 380"/><circle class="halo" cx="937" cy="1004" r="15"/><circle class="pin" cx="937" cy="1004" r="15"/></g>
+          <g class="mk k-o"><path class="ld" pathLength="1" d="M1182 1327L1400 1600L1470 1600"/><circle class="halo" cx="1182" cy="1327" r="15"/><circle class="pin" cx="1182" cy="1327" r="15"/></g>
+        </svg>
+        <p class="lab l" style="--x:calc(23.05% + -14px);--y:87.99%"><b>西園路 1 號大門</b><span>當天所有人員統一由此進出</span></p>
+        <p class="lab" style="--x:calc(84.77% + 14px);--y:18.26%"><b>活動中心</b><span><time>09:00</time>開幕典禮及頒獎</span></p>
+        <p class="lab l" style="--x:calc(27.34% + -14px);--y:21.03%"><b>內集合場</b><span><time>09:00</time>園遊會開賣</span></p>
+        <p class="lab o" style="--x:calc(57.42% + 14px);--y:88.54%"><b>圖資大樓 2F 自學書坊</b><span><time>10:20</time>校友暨退休教師回娘家</span><span><time>11:00</time>會務報告</span><span><time>11:30</time>溫馨餐敘</span></p>
+      </div>
+    </div>
+    <div class="maphead"><h3>當天地點</h3><p>所有人員統一由西園路 1 號大門進出。</p></div>
+  </div>
   <div class="wrap">
     <header data-stagger>
-      <h2 data-r>12 月 19 日，當天這樣走</h2>
-      <p class="lede" data-r>上午 8:45 開場。全校的園遊會一路進行，校友與退休老師在 10:20 回到學校，兩條線在這裡交會。</p>
+      <h2 data-r>79 週年校慶流程</h2>
+      <p class="lede" data-r>8:45 開場，10:20 校友回娘家。</p>
       <ul class="legend" data-r><li><i></i>校慶園遊會</li><li><i class="o"></i>校友暨退休教師回娘家</li></ul>
     </header>
 
@@ -229,7 +293,7 @@ h1{margin:0;font:200 clamp(56px,7.2vw,116px)/.95 var(--num);letter-spacing:-.04e
         <div><h3>表演時間</h3><p>開幕前的暖場演出</p></div></li>
       <li data-r><time><b>09:00</b><small>至 10:00</small></time><span class="rail"><i></i></span>
         <div><h3>開幕典禮及頒獎</h3><p>活動中心</p><h3>園遊會開賣</h3><p>內集合場</p></div></li>
-      <li class="o br" data-r><time><b>10:20</b><small>至 13:00</small></time><span class="rail"><svg aria-hidden="true"><path d="M12 0C12 26 30 18 30 40"/></svg><i></i></span>
+      <li class="o br" data-r><time><b>10:20</b><small>至 13:00</small></time><span class="rail"><svg aria-hidden="true"><path pathLength="1" d="M12 0C12 26 30 18 30 40"/></svg><i></i></span>
         <div><h3>校友暨退休教師回娘家</h3><p>圖資大樓 2F 自學書坊</p></div></li>
       <li class="o" data-r><time><b>10:30</b><small>至 11:00</small></time><span class="rail"><i></i></span>
         <div><h3>報到</h3><p>現場有古箏演奏</p></div></li>
@@ -237,18 +301,13 @@ h1{margin:0;font:200 clamp(56px,7.2vw,116px)/.95 var(--num);letter-spacing:-.04e
         <div><h3>校友會及基金會會務報告</h3><p>圖資大樓 2F 自學書坊</p></div></li>
       <li class="o" data-r><time><b>11:30</b><small>起</small></time><span class="rail"><i></i></span>
         <div><h3>溫馨餐敘</h3><p>和老同學、老同事一起吃頓飯</p></div></li>
+      <li class="end" data-r><time><b>13:00</b></time><span class="rail"><svg aria-hidden="true"><path pathLength="1" d="M30 0C30 22 12 14 12 40"/></svg><i></i></span>
+        <div><h3>活動結束</h3></div></li>
     </ol>
 
-    <aside class="where" data-r>
-      <h3>地點一覽</h3>
-      <dl>
-        <div><dt>西園路 1 號大門</dt><dd>當天所有人員統一由此進出</dd></div>
-        <div><dt>活動中心</dt><dd>開幕典禮及頒獎</dd></div>
-        <div><dt>內集合場</dt><dd>園遊會攤位</dd></div>
-        <div><dt>圖資大樓 2F 自學書坊</dt><dd>校友暨退休教師回娘家、會務報告、餐敘</dd></div>
-      </dl>
-    </aside>
+    <div class="mapslot" id="mapslot" aria-hidden="true"></div>
   </div>
+  <div class="mapspace" id="mapspace"></div>
 </section>
 
 <section class="band now" aria-labelledby="now-h">
@@ -400,7 +459,7 @@ h1{margin:0;font:200 clamp(56px,7.2vw,116px)/.95 var(--num);letter-spacing:-.04e
       if(x.y<=y)cur=x;
     });
     capY.textContent='民國 '+(Math.max(1,y)+BASE)+' 年';
-    capT.textContent=y>=N?'一年長一圈。橙色那一圈，是今年。':(cur&&y===cur.y&&cur.cap?cur.cap:'一年長一圈。');
+    capT.textContent=y>=N?'橙色那一圈，是今年。':(cur&&y===cur.y?cur.cap:'');
   }
   const R=H.rings(document.getElementById('rings'),{n:N,seed:79,onYear:year});
   let intro=H.reduce?1:0;
@@ -409,9 +468,9 @@ h1{margin:0;font:200 clamp(56px,7.2vw,116px)/.95 var(--num);letter-spacing:-.04e
     const box=hero.getBoundingClientRect();
     let p=0;
     if(!H.reduce){const tot=hero.offsetHeight-innerHeight;p=tot>0?clamp(-box.top/tot):0}
-    const a=ease(seg(p,.02,.16)), b=ease(seg(p,.1,.22)), b2=ease(seg(p,.14,.28)), c=ease(seg(p,.9,.98));
+    const q=ease(seg(p,.12,.92)), a=ease(seg(p,.02,.16)), b=ease(seg(p,.1,.22)), b2=ease(seg(p,.14,.28)), c=ease(seg(p,.9,.98));
     const s=hero.style;
-    s.setProperty('--p',p.toFixed(4)); s.setProperty('--a',a.toFixed(4));
+    s.setProperty('--p',p.toFixed(4)); s.setProperty('--q',q.toFixed(4)); s.setProperty('--a',a.toFixed(4));
     s.setProperty('--b',b.toFixed(4)); s.setProperty('--b2',b2.toFixed(4)); s.setProperty('--c',c.toFixed(4));
     R.set(H.reduce?N:intro+toYear(TOTAL*seg(p,.12,.9))-1);
     nav.classList.toggle('solid',a>.6||box.bottom<innerHeight*.5);
@@ -424,6 +483,50 @@ h1{margin:0;font:200 clamp(56px,7.2vw,116px)/.95 var(--num);letter-spacing:-.04e
   }
   H.onScroll(tick); tick();
   requestAnimationFrame(()=>document.querySelectorAll('.copy [data-r]').forEach(e=>e.classList.add('in')));
+}
+/* 流程與地圖 */
+{
+  const H=window.HM, clamp=H.clamp, seg=(p,a,b)=>clamp((p-a)/(b-a)), ease=t=>1-Math.pow(1-t,3);
+  const flow=document.getElementById('flow'), st=document.getElementById('mapstage'), win=st.querySelector('.mapwin');
+  const map=document.getElementById('map'), slot=document.getElementById('mapslot'), sp=document.getElementById('mapspace'), head=st.querySelector('.maphead');
+  const marks=[...map.querySelectorAll('.mk')], labs=[...map.querySelectorAll('.lab')], tls=[...document.querySelectorAll('.tl li')];
+  const dots=marks.map(g=>{const c=g.querySelector('.pin');return [c.cx.baseVal.value/2560,c.cy.baseVal.value/1807]});
+  const LAB0=.48, LABSTEP=.11;   // 地圖滿版後，每個地點出現的捲動進度
+  if(H.reduce){marks.concat(labs).forEach(e=>e.classList.add('on'))}
+  else{
+    flow.classList.add('mapgo');
+    const tick=()=>{
+      const vw=innerWidth, vh=innerHeight;
+      /* 流程線：每一列畫到哪，看它離視窗 62% 高度多遠 */
+      tls.forEach(li=>{const r=li.getBoundingClientRect(),f=clamp((vh*.62-r.top)/Math.max(r.height,1));
+        li.style.setProperty('--f',f.toFixed(3)); li.classList.toggle('lit',f>.04)});
+
+      const sr=sp.getBoundingClientRect(), q=clamp((vh-sr.top)/sr.height), m=ease(seg(q,.2,.45));
+      const mh=vh*1.02, mw=mh*2560/1807; map.style.width=mw+'px';
+      const stR=st.getBoundingClientRect(), side=getComputedStyle(slot).display!=='none';
+      let c;
+      if(side){const r=slot.getBoundingClientRect();c={l:r.left,t:Math.max(r.top-stR.top,96),w:r.width,h:r.height}}
+      else c={l:vw*.06,t:vh*.28,w:vw*.88,h:vh*.44};
+      const L=c.l*(1-m), T=c.t*(1-m), W=c.w+(vw-c.w)*m, Hh=c.h+(vh-c.h)*m;
+      win.style.clipPath=`inset(${T}px ${vw-L-W}px ${vh-T-Hh}px ${L}px round ${28*(1-m)}px)`;
+      win.style.opacity=side?1:clamp(m*5);
+
+      /* 地點依序出現；地圖比畫面寬（手機）時，跟著目前的地點平移 */
+      const k=(q-LAB0)/LABSTEP;
+      marks.forEach((g,i)=>{const on=k>=i;g.classList.toggle('on',on);labs[i].classList.toggle('on',on)});
+      head.classList.toggle('on',q>LAB0-.04&&(side||k<.2));
+      const focus=i=>{const l=labs[i],lx=parseFloat(getComputedStyle(l).left)/mw,lw=l.offsetWidth/mw;
+        return (dots[i][0]+(l.classList.contains('l')?lx-lw:lx+lw))/2};
+      let fx=.5;
+      if(mw>vw){const n=marks.length-1,a=Math.min(n,Math.max(0,Math.floor(k))),b=Math.min(n,a+1),t=ease(clamp((k-a-.3)/.5));
+        fx=focus(a)+(focus(b)-focus(a))*(k<0?0:t)}
+      const s=c.h/mh+(1-c.h/mh)*m, FX=.56+(fx-.56)*m, FY=.56-.06*m;
+      let tx=L+W/2-FX*mw*s, ty=T+Hh/2-FY*mh*s;
+      if(mw*s>W)tx=Math.min(L,Math.max(L+W-mw*s,tx));
+      map.style.transform=`translate(${tx.toFixed(1)}px,${ty.toFixed(1)}px) scale(${s.toFixed(4)})`;
+    };
+    H.onScroll(tick); tick();
+  }
 }
 </script>
 </body>
