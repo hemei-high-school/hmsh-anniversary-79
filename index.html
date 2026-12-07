@@ -69,9 +69,11 @@ h1{margin:0;font:300 clamp(56px,7.2vw,116px)/.95 var(--num);letter-spacing:-.04e
 .copy .cta .btn{min-height:58px;padding:0 30px;font-size:18px;font-weight:600;letter-spacing:.04em;box-shadow:0 10px 26px -12px rgba(0,0,0,.55)}
 .copy .cta .btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s var(--ease)}
 .copy .cta .btn:hover svg{transform:translateY(3px)}
-.copy .cta .btn.alt:hover{background:#ff8a45;box-shadow:0 16px 32px -12px rgba(242,106,27,.75)}
+/* 首屏兩顆按鈕：滑到哪顆，哪顆就是橘色實心，另一顆變成外框；沒滑過時「看流程」是主按鈕 */
+.copy .cta .btn{transition:transform .45s var(--ease),background .3s,color .3s,box-shadow .3s}
 .copy .cta .btn.ghost{box-shadow:inset 0 0 0 2px currentColor}
-.copy .cta .btn.ghost:hover{background:#fff;color:var(--forest-f);box-shadow:inset 0 0 0 2px #fff,0 16px 32px -12px rgba(0,0,0,.5)}
+.copy .cta .btn:is(:hover,:focus-visible){background:var(--ember);color:#1d0e04;box-shadow:inset 0 0 0 2px var(--ember),0 16px 32px -12px rgba(242,106,27,.75)}
+.copy .cta:has(.ghost:is(:hover,:focus-visible)) .btn.alt{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
 .capt{position:absolute;z-index:4;left:max(5vw,16px);bottom:8svh;margin:0;width:var(--cw);max-width:22em;font-size:15px;color:var(--soft);padding-top:14px;border-top:1px solid var(--line);opacity:var(--a);transform:translateY(calc((1 - var(--a))*16px))}
 .capt b{display:block;font:200 30px/1.1 var(--num);color:var(--title)}
 .capt span:not(:empty){display:block;margin-top:4px}
@@ -242,6 +244,8 @@ h1{margin:0;font:300 clamp(56px,7.2vw,116px)/.95 var(--num);letter-spacing:-.04e
 @media (max-width:600px){.cl-a img,.cl-a span{display:none}.cl-a,.cl-a .btn{width:100%;justify-content:center}}
 
 /* 須知 */
+/* 須知：淺綠底，跟上面的流程、下面的「這一年」分開，表示它還屬於 79 週年當天 */
+.info{background:var(--mist)}
 .notes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,4vw,56px) clamp(28px,5vw,80px);margin-top:clamp(36px,4vw,56px)}
 .note{display:grid;grid-template-columns:44px minmax(0,1fr);gap:18px;align-items:start}
 .note .ic{width:40px;height:40px;color:var(--forest)}
@@ -304,7 +308,7 @@ h1{margin:0;font:300 clamp(56px,7.2vw,116px)/.95 var(--num);letter-spacing:-.04e
       <p class="sub" data-r data-manual>聚力攜手 79 載，和美躍進 80 采</p>
       <p class="when" data-r data-manual><b>115.12.19</b>星期六<br><span class="t">8:45</span>開幕典禮<br><span class="t">10:20</span>校慶園遊會、校友暨退休教師回娘家</p>
       <div class="cta" data-r data-manual>
-        <a class="btn alt" href="#flow">看當天流程<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+        <a class="btn alt" href="#flow">看 79 週年校慶流程<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
         <a class="btn ghost" href="#call">特刊徵稿<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
       </div>
     </div>
@@ -362,7 +366,7 @@ h1{margin:0;font:300 clamp(56px,7.2vw,116px)/.95 var(--num);letter-spacing:-.04e
   <div class="mapspace" id="mapspace"></div>
 </section>
 
-<section class="band" id="info">
+<section class="band info" id="info">
   <div class="wrap">
     <h2 data-r>到校前請留意</h2>
     <div class="notes" data-stagger>
