@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="assets/base.css">
 <style>
 /* VOICE  occasion：校慶，溫暖但收斂，留白多、線條細
-   IDEA   年輪：79 道細線是走過的年，第 80 道橙線正在長；環保不畫葉子，改說「生長」
+   IDEA   年輪：一年一圈，捲動就是時間；橙色實線是今年（第 79 圈）；老照片隨年份出現
    PICTURE 滿版照片＋疊在上面的年輪線稿；捲動時照片收成相框、年輪一圈圈長出來
    COLOUR 白底、林綠 #0e5a32 為主、新芽綠作線、柿橙 #f26a1b 只給 7／9／80 與主要按鈕
    TYPE   Manrope 200（7ogether 9o、時間）＋ Noto Sans TC
@@ -24,7 +24,7 @@
 .nav ul a:hover{color:var(--ember)}
 
 .hero{--p:0;--a:0;--b:0;--b2:0;--c:0;--cw:min(40vw,520px);--rw:min(116svh,calc((69vw - var(--cw) - 3vw)*1.84));position:relative}
-.motion .hero{height:290svh}
+.motion .hero{height:480svh}
 .stage{position:sticky;top:0;height:100svh;min-height:560px;overflow:hidden;background:var(--paper)}
 .ph{position:absolute;margin:0;overflow:hidden;background:linear-gradient(150deg,#16703f,#08321c 62%,#0f4a2a)}
 .ph img{width:100%;height:100%;object-fit:cover}
@@ -32,15 +32,21 @@
 .main{inset:0;z-index:1;clip-path:inset(calc(var(--a)*12svh) calc(var(--a)*5vw) calc(var(--a)*12svh) calc(var(--a)*47vw) round calc(var(--a)*28px))}
 .main img{transform:scale(calc(1.12 - var(--a)*.12))}
 .main::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(4,26,14,.84),rgba(4,26,14,.42) 52%,rgba(4,26,14,.12));opacity:calc(1 - var(--a))}
-.p2,.p3{z-index:3;border-radius:22px;box-shadow:0 30px 60px -30px rgba(8,50,28,.45)}
-.p2{width:min(21vw,300px);aspect-ratio:4/5;left:max(44vw,calc(5vw + var(--cw) + 28px));bottom:7svh;transform:translateY(calc((1 - var(--b))*80svh));background:linear-gradient(160deg,#9fd25a,#4f9a3c)}
-.p3{width:min(15vw,220px);aspect-ratio:1;right:3vw;top:8svh;transform:translateY(calc((1 - var(--b2))*105svh));background:linear-gradient(160deg,#ffb27e,#f26a1b)}
+.slot{position:absolute;z-index:3;border-radius:22px;overflow:hidden;background:#d9d2c3;box-shadow:0 30px 60px -30px rgba(8,50,28,.45)}
+.p2{width:min(21vw,300px);aspect-ratio:4/5;left:max(44vw,calc(5vw + var(--cw) + 28px));bottom:7svh;transform:translateY(calc((1 - var(--b))*80svh))}
+.p3{width:min(15vw,220px);aspect-ratio:1;right:3vw;top:8svh;opacity:0;transform:translateY(60px);transition:opacity .9s var(--ease),transform 1.2s var(--ease)}
+.p3.has{opacity:1;transform:none}
+.era{inset:0;opacity:0;transform:translateY(12%) scale(1.06);transition:opacity .9s var(--ease),transform 1.2s var(--ease)}
+.era.on{opacity:1;transform:none}
+.era.past{transform:translateY(-6%) scale(.98)}
+.era.empty::before{top:12px;bottom:auto}
+.era figcaption{position:absolute;left:12px;bottom:12px;z-index:3;padding:5px 12px;border-radius:999px;background:rgba(8,32,20,.74);color:#fff;font:500 13px/1.3 var(--sans);white-space:nowrap}
 .rings,.pith{position:absolute;z-index:2;left:74vw;top:50%}
 .rings{width:var(--rw);aspect-ratio:1;transform:translate(-50%,-50%) rotate(calc(var(--p)*24deg));pointer-events:none;overflow:visible;will-change:transform}
 .rings{--rc:color-mix(in srgb,#fff calc(100% - var(--a)*100%),var(--ringc))}
 .ring{fill:none;stroke:var(--rc);stroke-width:.8;vector-effect:non-scaling-stroke}
 .ring.r10{stroke-width:1.5}
-.ring.r80{stroke:var(--ember);stroke-width:2;stroke-dasharray:5 6}
+.ring.rnow{stroke:var(--ember);stroke-width:2.8}
 .core{fill:#08321c;stroke:var(--rc);stroke-width:1;vector-effect:non-scaling-stroke}
 .bark{fill:var(--rc);fill-opacity:.16;stroke:var(--rc);stroke-width:1.2;vector-effect:non-scaling-stroke;opacity:0}
 .crack{fill:none;stroke:var(--rc);stroke-width:1;stroke-linejoin:round;vector-effect:non-scaling-stroke;opacity:0}
@@ -55,8 +61,8 @@ h1{margin:0;font:200 clamp(56px,7.2vw,116px)/.95 var(--num);letter-spacing:-.04e
 .when{margin:26px 0 0;font-size:16px;line-height:1.7}
 .when b{font:500 clamp(20px,1.8vw,24px) var(--num);margin-right:.4em}
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
-.capt{position:absolute;z-index:4;left:max(5vw,16px);bottom:8svh;margin:0;width:var(--cw);max-width:22em;font-size:15px;color:var(--soft);padding-top:14px;border-top:1px solid var(--line);opacity:var(--c);transform:translateY(calc((1 - var(--c))*16px))}
-.capt b{color:var(--ember-t);font-weight:500}
+.capt{position:absolute;z-index:4;left:max(5vw,16px);bottom:8svh;margin:0;width:var(--cw);max-width:22em;font-size:15px;color:var(--soft);padding-top:14px;border-top:1px solid var(--line);opacity:var(--a);transform:translateY(calc((1 - var(--a))*16px))}
+.capt b{display:block;font:200 30px/1.1 var(--num);color:var(--title);margin-bottom:4px}
 .cue{position:absolute;z-index:4;left:50%;bottom:20px;transform:translateX(-50%);display:grid;justify-items:center;gap:8px;font-size:13px;color:#fff;opacity:calc(1 - var(--a)*4)}
 .cue i{display:block;width:1px;height:42px;background:linear-gradient(#fff,transparent);transform-origin:top;animation:cue 2.2s var(--ease) infinite}
 @keyframes cue{0%{transform:scaleY(0)}60%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
@@ -70,11 +76,14 @@ h1{margin:0;font:200 clamp(56px,7.2vw,116px)/.95 var(--num);letter-spacing:-.04e
   .rings,.pith{left:50%;top:77svh}
   .pith small{display:none}
   .p2{width:34vw;left:auto;right:6vw;bottom:auto;top:49svh}
-  .p3,.capt{display:none}
+  .p3{width:28vw;right:auto;left:6vw;top:52svh}
+  .era figcaption{left:8px;bottom:8px;font-size:12px;padding:3px 9px}
+  .era.empty::before{display:none}
+  .capt{display:none}
   .cta .btn{min-height:44px;padding:0 18px}
 }
 @media (max-width:760px) and (max-height:700px){.when{display:none}}
-@supports not (color:color-mix(in srgb,red 50%,blue)){.copy{color:#fff}.rings{--rc:#cfe8c0}.main{clip-path:none}.p2,.p3,.capt{display:none}}
+@supports not (color:color-mix(in srgb,red 50%,blue)){.copy{color:#fff}.rings{--rc:#cfe8c0}.main{clip-path:none}.slot,.capt{display:none}}
 
 /* 流程 */
 .flow .wrap{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:clamp(32px,5vw,88px);align-items:start}
@@ -167,8 +176,16 @@ h1{margin:0;font:200 clamp(56px,7.2vw,116px)/.95 var(--num);letter-spacing:-.04e
     <figure class="ph main" data-f="img/hero-1.jpg"><img src="img/hero-1.jpg" alt="和美高中校園"></figure>
     <svg class="rings" id="rings" aria-hidden="true"></svg>
     <div class="pith" id="pith" aria-hidden="true"><b>0</b><small>週年</small></div>
-    <figure class="ph p2" data-f="hero-2.jpg"><img src="img/hero-2.jpg" alt="" loading="lazy"></figure>
-    <figure class="ph p3" data-f="hero-3.jpg"><img src="img/hero-3.jpg" alt="" loading="lazy"></figure>
+    <!-- 老照片時間軸：data-y 是第幾年（捲到這一年就換上），data-cap 是左下說明。
+         依序輪流放進 p2、p3 兩個框；換照片只要改 img 檔名、data-y、data-cap 與 figcaption。 -->
+    <div class="slot p2">
+      <figure class="ph era" data-y="1" data-f="era-01.jpg" data-cap="這一年的照片，徵集中" style="background:linear-gradient(160deg,#cdb99c,#8b765a)"><img src="img/era-01.jpg" alt="第 1 年的校園" loading="lazy"><figcaption>第 1 年</figcaption></figure>
+      <figure class="ph era" data-y="60" data-f="era-60.jpg" data-cap="這一年的照片，徵集中" style="background:linear-gradient(160deg,#a9c49a,#5c8a58)"><img src="img/era-60.jpg" alt="第 60 年的校園" loading="lazy"><figcaption>第 60 年</figcaption></figure>
+    </div>
+    <div class="slot p3">
+      <figure class="ph era" data-y="40" data-f="era-40.jpg" data-cap="這一年的照片，徵集中" style="background:linear-gradient(160deg,#c4bd98,#7d7d55)"><img src="img/era-40.jpg" alt="第 40 年的校園" loading="lazy"><figcaption>第 40 年</figcaption></figure>
+      <figure class="ph era" data-y="70" data-f="era-70.jpg" data-cap="這一年的照片，徵集中" style="background:linear-gradient(160deg,#9fd25a,#4f9a3c)"><img src="img/era-70.jpg" alt="第 70 年的校園" loading="lazy"><figcaption>第 70 年</figcaption></figure>
+    </div>
 
     <div class="copy" data-stagger>
       <p class="kicker" data-r data-manual>彰化縣立和美高級中學・建校七十九週年校慶</p>
@@ -180,8 +197,8 @@ h1{margin:0;font:200 clamp(56px,7.2vw,116px)/.95 var(--num);letter-spacing:-.04e
         <a class="btn ghost" href="#call">特刊徵稿</a>
       </div>
     </div>
-    <p class="capt">一年長一圈，79 道年輪是走過的年；<b>橙色那一圈</b>是正要長出的第 80 年。</p>
-    <div class="cue" aria-hidden="true"><span>往下捲動</span><i></i></div>
+    <p class="capt" aria-live="off"><b id="capY">第 1 年</b><span id="capT">一年長一圈。</span></p>
+    <div class="cue" aria-hidden="true"><span>往下捲動，走過 79 年</span><i></i></div>
   </div>
 </header>
 
@@ -311,7 +328,7 @@ h1{margin:0;font:200 clamp(56px,7.2vw,116px)/.95 var(--num);letter-spacing:-.04e
 <footer class="band foot">
   <div class="wrap">
     <div data-stagger>
-      <h2 data-r>一起把第 80 圈畫完</h2>
+      <h2 data-r>一起把和高的故事寫下去</h2>
       <p class="lede" data-r>一篇文章、一張老照片，都是和高年輪裡的一道線。</p>
     </div>
     <div class="cta">
@@ -334,24 +351,40 @@ h1{margin:0;font:200 clamp(56px,7.2vw,116px)/.95 var(--num);letter-spacing:-.04e
   const H=window.HM, hero=document.querySelector('.hero'), nav=document.querySelector('.nav');
   const clamp=H.clamp, seg=(p,a,b)=>clamp((p-a)/(b-a)), ease=t=>1-Math.pow(1-t,3);
   const pith=document.getElementById('pith'), pn=pith.firstElementChild;
-  const R=H.rings(document.getElementById('rings'),{n:80,seed:79,onYear:y=>{pn.textContent=y;pith.classList.toggle('full',y>=80)}});
+  const capY=document.getElementById('capY'), capT=document.getElementById('capT');
+  const eras=[...document.querySelectorAll('.era')].map(e=>({e,y:+e.dataset.y,slot:e.parentNode,cap:e.dataset.cap||''}));
+  const N=79, p3=document.querySelector('.p3');
+  /* 捲到第 y 年：每個框顯示「已到達的最後一張」，之前的往上淡出、之後的在下方待命 */
+  function year(y){
+    pn.textContent=Math.max(1,y); pith.classList.toggle('full',y>=N);
+    let cur=null;
+    p3.classList.toggle('has',eras.some(o=>o.slot===p3&&o.y<=y));
+    eras.forEach(x=>{
+      const mine=eras.filter(o=>o.slot===x.slot&&o.y<=y).pop();
+      x.e.classList.toggle('on',mine===x); x.e.classList.toggle('past',x.y<=y&&mine!==x);
+      if(x.y<=y)cur=x;
+    });
+    capY.textContent='第 '+Math.max(1,y)+' 年';
+    capT.textContent=y>=N?'一年長一圈。橙色那一圈，是今年。':(cur&&y-cur.y<8?cur.cap:'一年長一圈。');
+  }
+  const R=H.rings(document.getElementById('rings'),{n:N,seed:79,onYear:year});
   let intro=H.reduce?1:0;
 
   function tick(){
     const box=hero.getBoundingClientRect();
     let p=0;
     if(!H.reduce){const tot=hero.offsetHeight-innerHeight;p=tot>0?clamp(-box.top/tot):0}
-    const a=ease(seg(p,.04,.5)), b=ease(seg(p,.28,.72)), b2=ease(seg(p,.38,.88)), c=ease(seg(p,.62,.9));
+    const a=ease(seg(p,.02,.16)), b=ease(seg(p,.1,.22)), b2=ease(seg(p,.14,.28)), c=ease(seg(p,.9,.98));
     const s=hero.style;
     s.setProperty('--p',p.toFixed(4)); s.setProperty('--a',a.toFixed(4));
     s.setProperty('--b',b.toFixed(4)); s.setProperty('--b2',b2.toFixed(4)); s.setProperty('--c',c.toFixed(4));
-    R.set(H.reduce?80:79*intro+seg(p,.3,.75));
+    R.set(H.reduce?N:intro+(N-1)*seg(p,.12,.9));
     nav.classList.toggle('solid',a>.6||box.bottom<innerHeight*.5);
   }
 
   if(!H.reduce){
     const t0=performance.now();
-    const step=t=>{intro=ease(clamp((t-t0)/2600));tick();if(intro<1)requestAnimationFrame(step)};
+    const step=t=>{intro=ease(clamp((t-t0)/1200));tick();if(intro<1)requestAnimationFrame(step)};
     requestAnimationFrame(step);
   }
   H.onScroll(tick); tick();

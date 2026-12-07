@@ -6,7 +6,7 @@
   if(!reduce) root.classList.add('motion');
   const clamp=v=>v<0?0:v>1?1:v;
 
-  /* 樹幹剖面：樹心＋79 道年輪＋第 80 道橙色虛線＋樹皮＋一道乾裂。
+  /* 樹幹剖面：樹心＋n 道年輪（最外圈＝今年，橙色實線）＋樹皮＋一道乾裂。
      每一圈的半徑 = 上一圈 + 當年的寬度，所以年輪永遠不會交叉；
      寬度朝某一側較寬（偏心），越外圈輪廓越不圓，這是真實樹幹的樣子。
      seed 固定，所以每次畫出來的形狀都一樣。
@@ -55,7 +55,7 @@
 
     const paths=[];
     for(let i=0;i<n;i++){
-      const p=el('path',i===n-1?'ring r80':((i+1)%10===0?'ring r10':'ring'),path(radii[i+1]));
+      const p=el('path',i===n-1?'ring rnow':((i+1)%10===0?'ring r10':'ring'),path(radii[i+1]));
       p.dataset.k=(mean(radii[i])/mean(radii[i+1])).toFixed(4);
       p.style.opacity=0;paths.push(p);
     }

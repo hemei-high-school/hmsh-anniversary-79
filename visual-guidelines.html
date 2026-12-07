@@ -8,7 +8,7 @@
 <style>
 /* VOICE  規範手冊：安靜、精確，示範本身就要符合規範
    IDEA   一本印刷的品牌手冊，每一頁一條規則、附實例
-   PICTURE 年輪構造圖：79 細線＋每 10 年稍粗＋第 80 道橙色虛線
+   PICTURE 年輪構造圖：78 道細線＋每 10 年稍粗＋今年（第 79 道）橙色實線
    COLOUR 同網站：白、林綠、新芽、柿橙
    TYPE   Manrope 200 ＋ Noto Sans TC
    LAYOUT 首屏左文右圖；之後每節「說明欄＋示範區」兩欄，手機單欄 */
@@ -20,7 +20,7 @@
 .fig svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .ring{fill:none;stroke:var(--ringc);stroke-width:.8;vector-effect:non-scaling-stroke}
 .ring.r10{stroke:var(--forest);stroke-width:1.5}
-.ring.r80{stroke:var(--ember);stroke-width:2;stroke-dasharray:5 6}
+.ring.rnow{stroke:var(--ember);stroke-width:2.8}
 .core{fill:var(--forest-f);stroke:none}
 .bark{fill:var(--forest);fill-opacity:.12;stroke:var(--forest);stroke-width:1.2;vector-effect:non-scaling-stroke;opacity:0}
 .crack{fill:none;stroke:var(--forest);stroke-width:1;stroke-linejoin:round;vector-effect:non-scaling-stroke;opacity:0}
@@ -34,7 +34,7 @@
 .key li{display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;align-items:center}
 .key i{display:block;height:0;border-top:1px solid var(--ringc)}
 .key .k10{border-top:1.5px solid var(--forest)}
-.key .k80{border-top:2px dashed var(--ember)}
+.key .k80{border-top:3px solid var(--ember)}
 .toc{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:28px;font-size:15px}
 .toc a{text-decoration:none;color:var(--soft);padding:6px 0}
 .toc a:hover{color:var(--ember-t)}
@@ -114,15 +114,15 @@ td.n{font-family:var(--num);white-space:nowrap}
       <h1 data-r><span class="o">7</span>ogether <span class="o">9</span>o<small>視覺規範</small></h1>
       <p class="lede" data-r>建校七十九週年校慶與八十週年特刊徵集，共用這一套視覺語言。核心意象是<b>年輪</b>：不畫葉子包地球，改用樹幹剖面，讓樹自己記錄時間，說「生長」這件事。</p>
       <ul class="key" data-r>
-        <li><i class="kc"></i>樹心：放年數，1 數到 79，第 80 圈長出時轉成橙色 80</li>
-        <li><i></i>細線：走過的每一年，共 79 道</li>
+        <li><i class="kc"></i>樹心：放年數，隨捲動從 1 數到 79，長到今年時轉成橙色</li>
+        <li><i></i>細線：走過的每一年</li>
         <li><i class="k10"></i>稍粗：每滿十年一道</li>
-        <li><i class="k80"></i>橙色虛線：第 80 道，正在長</li>
+        <li><i class="k80"></i>橙色實線：第 79 道，就是今年</li>
         <li><i class="kb"></i>樹皮與一道乾裂：讓它一眼就是樹幹剖面</li>
       </ul>
       <nav class="toc" data-r aria-label="章節"><a href="#idea">意象</a><a href="#color">色彩</a><a href="#type">字體</a><a href="#line">線條</a><a href="#mark">標章</a><a href="#motion">動態</a><a href="#layout">版面</a><a href="#dd">該做與不要做</a></nav>
     </div>
-    <div class="fig"><svg id="rings" aria-label="樹幹剖面構造圖：深綠樹心、79 道綠色年輪、橙色虛線第 80 圈與樹皮"></svg><div class="pith" id="pith" aria-hidden="true"><b>0</b><small>週年</small></div></div>
+    <div class="fig"><svg id="rings" aria-label="樹幹剖面構造圖：深綠樹心、79 道綠色年輪、今年的橙色年輪與樹皮"></svg><div class="pith" id="pith" aria-hidden="true"><b>0</b><small>週年</small></div></div>
   </div>
 </section>
 
@@ -131,7 +131,7 @@ td.n{font-family:var(--num);white-space:nowrap}
     <header data-stagger><h2 data-r>為什麼是年輪</h2><p data-r>環保、校慶、八十年，一個圖形同時說完。</p></header>
     <div class="body why" data-stagger>
       <div data-r><h3>是環保，但不說教</h3><p>葉子與地球是環保的「標籤」；年輪是樹本身。用生長的痕跡代替口號，比較含蓄，也比較耐看。</p></div>
-      <div data-r><h3>是時間</h3><p>一年一圈，79 圈加上正在長的第 80 圈，正好對應「聚力攜手 79 載，和美躍進 80 采」。</p></div>
+      <div data-r><h3>是時間</h3><p>一年一圈，最外面的橙色那圈就是今年，第 79 圈，對應「聚力攜手 79 載」。「80」只在標題裡預告，圖上不畫。</p></div>
       <div data-r><h3>能細到 1px</h3><p>年輪本來就是細線的重複，天生適合俐落、現代的線稿風格，放大縮小都成立。</p></div>
     </div>
   </div>
@@ -144,7 +144,7 @@ td.n{font-family:var(--num);white-space:nowrap}
       <div class="sw" data-stagger>
         <div data-r><b style="background:#0e5a32"></b><p><strong>林綠</strong><code>#0E5A32</code><br>主色：標題、按鈕、色帶</p></div>
         <div data-r><b style="background:#8cc63f"></b><p><strong>新芽</strong><code>#8CC63F</code><br>輔色：年輪細線、照片底</p></div>
-        <div data-r><b style="background:#f26a1b"></b><p><strong>柿橙</strong><code>#F26A1B</code><br>強調：7、9、80、主按鈕</p></div>
+        <div data-r><b style="background:#f26a1b"></b><p><strong>柿橙</strong><code>#F26A1B</code><br>強調：7、9、今年那圈、主按鈕</p></div>
         <div data-r><b style="background:#c24f0b"></b><p><strong>柿橙文字</strong><code>#C24F0B</code><br>小字需要橙色時用這個</p></div>
         <div data-r><b style="background:#08321c"></b><p><strong>深林</strong><code>#08321C</code><br>照片壓暗、按鈕懸停</p></div>
         <div data-r><b style="background:#14231b"></b><p><strong>墨</strong><code>#14231B</code><br>內文</p></div>
@@ -177,7 +177,7 @@ td.n{font-family:var(--num);white-space:nowrap}
       <div class="spec" data-r><small>徵稿主題<br>Noto Sans TC 300<br>25–31px，字距 .03em</small><span class="t3">「韶光曾共和高好」</span></div>
       <div class="spec" data-r><small>時間與日期<br>Manrope 200，等寬數字</small><span class="t4">09:00　115.12.19</span></div>
       <div class="spec" data-r><small>內文<br>Noto Sans TC 400<br>17px，行高 1.75</small><span>懷想在母校的青春歲月，也可以寫離開和高之後的經歷。一行不超過 34 個中文字。</span></div>
-      <p data-r>「7」與「9」永遠是柿橙色，其餘字母用林綠或白。全頁只有這兩個字母和「第 80 道」允許用橙色做裝飾，按鈕除外。</p>
+      <p data-r>「7」與「9」永遠是柿橙色，其餘字母用林綠或白。全頁只有這兩個字母和「今年那一圈」允許用橙色做裝飾，按鈕除外。</p>
     </div>
   </div>
 </section>
@@ -195,9 +195,9 @@ td.n{font-family:var(--num);white-space:nowrap}
       <div class="strokes">
         <div><span class="num">0.8px</span><i style="border-top:.8px solid var(--ringc)"></i></div>
         <div><span class="num">1.5px</span><i style="border-top:1.5px solid var(--forest)"></i></div>
-        <div><span class="num">1.8px 虛線</span><i style="border-top:2px dashed var(--ember)"></i></div>
+        <div><span class="num">2.8px 實線</span><i style="border-top:2.8px solid var(--ember)"></i></div>
       </div>
-      <p>圖示畫在 24×24 格線上，線寬 1.5px、圓頭圓角、不填色。年輪細線 0.8px，每十年 1.5px，第 80 道 2px 橙色虛線，樹皮 1.2px 雙線加極淡填色。年輪一側寬、一側窄（偏心），越外圈越不圓，偶爾出現特別窄的一年，這三點讓它像真的樹幹而不是同心圓。線條不論放多大都保持原本粗細（SVG 的 non-scaling-stroke），所以大圖依然細緻。</p>
+      <p>圖示畫在 24×24 格線上，線寬 1.5px、圓頭圓角、不填色。年輪細線 0.8px，每十年 1.5px，今年那一圈 2.8px 橙色實線，樹皮 1.2px 雙線加極淡填色。年輪一側寬、一側窄（偏心），越外圈越不圓，偶爾出現特別窄的一年，這三點讓它像真的樹幹而不是同心圓。線條不論放多大都保持原本粗細（SVG 的 non-scaling-stroke），所以大圖依然細緻。</p>
     </div>
   </div>
 </section>
@@ -226,8 +226,8 @@ td.n{font-family:var(--num);white-space:nowrap}
           <tr><td>進場</td><td class="n">0.9–1.1s・上移 28px</td><td>淡入加上移，只發生一次</td></tr>
           <tr><td>緩動曲線</td><td class="n">cubic-bezier(.2,.7,.2,1)</td><td>起步快、收尾長，所有動態共用</td></tr>
           <tr><td>視差</td><td class="n">0／.07／.14</td><td>三張徵稿卡各自一層，越右越慢到位；寬度 960px 以下關閉</td></tr>
-          <tr><td>年輪生長</td><td class="n">開場 2.6s 長滿 79 圈</td><td>每一圈從上一圈的位置往外長出來，而不是沿著圓周描線；樹心數字同步從 1 數到 79</td></tr>
-          <tr><td>首屏</td><td class="n">約 2.9 個螢幕高</td><td>照片從滿版收成相框，第 80 圈與樹皮隨捲動長出、樹心變成橙色 80，兩張小照片以不同速度升起</td></tr>
+          <tr><td>年輪生長</td><td class="n">隨捲動，一年一圈</td><td>每一圈從上一圈的位置往外長出來，而不是沿著圓周描線；網站首屏由捲動驅動，本頁開場自動長滿示範</td></tr>
+          <tr><td>首屏</td><td class="n">約 4.8 個螢幕高</td><td>捲動就是時間：照片收成相框後，年輪隨捲動一年長一圈、樹心數字從 1 跳到 79；捲到指定年份時，兩個小框輪流換上那一年的老照片；長到今年時那圈是橙色、樹皮出現</td></tr>
           <tr><td>線條描繪</td><td class="n">1.3–1.6s</td><td>圖示與時間軸以「畫出來」的方式出現</td></tr>
           <tr><td>減少動態</td><td class="n">全部關閉</td><td>系統開啟「減少動態效果」時，內容直接顯示</td></tr>
         </tbody>
@@ -250,8 +250,7 @@ td.n{font-family:var(--num);white-space:nowrap}
           <tr><td>圓角</td><td>卡片 28px、照片 22px、色票 20px、按鈕全圓</td></tr>
           <tr><td>斷點</td><td>960px 卡片改單欄、860px 流程改單欄、760px 首屏改直式</td></tr>
           <tr><td><span class="num">img/hero-1.jpg</span></td><td>主照片，橫式，寬 2400px 以上：校園全景或園遊會人潮，左側要留較暗、較空的區域放標題</td></tr>
-          <tr><td><span class="num">img/hero-2.jpg</span></td><td>直式 4:5，寬 900px：人物、笑臉、攤位特寫</td></tr>
-          <tr><td><span class="num">img/hero-3.jpg</span></td><td>方形，寬 700px：老照片或校舍細節，與今昔呼應</td></tr>
+          <tr><td><span class="num">img/era-01.jpg</span> 等</td><td>老照片，依年份輪流放進直式 4:5（寬 900px）與方形（寬 700px）兩個框；每張要附「第幾年」與一句說明，在 index.html 的 data-y、data-cap 修改。年份須經查證</td></tr>
           <tr><td>照片檔案</td><td>JPG，每張 600KB 以內；有可辨識學生臉孔者須確認肖像授權</td></tr>
         </tbody>
       </table></div>
@@ -266,7 +265,7 @@ td.n{font-family:var(--num);white-space:nowrap}
       <div class="dd" data-stagger>
         <div data-r><h3 class="ok"></h3><ul>
           <li>用年輪、細線、留白表達生長與時間</li>
-          <li>橙色只給 7、9、80 和最重要的一個按鈕</li>
+          <li>橙色只給 7、9、今年那一圈和最重要的一個按鈕</li>
           <li>照片當主角，線稿疊在照片上而不是取代照片</li>
           <li>數字與時間用 Manrope 細體，讓日期本身成為設計</li>
         </ul></div>
@@ -287,10 +286,10 @@ td.n{font-family:var(--num);white-space:nowrap}
 {
   const H=window.HM;
   const pith=document.getElementById('pith'), pn=pith.firstElementChild;
-  const R=H.rings(document.getElementById('rings'),{n:80,seed:79,onYear:y=>{pn.textContent=y;pith.classList.toggle('full',y>=80)}});
-  if(H.reduce){R.set(80)}else{
+  const R=H.rings(document.getElementById('rings'),{n:79,seed:79,onYear:y=>{pn.textContent=y;pith.classList.toggle('full',y>=79)}});
+  if(H.reduce){R.set(79)}else{
     const t0=performance.now(),ease=t=>1-Math.pow(1-t,3);
-    const step=t=>{const v=H.clamp((t-t0)/3400);R.set(80*ease(v));if(v<1)requestAnimationFrame(step)};
+    const step=t=>{const v=H.clamp((t-t0)/3400);R.set(79*ease(v));if(v<1)requestAnimationFrame(step)};
     requestAnimationFrame(step);
   }
   requestAnimationFrame(()=>document.querySelectorAll('.top [data-r]').forEach(e=>e.classList.add('in')));
