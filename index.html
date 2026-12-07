@@ -235,6 +235,13 @@ h1{margin:0;font:300 clamp(56px,7.2vw,116px)/.95 var(--num);letter-spacing:-.04e
 .sign img{width:76px;height:76px;border-radius:50%;background:#fff;padding:4px}
 .sign p{margin:0}
 .sign a{color:#fff}
+.ask{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:24px 40px;flex-wrap:wrap;padding-top:32px;border-top:1px solid rgba(255,255,255,.2)}
+.ask-t{flex:1 1 360px;min-width:0}
+.ask .kicker{margin:0 0 6px;font-size:14px;letter-spacing:.08em;color:rgba(255,255,255,.7)}
+.ask h3{margin:0;color:#fff;font-size:clamp(20px,1.8vw,24px)}
+.ask-t p:last-child{margin:6px 0 0;color:rgba(255,255,255,.8)}
+.ask-a{display:flex;align-items:center;gap:20px}
+.ask-a img{width:112px;height:112px;border-radius:12px;background:#fff;padding:6px}
 @media (max-width:760px){.foot .wrap{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
@@ -414,6 +421,17 @@ h1{margin:0;font:300 clamp(56px,7.2vw,116px)/.95 var(--num);letter-spacing:-.04e
     <div class="cta">
       <a class="btn alt" href="https://forms.gle/qvtaKhnR7yJoi1aw7" target="_blank" rel="noopener">徵文投稿</a>
       <a class="btn light" href="https://forms.gle/1X6yznoFccz6qsV38" target="_blank" rel="noopener">老照片・舊物投稿</a>
+    </div>
+    <div class="ask" data-stagger>
+      <div class="ask-t">
+        <p class="kicker" data-r>今年 79，明年 80</p>
+        <h3 data-r>您期待一場什麼樣的 80 週年校慶？</h3>
+        <p data-r>有哪些值得重溫的回憶、想實現的創意？邀請您一起為 80 週年校慶集思廣益。</p>
+      </div>
+      <div class="ask-a" data-r>
+        <img src="assets/qr-survey.png" alt="80 週年校慶活動意見調查表單 QR code" width="112" height="112" loading="lazy">
+        <a class="btn light" href="https://docs.google.com/forms/d/e/1FAIpQLSdhnTRa7wFZi22e3mFeHWrphSPDZ5U5UVW6U631n_owfIUwrg/viewform" target="_blank" rel="noopener">填寫意見調查</a>
+      </div>
     </div>
     <div class="sign">
       <img src="assets/logo-115.png" alt="115 年園遊會環保標章" width="76" height="76">
