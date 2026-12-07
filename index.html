@@ -82,15 +82,21 @@ h1{margin:0;font:300 clamp(56px,7.2vw,116px)/.95 var(--num);letter-spacing:-.04e
 @keyframes cue{0%{transform:scaleY(0)}60%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
 
 @media (max-width:760px){
-  .hero{--cw:auto}
-  .copy{top:calc(84px + env(safe-area-inset-top,0px));transform:none;right:16px;width:auto}
-  .main{clip-path:inset(calc(var(--a)*56svh) calc(var(--a)*16px) calc(var(--a)*5svh) calc(var(--a)*16px) round calc(var(--a)*22px))}
+  /* 手機：標題和年輪不擠在同一個畫面。一開始是滿版照片＋標題；
+     往下滑，標題淡出，照片收成導覽列下方的整塊綠底，上排兩張老照片、下面是年輪 */
+  .hero{--cw:auto;--top:calc(64px + env(safe-area-inset-top,0px))}
+  .motion .hero{height:320svh}
+  .copy{top:calc(var(--top) + 20px);transform:translateY(calc(var(--a)*-40px));right:16px;width:auto;opacity:calc(1 - var(--a)*1.8)}
+  .hero.gone .copy{visibility:hidden}
+  .main{clip-path:inset(calc(var(--a)*(var(--top) + 8px)) calc(var(--a)*12px) calc(var(--a)*3svh) calc(var(--a)*12px) round calc(var(--a)*22px))}
   .main::after{background:linear-gradient(180deg,rgba(4,26,14,.86),rgba(4,26,14,.5) 55%,rgba(4,26,14,.2))}
-  .hero{--rw:min(96vw,62svh)}
-  .rings,.pith{left:50%;top:77svh}
+  /* 年輪放在照片下方剩下的空間正中央，大小以不超出綠底為準 */
+  .hero{--rw:min(88vw,calc(88svh - 96px - 32vw))}
+  .rings,.pith{left:50%;top:calc(var(--top) - 24px + 53svh + 16vw)}
   .pith small{display:none}
-  .p2{--w:50vw;left:auto;right:4vw;top:calc(52svh - var(--q)*4svh)}
-  .p3{--w:38vw;right:auto;left:4vw;top:calc(50svh + var(--q)*6svh)}
+  .p2{--w:48vw;left:auto;right:6vw;top:calc(var(--top) + 9svh);transform:translateY(calc((1 - var(--b))*100svh));transition:opacity .9s var(--ease)}
+  .p2:not(.has){opacity:0}
+  .p3{--w:42vw;right:auto;left:6vw;top:calc(var(--top) + 3svh)}
   .era figcaption{left:8px;bottom:8px;font-size:12px;padding:3px 9px}
   .era.empty::before{display:none}
   .capt{display:none}
@@ -187,6 +193,24 @@ h1{margin:0;font:300 clamp(56px,7.2vw,116px)/.95 var(--num);letter-spacing:-.04e
 .flow:not(.mapgo) .mapwin{position:relative;width:max(100%,900px);aspect-ratio:2560/1807}
 .flow:not(.mapgo) .map{width:100%}
 .flow:not(.mapgo) .mapspace,.flow:not(.mapgo) .maphead{display:none}
+/* 靜態地圖（窄螢幕／減少動態）：整張圖放進版面寬度，上面只有編號圓點，地點說明列在圖下方 */
+.mpin,.maplist{display:none}
+.flow.mapstatic{padding-bottom:clamp(56px,9vw,100px)}
+.flow.mapstatic .mapstage{position:relative;height:auto;width:auto;margin:40px 0 0;overflow:visible;border-radius:22px;box-shadow:0 18px 40px -26px rgba(8,50,28,.45)}
+.flow.mapstatic .mapwin{width:100%;border-radius:22px}
+.mapstatic .map::after{box-shadow:inset 0 0 24px 10px #fcf8ef}
+.mapstatic .lab,.mapstatic .map svg{display:none}
+.mapstatic .mpin{display:grid;place-items:center;position:absolute;z-index:2;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;background:var(--forest-f);color:#fff;font:600 15px/1 var(--num);box-shadow:0 0 0 3px #fff,0 6px 14px -4px rgba(8,50,28,.6)}
+.mapstatic .mpin.o{background:var(--ember)}
+.mapstatic .maplist{display:grid;gap:12px;order:3;list-style:none;margin:18px 0 0;padding:0}
+.maplist li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:14px;align-items:start;padding:14px 16px;border-radius:16px;background:var(--mist);font-size:15px;line-height:1.55}
+.maplist i{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--forest-f);color:#fff;font:600 15px/1 var(--num);font-style:normal}
+.maplist li.o i{background:var(--ember)}
+.maplist b{display:block;font-size:16px;font-weight:600;color:var(--title)}
+.maplist li.o b{color:var(--ember-t)}
+.maplist span{display:block;color:var(--soft)}
+.maplist time{font:500 14px var(--num);color:var(--title);margin-right:.5em}
+.maplist li.o time{color:var(--ember-t)}
 @media (max-width:480px){.tl li{grid-template-columns:4.3em 40px minmax(0,1fr);column-gap:8px}}
 
 /* 這一年：三欄照片，各欄捲動速度不同 */
@@ -484,7 +508,7 @@ h1{margin:0;font:300 clamp(56px,7.2vw,116px)/.95 var(--num);letter-spacing:-.04e
   const pith=document.getElementById('pith'), pn=pith.firstElementChild;
   const capY=document.getElementById('capY'), capT=document.getElementById('capT');
   const eras=[...document.querySelectorAll('.era')].map(e=>({e,y:+e.dataset.y,slot:e.parentNode,cap:e.dataset.cap||''}));
-  const N=79, BASE=36, DWELL=5, p3=document.querySelector('.p3');
+  const N=79, BASE=36, DWELL=5, p3=document.querySelector('.p3'), p2=document.querySelector('.p2');
   const stops=[...new Set(eras.map(x=>x.y))].filter(y=>y<N).sort((a,b)=>a-b);
   const TOTAL=(N-1)+DWELL*stops.length;
   /* 捲動距離 → 年份：遇到有照片的年份先停一下，讓人看得到照片 */
@@ -501,6 +525,7 @@ h1{margin:0;font:300 clamp(56px,7.2vw,116px)/.95 var(--num);letter-spacing:-.04e
     pn.textContent=Math.max(1,y); pith.classList.toggle('full',y>=N);
     let cur=null;
     p3.classList.toggle('has',eras.some(o=>o.slot===p3&&o.y<=y));
+    p2.classList.toggle('has',eras.some(o=>o.slot===p2&&o.y<=y));
     eras.forEach(x=>{
       const mine=eras.filter(o=>o.slot===x.slot&&o.y<=y).pop();
       x.e.classList.toggle('on',mine===x); x.e.classList.toggle('past',x.y<=y&&mine!==x);
@@ -522,6 +547,7 @@ h1{margin:0;font:300 clamp(56px,7.2vw,116px)/.95 var(--num);letter-spacing:-.04e
     s.setProperty('--b',b.toFixed(4)); s.setProperty('--b2',b2.toFixed(4)); s.setProperty('--c',c.toFixed(4));
     R.set(H.reduce?N:intro+toYear(TOTAL*seg(p,.12,.9))-1);
     nav.classList.toggle('solid',a>.6||box.bottom<innerHeight*.5);
+    hero.classList.toggle('gone',a>.55);
   }
 
   if(!H.reduce){
@@ -540,14 +566,29 @@ h1{margin:0;font:300 clamp(56px,7.2vw,116px)/.95 var(--num);letter-spacing:-.04e
   const marks=[...map.querySelectorAll('.mk')], labs=[...map.querySelectorAll('.lab')], tls=[...document.querySelectorAll('.tl li')];
   const dots=marks.map(g=>{const c=g.querySelector('.pin');return [c.cx.baseVal.value/2560,c.cy.baseVal.value/1807]});
   const LAB0=.48, LABSTEP=.11;   // 地圖滿版後，每個地點出現的捲動進度
-  if(H.reduce){marks.concat(labs).forEach(e=>e.classList.add('on'))}
-  else{
-    flow.classList.add('mapgo');
+  /* 窄螢幕（手機、直拿平板）：不做滿版飛入，地圖是一張靜態圖＋編號，下面列出四個地點。
+     原本的做法在手機上要滑三個螢幕高，地圖又比畫面寬、標籤會被切掉 */
+  const narrow=matchMedia('(max-width:860px)');
+  const pins=marks.map((g,i)=>{const e=document.createElement('span');e.className='mpin'+(g.classList.contains('k-o')?' o':'');
+    e.textContent=i+1;e.style.left=dots[i][0]*100+'%';e.style.top=dots[i][1]*100+'%';map.appendChild(e);return e});
+  const list=document.createElement('ol');list.className='maplist';
+  labs.forEach((l,i)=>{const li=document.createElement('li');if(l.classList.contains('o'))li.className='o';
+    li.innerHTML='<i>'+(i+1)+'</i><div>'+l.innerHTML+'</div>';list.appendChild(li)});
+  st.after(list);
+  const statik=()=>H.reduce||narrow.matches;
+  const setMode=()=>{
+    const on=statik();
+    flow.classList.toggle('mapgo',!on); flow.classList.toggle('mapstatic',on);
+    if(on){win.style.clipPath='';win.style.opacity='';map.style.transform='';map.style.width='';marks.concat(labs).forEach(e=>e.classList.add('on'))}
+  };
+  setMode(); narrow.addEventListener('change',setMode);
+  {
     const tick=()=>{
       const vw=innerWidth, vh=innerHeight;
       /* 流程線：每一列畫到哪，看它離視窗 62% 高度多遠 */
-      tls.forEach(li=>{const r=li.getBoundingClientRect(),f=clamp((vh*.62-r.top)/Math.max(r.height,1));
+      if(!H.reduce)tls.forEach(li=>{const r=li.getBoundingClientRect(),f=clamp((vh*.62-r.top)/Math.max(r.height,1));
         li.style.setProperty('--f',f.toFixed(3)); li.classList.toggle('lit',f>.04)});
+      if(statik())return;
 
       const sr=sp.getBoundingClientRect(), q=clamp((vh-sr.top)/sr.height), m=ease(seg(q,.2,.45));
       const mh=vh*1.02, mw=mh*2560/1807; map.style.width=mw+'px';
