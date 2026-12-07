@@ -63,6 +63,7 @@ h1{margin:0;font:300 clamp(56px,7.2vw,116px)/.95 var(--num);letter-spacing:-.04e
 .sub{margin:22px 0 0;font:300 clamp(20px,2.1vw,28px)/1.45 var(--sans);letter-spacing:.06em}
 .when{margin:26px 0 0;font-size:16px;line-height:1.7}
 .when b{font:500 clamp(20px,1.8vw,24px) var(--num);margin-right:.4em}
+.when .t{display:inline-block;min-width:3.4em;font:500 1.05em var(--num);font-variant-numeric:tabular-nums}
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
 .capt{position:absolute;z-index:4;left:max(5vw,16px);bottom:8svh;margin:0;width:var(--cw);max-width:22em;font-size:15px;color:var(--soft);padding-top:14px;border-top:1px solid var(--line);opacity:var(--a);transform:translateY(calc((1 - var(--a))*16px))}
 .capt b{display:block;font:200 30px/1.1 var(--num);color:var(--title)}
@@ -128,6 +129,13 @@ h1{margin:0;font:300 clamp(56px,7.2vw,116px)/.95 var(--num);letter-spacing:-.04e
 .motion .tl li .rail i{transform:scale(.6)}
 .motion .tl li.lit .rail i{transform:none;background:var(--forest)}
 .motion .tl li.o.lit .rail i,.motion .tl li.end.lit .rail i{background:var(--ember)}
+.tl li.both time{color:var(--forest)}
+.tl li.o .rail i.g{left:7px;border-color:var(--forest)}
+.motion .tl li.o.lit .rail i.g{background:var(--forest)}
+.tl li.both h3::before{content:"";display:inline-block;width:18px;height:1.5px;margin-right:10px;vertical-align:middle;background:var(--forest)}
+.tl li.both h3.e::before{background:var(--ember)}
+.tl li.both p{padding-left:28px}
+.tl li.both h3{padding-left:28px;text-indent:-28px}
 .motion .tl li.end.lit .rail i{background:var(--forest);box-shadow:0 0 0 5px color-mix(in srgb,var(--forest) 18%,transparent)}
 .flow .wrap{position:relative;z-index:1}
 .mapslot{position:sticky;top:max(110px,calc(50svh - 230px));height:min(calc(100svh - 220px),460px)}
@@ -264,7 +272,7 @@ h1{margin:0;font:300 clamp(56px,7.2vw,116px)/.95 var(--num);letter-spacing:-.04e
       <p class="kicker" data-r data-manual>彰化縣立和美高級中學・建校七十九週年校慶</p>
       <h1 data-r data-manual><span class="o">7</span>ogether <span class="o">9</span>o</h1>
       <p class="sub" data-r data-manual>聚力攜手 79 載，和美躍進 80 采</p>
-      <p class="when" data-r data-manual><b>115.12.19</b>星期六上午 9 點<br>校慶園遊會・校友暨退休教師回娘家</p>
+      <p class="when" data-r data-manual><b>115.12.19</b>星期六<br><span class="t">8:45</span>開幕典禮<br><span class="t">10:20</span>校慶園遊會、校友暨退休教師回娘家</p>
       <div class="cta" data-r data-manual>
         <a class="btn alt" href="#flow">看當天流程</a>
         <a class="btn ghost" href="#call">特刊徵稿</a>
@@ -307,10 +315,8 @@ h1{margin:0;font:300 clamp(56px,7.2vw,116px)/.95 var(--num);letter-spacing:-.04e
         <div><h3>表演時間</h3><p>開幕前的暖場演出</p></div></li>
       <li data-r><time><b>09:00</b><small>至 10:00</small></time><span class="rail"><i></i></span>
         <div><h3>開幕典禮及頒獎</h3><p>活動中心</p></div></li>
-      <li data-r><time><b>10:20</b><small>起</small></time><span class="rail"><i></i></span>
-        <div><h3>園遊會開賣</h3><p>內集合場</p></div></li>
-      <li class="o br" data-r><time><b>10:20</b><small>至 13:00</small></time><span class="rail"><svg aria-hidden="true"><path pathLength="1" d="M12 0C12 26 30 18 30 40"/></svg><i></i></span>
-        <div><h3>校友暨退休教師回娘家</h3><p>圖資大樓 2F 自學書坊</p></div></li>
+      <li class="o br both" data-r><time><b>10:20</b></time><span class="rail"><svg aria-hidden="true"><path pathLength="1" d="M12 0C12 26 30 18 30 40"/></svg><i class="g"></i><i></i></span>
+        <div><h3>園遊會開賣</h3><p>內集合場</p><h3 class="e">校友暨退休教師回娘家</h3><p>圖資大樓 2F 自學書坊・至 13:00</p></div></li>
       <li class="o" data-r><time><b>10:30</b><small>至 11:00</small></time><span class="rail"><i></i></span>
         <div><h3>報到</h3><p>現場有古箏演奏</p></div></li>
       <li class="o" data-r><time><b>11:00</b><small>至 11:30</small></time><span class="rail"><i></i></span>
