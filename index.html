@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>和美高中 79 週年校慶</title>
+<meta name="description" content="彰化縣立和美高級中學建校七十九週年校慶園遊會暨校友回娘家，115 年 12 月 19 日（六）。和高八十週年特刊徵文與老照片、舊物徵集。">
+<link rel="icon" href="assets/logo-115.png">
+<link rel="stylesheet" href="assets/base.css">
+<style>
+/* VOICE  occasion：校慶，溫暖但收斂，留白多、線條細
+   IDEA   年輪：79 道細線是走過的年，第 80 道橙線正在長；環保不畫葉子，改說「生長」
+   PICTURE 滿版照片＋疊在上面的年輪線稿；捲動時照片收成相框、年輪一圈圈長出來
+   COLOUR 白底、林綠 #0e5a32 為主、新芽綠作線、柿橙 #f26a1b 只給 7／9／80 與主要按鈕
+   TYPE   Manrope 200（7ogether 9o、時間）＋ Noto Sans TC
+   LAYOUT 桌機：標題左欄、照片收向右側；手機：標題在上、照片收到下半 */
+
+.nav{position:fixed;inset:0 0 auto;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px;padding:0 max(5vw,16px);padding-top:env(safe-area-inset-top,0px);color:#fff;transition:background .4s,color .4s,box-shadow .4s}
+.nav.solid{color:var(--ink);background:color-mix(in srgb,var(--paper) 86%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line)}
+.nav .mark{font:500 15px/1 var(--sans);text-decoration:none;white-space:nowrap}
+.nav .mark b{font:700 15px var(--num)}
+.nav ul{display:flex;gap:clamp(14px,2.4vw,32px);list-style:none;margin:0;padding:0;font-size:15px}
+.nav a{text-decoration:none;display:inline-block;padding:10px 0}
+.nav ul a:hover{color:var(--ember)}
+
+.hero{--p:0;--a:0;--b:0;--b2:0;--c:0;--cw:min(40vw,520px);--rw:min(116svh,calc((69vw - var(--cw) - 3vw)*1.84));position:relative}
+.motion .hero{height:290svh}
+.stage{position:sticky;top:0;height:100svh;min-height:560px;overflow:hidden;background:var(--paper)}
+.ph{position:absolute;margin:0;overflow:hidden;background:linear-gradient(150deg,#16703f,#08321c 62%,#0f4a2a)}
+.ph img{width:100%;height:100%;object-fit:cover}
+.ph.empty::before{content:attr(data-f);position:absolute;right:16px;bottom:14px;font:500 13px var(--num);color:rgba(255,255,255,.6);z-index:2}
+.main{inset:0;z-index:1;clip-path:inset(calc(var(--a)*12svh) calc(var(--a)*5vw) calc(var(--a)*12svh) calc(var(--a)*47vw) round calc(var(--a)*28px))}
+.main img{transform:scale(calc(1.12 - var(--a)*.12))}
+.main::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(4,26,14,.84),rgba(4,26,14,.42) 52%,rgba(4,26,14,.12));opacity:calc(1 - var(--a))}
+.p2,.p3{z-index:3;border-radius:22px;box-shadow:0 30px 60px -30px rgba(8,50,28,.45)}
+.p2{width:min(21vw,300px);aspect-ratio:4/5;left:max(44vw,calc(5vw + var(--cw) + 28px));bottom:7svh;transform:translateY(calc((1 - var(--b))*80svh));background:linear-gradient(160deg,#9fd25a,#4f9a3c)}
+.p3{width:min(15vw,220px);aspect-ratio:1;right:3vw;top:8svh;transform:translateY(calc((1 - var(--b2))*105svh));background:linear-gradient(160deg,#ffb27e,#f26a1b)}
+.rings,.pith{position:absolute;z-index:2;left:74vw;top:50%}
+.rings{width:var(--rw);aspect-ratio:1;transform:translate(-50%,-50%) rotate(calc(var(--p)*24deg));pointer-events:none;overflow:visible;will-change:transform}
+.rings{--rc:color-mix(in srgb,#fff calc(100% - var(--a)*100%),var(--ringc))}
+.ring{fill:none;stroke:var(--rc);stroke-width:.8;vector-effect:non-scaling-stroke}
+.ring.r10{stroke-width:1.5}
+.ring.r80{stroke:var(--ember);stroke-width:2;stroke-dasharray:5 6}
+.core{fill:#08321c;stroke:var(--rc);stroke-width:1;vector-effect:non-scaling-stroke}
+.bark{fill:var(--rc);fill-opacity:.16;stroke:var(--rc);stroke-width:1.2;vector-effect:non-scaling-stroke;opacity:0}
+.crack{fill:none;stroke:var(--rc);stroke-width:1;stroke-linejoin:round;vector-effect:non-scaling-stroke;opacity:0}
+.pith{z-index:3;width:calc(var(--rw)*.12);aspect-ratio:1;transform:translate(-50%,-50%);display:grid;place-content:center;justify-items:center;color:#fff;pointer-events:none;text-align:center}
+.pith b{font:200 calc(var(--rw)*.046)/1 var(--num);letter-spacing:-.03em;transition:color .5s}
+.pith small{font-size:max(11px,calc(var(--rw)*.014));opacity:.8;margin-top:2px}
+.pith.full b{color:var(--ember)}
+.copy{position:absolute;z-index:4;left:max(5vw,16px);top:50%;transform:translateY(-50%);width:var(--cw);color:color-mix(in srgb,#fff calc(100% - var(--a)*100%),var(--title))}
+.kicker{margin:0 0 18px;font-size:15px;opacity:.85}
+h1{margin:0;font:200 clamp(56px,7.2vw,116px)/.95 var(--num);letter-spacing:-.04em;white-space:nowrap}
+.sub{margin:22px 0 0;font:300 clamp(20px,2.1vw,28px)/1.45 var(--sans);letter-spacing:.06em}
+.when{margin:26px 0 0;font-size:16px;line-height:1.7}
+.when b{font:500 clamp(20px,1.8vw,24px) var(--num);margin-right:.4em}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.capt{position:absolute;z-index:4;left:max(5vw,16px);bottom:8svh;margin:0;width:var(--cw);max-width:22em;font-size:15px;color:var(--soft);padding-top:14px;border-top:1px solid var(--line);opacity:var(--c);transform:translateY(calc((1 - var(--c))*16px))}
+.capt b{color:var(--ember-t);font-weight:500}
+.cue{position:absolute;z-index:4;left:50%;bottom:20px;transform:translateX(-50%);display:grid;justify-items:center;gap:8px;font-size:13px;color:#fff;opacity:calc(1 - var(--a)*4)}
+.cue i{display:block;width:1px;height:42px;background:linear-gradient(#fff,transparent);transform-origin:top;animation:cue 2.2s var(--ease) infinite}
+@keyframes cue{0%{transform:scaleY(0)}60%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+
+@media (max-width:760px){
+  .hero{--cw:auto}
+  .copy{top:calc(84px + env(safe-area-inset-top,0px));transform:none;right:16px;width:auto}
+  .main{clip-path:inset(calc(var(--a)*56svh) calc(var(--a)*16px) calc(var(--a)*5svh) calc(var(--a)*16px) round calc(var(--a)*22px))}
+  .main::after{background:linear-gradient(180deg,rgba(4,26,14,.86),rgba(4,26,14,.5) 55%,rgba(4,26,14,.2))}
+  .hero{--rw:min(96vw,62svh)}
+  .rings,.pith{left:50%;top:77svh}
+  .pith small{display:none}
+  .p2{width:34vw;left:auto;right:6vw;bottom:auto;top:49svh}
+  .p3,.capt{display:none}
+  .cta .btn{min-height:44px;padding:0 18px}
+}
+@media (max-width:760px) and (max-height:700px){.when{display:none}}
+@supports not (color:color-mix(in srgb,red 50%,blue)){.copy{color:#fff}.rings{--rc:#cfe8c0}.main{clip-path:none}.p2,.p3,.capt{display:none}}
+
+/* 流程 */
+.flow .wrap{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:clamp(32px,5vw,88px);align-items:start}
+.flow header{grid-column:1/-1}
+.legend{display:flex;flex-wrap:wrap;gap:8px 24px;list-style:none;padding:0;margin:22px 0 0;font-size:15px;color:var(--soft)}
+.legend i{display:inline-block;width:26px;height:1.5px;vertical-align:middle;margin-right:10px;background:var(--forest)}
+.legend i.o{background:var(--ember)}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:grid;grid-template-columns:5.4em 44px minmax(0,1fr);column-gap:12px;padding-bottom:38px}
+.tl time{text-align:right;color:var(--forest);white-space:nowrap}
+.tl time b{display:block;font:200 clamp(28px,3vw,36px)/1 var(--num);letter-spacing:-.02em}
+.tl time small{display:block;margin-top:6px;font:400 13px var(--num);color:var(--soft)}
+.tl li.o{color:var(--ink)}
+.tl li.o time{color:var(--ember-t)}
+.tl h3+p{margin:2px 0 0;color:var(--soft);font-size:15px}
+.tl p+h3{margin-top:14px}
+.rail{position:relative}
+.rail::before,.tl li.o .rail::after{content:"";position:absolute;left:12px;top:0;bottom:-38px;width:1.5px;background:var(--forest);transform-origin:top}
+.tl li.o .rail::after{left:30px;background:var(--ember)}
+.tl li:first-child .rail::before,.tl li.br .rail::after{top:15px}
+.tl li:last-child .rail::before,.tl li:last-child .rail::after{bottom:-10px;mask:linear-gradient(#000 40%,transparent);-webkit-mask:linear-gradient(#000 40%,transparent)}
+.rail i{position:absolute;top:9px;left:7px;width:12px;height:12px;border-radius:50%;background:var(--paper);border:1.5px solid var(--forest);z-index:1}
+.tl li.o .rail i{left:25px;border-color:var(--ember)}
+.rail svg{position:absolute;left:0;top:-31px;width:44px;height:44px;overflow:visible;fill:none;stroke:var(--ember);stroke-width:1.5}
+.js .rail::before,.js .tl li.o .rail::after{transform:scaleY(0);transition:transform 1.3s var(--ease) calc(var(--i,0)*90ms + .2s)}
+.js .tl li.in .rail::before,.js .tl li.in.o .rail::after{transform:none}
+.where{position:sticky;top:96px;background:var(--mist);border-radius:28px;padding:clamp(24px,2.6vw,36px)}
+.where h3{margin-bottom:10px}
+.where dl{margin:0}
+.where div{padding:14px 0;border-top:1px solid var(--line)}
+.where dt{font-weight:500}
+.where dd{margin:2px 0 0;color:var(--soft);font-size:15px}
+@media (max-width:860px){.flow .wrap{grid-template-columns:minmax(0,1fr)}.where{position:static}}
+@media (max-width:480px){.tl li{grid-template-columns:4.3em 40px minmax(0,1fr);column-gap:8px}}
+
+/* 徵稿與徵集 */
+.call{background:var(--mist)}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,28px);margin-top:clamp(40px,5vw,72px)}
+.card{height:100%;display:flex;flex-direction:column;gap:14px;background:var(--paper);border:1px solid var(--line);border-radius:28px;padding:clamp(26px,2.6vw,38px)}
+.card .ic{width:48px;height:48px;color:var(--forest)}
+.who{margin:6px 0 0;font-size:15px;font-weight:500;color:var(--ember-t)}
+.theme{margin:0;font:300 clamp(22px,1.9vw,28px)/1.35 var(--sans);letter-spacing:.03em;color:var(--forest);text-wrap:balance}
+.card>p{margin:0}
+.spec{margin:6px 0 0;border-top:1px solid var(--line);font-size:15px}
+.spec div{display:grid;grid-template-columns:3.2em minmax(0,1fr);gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}
+.spec dt{color:var(--soft)}
+.spec dd{margin:0}
+.act{margin-top:auto;padding-top:14px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.qr{display:grid;justify-items:center;gap:4px;font-size:13px;color:var(--soft)}
+.qr img{width:92px;border-radius:12px;background:#fff;padding:5px}
+.via{font-size:15px;color:var(--soft);margin:0}
+.fine{margin:clamp(28px,3vw,44px) 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,28px);font-size:15px;color:var(--soft)}
+.fine p{margin:0;padding-top:14px;border-top:1px solid var(--line)}
+@media (max-width:960px){.cards,.fine{grid-template-columns:minmax(0,1fr);max-width:640px}}
+@media (max-width:600px){.qr{display:none}.act .btn{width:100%;justify-content:center}}
+
+/* 須知 */
+.notes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,4vw,56px) clamp(28px,5vw,80px);margin-top:clamp(36px,4vw,56px)}
+.note{display:grid;grid-template-columns:44px minmax(0,1fr);gap:18px;align-items:start}
+.note .ic{width:40px;height:40px;color:var(--forest)}
+.note p{margin:4px 0 0;color:var(--soft)}
+@media (max-width:700px){.notes{grid-template-columns:minmax(0,1fr)}}
+
+/* 頁尾 */
+.foot{background:var(--forest-f);color:#fff}
+.foot .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px 48px;align-items:center}
+.foot h2{color:#fff;margin:0 0 .3em}
+.foot .lede{color:rgba(255,255,255,.8)}
+.foot .cta{margin:0}
+.sign{grid-column:1/-1;display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding-top:32px;border-top:1px solid rgba(255,255,255,.2);font-size:14px;color:rgba(255,255,255,.78)}
+.sign img{width:76px;height:76px;border-radius:50%;background:#fff;padding:4px}
+.sign p{margin:0}
+.sign a{color:#fff}
+@media (max-width:760px){.foot .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="主選單">
+  <a class="mark" href="#top">和美高中 <b>79</b> 週年校慶</a>
+  <ul>
+    <li><a href="#flow">流程</a></li>
+    <li><a href="#call">徵稿</a></li>
+    <li><a href="#info">須知</a></li>
+  </ul>
+</nav>
+
+<header class="hero" id="top">
+  <div class="stage">
+    <figure class="ph main" data-f="img/hero-1.jpg"><img src="img/hero-1.jpg" alt="和美高中校園"></figure>
+    <svg class="rings" id="rings" aria-hidden="true"></svg>
+    <div class="pith" id="pith" aria-hidden="true"><b>0</b><small>週年</small></div>
+    <figure class="ph p2" data-f="hero-2.jpg"><img src="img/hero-2.jpg" alt="" loading="lazy"></figure>
+    <figure class="ph p3" data-f="hero-3.jpg"><img src="img/hero-3.jpg" alt="" loading="lazy"></figure>
+
+    <div class="copy" data-stagger>
+      <p class="kicker" data-r data-manual>彰化縣立和美高級中學・建校七十九週年校慶</p>
+      <h1 data-r data-manual><span class="o">7</span>ogether <span class="o">9</span>o</h1>
+      <p class="sub" data-r data-manual>聚力攜手 79 載，和美躍進 80 采</p>
+      <p class="when" data-r data-manual><b>115.12.19</b>星期六上午 9 點<br>校慶園遊會・校友暨退休教師回娘家</p>
+      <div class="cta" data-r data-manual>
+        <a class="btn alt" href="#flow">看當天流程</a>
+        <a class="btn ghost" href="#call">特刊徵稿</a>
+      </div>
+    </div>
+    <p class="capt">一年長一圈，79 道年輪是走過的年；<b>橙色那一圈</b>是正要長出的第 80 年。</p>
+    <div class="cue" aria-hidden="true"><span>往下捲動</span><i></i></div>
+  </div>
+</header>
+
+<main>
+<section class="band flow" id="flow">
+  <div class="wrap">
+    <header data-stagger>
+      <h2 data-r>12 月 19 日，當天這樣走</h2>
+      <p class="lede" data-r>上午 8:45 開場。全校的園遊會一路進行，校友與退休老師在 10:20 回到學校，兩條線在這裡交會。</p>
+      <ul class="legend" data-r><li><i></i>校慶園遊會</li><li><i class="o"></i>校友暨退休教師回娘家</li></ul>
+    </header>
+
+    <ol class="tl" data-stagger>
+      <li data-r><time><b>08:45</b><small>至 09:00</small></time><span class="rail"><i></i></span>
+        <div><h3>表演時間</h3><p>開幕前的暖場演出</p></div></li>
+      <li data-r><time><b>09:00</b><small>至 10:00</small></time><span class="rail"><i></i></span>
+        <div><h3>開幕典禮及頒獎</h3><p>活動中心</p><h3>園遊會開賣</h3><p>內集合場</p></div></li>
+      <li class="o br" data-r><time><b>10:20</b><small>至 13:00</small></time><span class="rail"><svg aria-hidden="true"><path d="M12 0C12 26 30 18 30 40"/></svg><i></i></span>
+        <div><h3>校友暨退休教師回娘家</h3><p>圖資大樓 2F 自學書坊</p></div></li>
+      <li class="o" data-r><time><b>10:30</b><small>至 11:00</small></time><span class="rail"><i></i></span>
+        <div><h3>報到</h3><p>現場有古箏演奏</p></div></li>
+      <li class="o" data-r><time><b>11:00</b><small>至 11:30</small></time><span class="rail"><i></i></span>
+        <div><h3>校友會及基金會會務報告</h3><p>圖資大樓 2F 自學書坊</p></div></li>
+      <li class="o" data-r><time><b>11:30</b><small>起</small></time><span class="rail"><i></i></span>
+        <div><h3>溫馨餐敘</h3><p>和老同學、老同事一起吃頓飯</p></div></li>
+    </ol>
+
+    <aside class="where" data-r>
+      <h3>地點一覽</h3>
+      <dl>
+        <div><dt>西園路 1 號大門</dt><dd>當天所有人員統一由此進出</dd></div>
+        <div><dt>活動中心</dt><dd>開幕典禮及頒獎</dd></div>
+        <div><dt>內集合場</dt><dd>園遊會攤位</dd></div>
+        <div><dt>圖資大樓 2F 自學書坊</dt><dd>校友暨退休教師回娘家、會務報告、餐敘</dd></div>
+      </dl>
+    </aside>
+  </div>
+</section>
+
+<section class="band call" id="call">
+  <div class="wrap">
+    <header data-stagger>
+      <h2 data-r>和高八十週年特刊，邀你一起寫進去</h2>
+      <p class="lede" data-r>迎接建校八十週年，特刊編輯小組向在校同學、校友與老同事徵稿，也徵集老照片和舊物件，一起拼出和高的八十年。</p>
+    </header>
+
+    <div class="cards">
+      <div data-speed="0"><article class="card" data-r>
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 19.5h8"/><path d="M3.5 15.5h5"/><path d="M3.5 11.5h3"/><path d="M13.2 19.2l.6-3.1 6.4-10.4 2.3 1.4-6.4 10.4z"/><path d="M18.9 7.9l2.3 1.4"/></svg>
+        <p class="who">給在校同學</p>
+        <h3 class="theme">「青衿有幸和高行」</h3>
+        <p>利用寒假，寫下在和高生活裡值得記住的點滴，為八十週年儲備佳作。</p>
+        <dl class="spec">
+          <div><dt>形式</dt><dd>散文 500–1,500 字，或新詩 15–30 行</dd></div>
+          <div><dt>題目</dt><dd>自訂</dd></div>
+          <div><dt>收件</dt><dd>由任課國文老師指導並收件</dd></div>
+        </dl>
+        <div class="act"><p class="via">有興趣的同學，直接找你的國文老師。</p></div>
+      </article></div>
+
+      <div data-speed=".07"><article class="card" data-r>
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 21c4.5-1.2 7.6-4.6 9.5-9.5"/><path d="M21.5 21c-4.5-1.2-7.6-4.6-9.5-9.5"/><circle cx="12" cy="6.5" r="3.2"/></svg>
+        <p class="who">給校友</p>
+        <h3 class="theme">「韶光曾共和高好」</h3>
+        <p>懷想在母校的青春歲月，也可以寫離開和高之後的經歷，讓學弟妹看見和高的教澤。</p>
+        <dl class="spec">
+          <div><dt>形式</dt><dd>散文 500–1,500 字，或新詩 15–30 行</dd></div>
+          <div><dt>題目</dt><dd>自訂</dd></div>
+          <div><dt>收件</dt><dd>線上投稿表單</dd></div>
+        </dl>
+        <div class="act">
+          <a class="btn" href="https://forms.gle/qvtaKhnR7yJoi1aw7" target="_blank" rel="noopener">我要投稿<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+          <span class="qr"><img src="assets/qr-writing.png" alt="特刊徵文表單 QR code" width="92" height="92">掃描投稿</span>
+        </div>
+      </article></div>
+
+      <div data-speed=".14"><article class="card" data-r>
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.5" width="16" height="13" rx="1.5"/><path d="M4 15.5l4.5-4 3.5 3 2.6-2.2 5.4 4.7"/><circle cx="15.6" cy="9.4" r="1.4"/><path d="M2.5 8V4h4"/><path d="M21.5 8V4h-4"/></svg>
+        <p class="who">給所有和高人</p>
+        <h3 class="theme">「八秩風華・時光拾遺」</h3>
+        <p>泛黃的畢業照、舊款制服、社團徽章、獎狀或成績單，只要能代表你和和美高中的連結，都歡迎。</p>
+        <dl class="spec">
+          <div><dt>徵集</dt><dd>老照片或舊物件，翻拍或拍下實物皆可</dd></div>
+          <div><dt>附上</dt><dd>照片或物件背後的故事</dd></div>
+          <div><dt>收件</dt><dd>線上投稿表單</dd></div>
+        </dl>
+        <div class="act">
+          <a class="btn" href="https://forms.gle/1X6yznoFccz6qsV38" target="_blank" rel="noopener">上傳照片與故事<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+          <span class="qr"><img src="assets/qr-relics.png" alt="老照片舊物徵集表單 QR code" width="92" height="92">掃描投稿</span>
+        </div>
+      </article></div>
+    </div>
+
+    <div class="fine" data-stagger>
+      <p data-r>凡投稿皆致贈小禮物，表達感謝之意。</p>
+      <p data-r>教職員與退休同仁的徵稿主題為「樹人共話和高情」，題目自訂，同樣使用校友投稿表單。</p>
+      <p data-r>也歡迎把這個頁面轉給更多和高人，一起見證和高的過去、現在與未來。</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="info">
+  <div class="wrap">
+    <h2 data-r>到校前請留意</h2>
+    <div class="notes" data-stagger>
+      <div class="note" data-r>
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 20.5V9.5L12 4l8.5 5.5v11"/><path d="M9 20.5v-6h6v6"/><path d="M2 20.5h20"/></svg>
+        <div><h3>交通與停車</h3><p>所有人員統一由西園路 1 號大門進出。校內車位有限，請盡量共乘或騎機車到校；校內車位已滿時，請改停學校周邊。</p></div>
+      </div>
+      <div class="note" data-r>
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v7.5"/><path d="M4.5 3v4.5a2.5 2.5 0 005 0V3"/><path d="M7 10.5V21"/><path d="M16.5 21V3c-2.6 1.6-3.5 5-3.5 8.5h3.5"/></svg>
+        <div><h3>自備環保餐具</h3><p>響應減塑，鼓勵大家帶自己的餐具與杯子來逛園遊會。</p></div>
+      </div>
+      <div class="note" data-r>
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 17.5h19v2.5h-19z"/><path d="M2.5 17.5c0-4.5 1.6-10 3.8-10 1.1 2.1 3 3.3 6.2 3.3 4.4 0 8 2 9 6.7"/><path d="M9 9.8l1.6-1.8M11.6 10.6l1.5-1.9"/></svg>
+        <div><h3>舊鞋救命</h3><p>圖書館當天舉辦舊鞋救命活動，募集運動鞋及大於 A4 的包包。詳情請見和美高中首頁。</p></div>
+      </div>
+      <div class="note" data-r>
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="2.2"/><path d="M12 6.8c0-2.4 1-3.8 2.5-3.8M9.8 9C7.4 9 6 8 6 6.5M14.2 9c2.4 0 3.8 1 3.8 2.5M12 11.2c0 2.4-1 3.8-2.5 3.8"/><path d="M12 11.2V21"/><path d="M4 4l16 16"/></svg>
+        <div><h3>懇辭花圈花籃</h3><p>為響應環保，懇辭花圈花籃，歡迎以代金贊助本校校慶基金，嘉惠學子。</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band foot">
+  <div class="wrap">
+    <div data-stagger>
+      <h2 data-r>一起把第 80 圈畫完</h2>
+      <p class="lede" data-r>一篇文章、一張老照片，都是和高年輪裡的一道線。</p>
+    </div>
+    <div class="cta">
+      <a class="btn alt" href="https://forms.gle/qvtaKhnR7yJoi1aw7" target="_blank" rel="noopener">徵文投稿</a>
+      <a class="btn light" href="https://forms.gle/1X6yznoFccz6qsV38" target="_blank" rel="noopener">老照片・舊物投稿</a>
+    </div>
+    <div class="sign">
+      <img src="assets/logo-115.png" alt="115 年園遊會環保標章" width="76" height="76">
+      <div>
+        <p>彰化縣立和美高級中學・彰化縣和美鎮西園路 1 號</p>
+        <p>和高八十週年特刊編輯小組 ・ <a href="visual-guidelines.html">視覺規範</a></p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/site.js"></script>
+<script>
+{
+  const H=window.HM, hero=document.querySelector('.hero'), nav=document.querySelector('.nav');
+  const clamp=H.clamp, seg=(p,a,b)=>clamp((p-a)/(b-a)), ease=t=>1-Math.pow(1-t,3);
+  const pith=document.getElementById('pith'), pn=pith.firstElementChild;
+  const R=H.rings(document.getElementById('rings'),{n:80,seed:79,onYear:y=>{pn.textContent=y;pith.classList.toggle('full',y>=80)}});
+  let intro=H.reduce?1:0;
+
+  function tick(){
+    const box=hero.getBoundingClientRect();
+    let p=0;
+    if(!H.reduce){const tot=hero.offsetHeight-innerHeight;p=tot>0?clamp(-box.top/tot):0}
+    const a=ease(seg(p,.04,.5)), b=ease(seg(p,.28,.72)), b2=ease(seg(p,.38,.88)), c=ease(seg(p,.62,.9));
+    const s=hero.style;
+    s.setProperty('--p',p.toFixed(4)); s.setProperty('--a',a.toFixed(4));
+    s.setProperty('--b',b.toFixed(4)); s.setProperty('--b2',b2.toFixed(4)); s.setProperty('--c',c.toFixed(4));
+    R.set(H.reduce?80:79*intro+seg(p,.3,.75));
+    nav.classList.toggle('solid',a>.6||box.bottom<innerHeight*.5);
+  }
+
+  if(!H.reduce){
+    const t0=performance.now();
+    const step=t=>{intro=ease(clamp((t-t0)/2600));tick();if(intro<1)requestAnimationFrame(step)};
+    requestAnimationFrame(step);
+  }
+  H.onScroll(tick); tick();
+  requestAnimationFrame(()=>document.querySelectorAll('.copy [data-r]').forEach(e=>e.classList.add('in')));
+}
+</script>
+</body>
+</html>
