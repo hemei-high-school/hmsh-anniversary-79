@@ -10,8 +10,11 @@
 | `visual-guidelines.html` | 視覺規範：年輪意象、色彩、字體、線條、動態 |
 | `assets/site.js` | 年輪產生器、依序進場、視差 |
 | `assets/base.css` | 共用色彩與字體變數 |
-| `img/hero-1.jpg` | 首屏主照片（今日校景，尚未放入） |
-| `img/era-01.jpg` 等 | 老照片時間軸；年份與說明在 `index.html` 的 `data-y`、`data-cap` 修改，規格見視覺規範「版面與照片」 |
+| `img/hero-1.jpg` | 首屏主照片（運動會進場） |
+| `img/era-<民國年>.jpg` | 老照片時間軸；`index.html` 的 `data-y`＝民國年 − 36、`data-cap` 寫地點 |
+| `img/now-*.jpg`、`img/g-*.jpg` | 時間軸終點的「現在」照片、「這一年，在和高」照片牆 |
+
+照片一律轉成 JPG 品質 80 並移除 EXIF（含 GPS）；原始檔留在 Drive `115校慶-行銷/校景變遷`、`精彩照片`。
 
 本機預覽：`python3 -m http.server` 後開 `http://localhost:8000`（直接雙擊 HTML 也能看，但字型與部分功能以伺服器開啟為準）。
 

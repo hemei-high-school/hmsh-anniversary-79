@@ -31,10 +31,11 @@
 .ph.empty::before{content:attr(data-f);position:absolute;right:16px;bottom:14px;font:500 13px var(--num);color:rgba(255,255,255,.6);z-index:2}
 .main{inset:0;z-index:1;clip-path:inset(calc(var(--a)*12svh) calc(var(--a)*5vw) calc(var(--a)*12svh) calc(var(--a)*47vw) round calc(var(--a)*28px))}
 .main img{transform:scale(calc(1.12 - var(--a)*.12))}
-.main::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(4,26,14,.84),rgba(4,26,14,.42) 52%,rgba(4,26,14,.12));opacity:calc(1 - var(--a))}
+.main::before{content:"";position:absolute;inset:0;z-index:1;background:#08321c;opacity:calc(var(--a)*.86)}
+.main::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(4,26,14,.9),rgba(4,26,14,.72) 38%,rgba(4,26,14,.3) 68%,rgba(4,26,14,.15));opacity:calc(1 - var(--a))}
 .slot{position:absolute;z-index:3;border-radius:22px;overflow:hidden;background:#d9d2c3;box-shadow:0 30px 60px -30px rgba(8,50,28,.45)}
-.p2{width:min(21vw,300px);aspect-ratio:4/5;left:max(44vw,calc(5vw + var(--cw) + 28px));bottom:7svh;transform:translateY(calc((1 - var(--b))*80svh))}
-.p3{width:min(15vw,220px);aspect-ratio:1;right:3vw;top:8svh;opacity:0;transform:translateY(60px);transition:opacity .9s var(--ease),transform 1.2s var(--ease)}
+.p2{width:min(25vw,360px);aspect-ratio:3/2;left:max(44vw,calc(5vw + var(--cw) + 28px));bottom:7svh;transform:translateY(calc((1 - var(--b))*80svh))}
+.p3{width:min(18vw,260px);aspect-ratio:4/3;right:3vw;top:8svh;opacity:0;transform:translateY(60px);transition:opacity .9s var(--ease),transform 1.2s var(--ease)}
 .p3.has{opacity:1;transform:none}
 .era{inset:0;opacity:0;transform:translateY(12%) scale(1.06);transition:opacity .9s var(--ease),transform 1.2s var(--ease)}
 .era.on{opacity:1;transform:none}
@@ -75,8 +76,8 @@ h1{margin:0;font:200 clamp(56px,7.2vw,116px)/.95 var(--num);letter-spacing:-.04e
   .hero{--rw:min(96vw,62svh)}
   .rings,.pith{left:50%;top:77svh}
   .pith small{display:none}
-  .p2{width:34vw;left:auto;right:6vw;bottom:auto;top:49svh}
-  .p3{width:28vw;right:auto;left:6vw;top:52svh}
+  .p2{width:50vw;left:auto;right:4vw;bottom:auto;top:50svh}
+  .p3{width:38vw;right:auto;left:4vw;top:52svh}
   .era figcaption{left:8px;bottom:8px;font-size:12px;padding:3px 9px}
   .era.empty::before{display:none}
   .capt{display:none}
@@ -118,6 +119,15 @@ h1{margin:0;font:200 clamp(56px,7.2vw,116px)/.95 var(--num);letter-spacing:-.04e
 .where dd{margin:2px 0 0;color:var(--soft);font-size:15px}
 @media (max-width:860px){.flow .wrap{grid-template-columns:minmax(0,1fr)}.where{position:static}}
 @media (max-width:480px){.tl li{grid-template-columns:4.3em 40px minmax(0,1fr);column-gap:8px}}
+
+/* 這一年：三欄照片，各欄捲動速度不同 */
+.now{padding-top:0}
+.gal{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr) minmax(0,1fr);gap:clamp(12px,1.6vw,22px);margin-top:clamp(28px,3vw,44px);align-items:start}
+.col{display:grid;gap:clamp(12px,1.6vw,22px)}
+.gal .ph{position:relative;border-radius:22px;margin:0}
+.gal img{width:100%;height:auto}
+.gal .col:nth-child(2){margin-top:12%}
+@media (max-width:700px){.gal{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.gal .col:nth-child(2){grid-column:1/-1;grid-row:2;margin-top:0;grid-template-columns:1fr 1fr}}
 
 /* 徵稿與徵集 */
 .call{background:var(--mist)}
@@ -176,15 +186,18 @@ h1{margin:0;font:200 clamp(56px,7.2vw,116px)/.95 var(--num);letter-spacing:-.04e
     <figure class="ph main" data-f="img/hero-1.jpg"><img src="img/hero-1.jpg" alt="和美高中校園"></figure>
     <svg class="rings" id="rings" aria-hidden="true"></svg>
     <div class="pith" id="pith" aria-hidden="true"><b>0</b><small>週年</small></div>
-    <!-- 老照片時間軸：data-y 是第幾年（捲到這一年就換上），data-cap 是左下說明。
+    <!-- 老照片時間軸：data-y 是第幾週年（＝民國年 − 36；捲到這一年就換上，並停留一下），data-cap 是左下說明。
          依序輪流放進 p2、p3 兩個框；換照片只要改 img 檔名、data-y、data-cap 與 figcaption。 -->
     <div class="slot p2">
-      <figure class="ph era" data-y="1" data-f="era-01.jpg" data-cap="這一年的照片，徵集中" style="background:linear-gradient(160deg,#cdb99c,#8b765a)"><img src="img/era-01.jpg" alt="第 1 年的校園" loading="lazy"><figcaption>第 1 年</figcaption></figure>
-      <figure class="ph era" data-y="60" data-f="era-60.jpg" data-cap="這一年的照片，徵集中" style="background:linear-gradient(160deg,#a9c49a,#5c8a58)"><img src="img/era-60.jpg" alt="第 60 年的校園" loading="lazy"><figcaption>第 60 年</figcaption></figure>
+      <figure class="ph era" data-y="22" data-f="era-58.jpg" data-cap="校門口"><img src="img/era-58.jpg" alt="民國 58 年的校門口，黑白照片" loading="lazy"><figcaption>民國 58 年</figcaption></figure>
+      <figure class="ph era" data-y="37" data-f="era-73.jpg" data-cap="東邊大樓"><img src="img/era-73.jpg" alt="民國 73 年的東邊大樓" loading="lazy"><figcaption>民國 73 年</figcaption></figure>
+      <figure class="ph era" data-y="66" data-f="era-102.jpg" data-cap="校門入口"><img src="img/era-102.jpg" alt="民國 102 年的校門入口" loading="lazy"><figcaption>民國 102 年</figcaption></figure>
+      <figure class="ph era" data-y="79" data-f="now-violin.jpg" data-cap=""><img src="img/now-violin.jpg" alt="學生在校園裡拉小提琴" loading="lazy"><figcaption>現在</figcaption></figure>
     </div>
     <div class="slot p3">
-      <figure class="ph era" data-y="40" data-f="era-40.jpg" data-cap="這一年的照片，徵集中" style="background:linear-gradient(160deg,#c4bd98,#7d7d55)"><img src="img/era-40.jpg" alt="第 40 年的校園" loading="lazy"><figcaption>第 40 年</figcaption></figure>
-      <figure class="ph era" data-y="70" data-f="era-70.jpg" data-cap="這一年的照片，徵集中" style="background:linear-gradient(160deg,#9fd25a,#4f9a3c)"><img src="img/era-70.jpg" alt="第 70 年的校園" loading="lazy"><figcaption>第 70 年</figcaption></figure>
+      <figure class="ph era" data-y="31" data-f="era-67.jpg" data-cap="內操場"><img src="img/era-67.jpg" alt="民國 67 年的內操場與兩棵大樹" loading="lazy"><figcaption>民國 67 年</figcaption></figure>
+      <figure class="ph era" data-y="46" data-f="era-82.jpg" data-cap="校園東側"><img src="img/era-82.jpg" alt="民國 82 年的校園東側" loading="lazy"><figcaption>民國 82 年</figcaption></figure>
+      <figure class="ph era" data-y="79" data-f="now-band.jpg" data-cap=""><img src="img/now-band.jpg" alt="管樂社在戶外演奏" loading="lazy"><figcaption>現在</figcaption></figure>
     </div>
 
     <div class="copy" data-stagger>
@@ -235,6 +248,17 @@ h1{margin:0;font:200 clamp(56px,7.2vw,116px)/.95 var(--num);letter-spacing:-.04e
         <div><dt>圖資大樓 2F 自學書坊</dt><dd>校友暨退休教師回娘家、會務報告、餐敘</dd></div>
       </dl>
     </aside>
+  </div>
+</section>
+
+<section class="band now" aria-labelledby="now-h">
+  <div class="wrap">
+    <h2 id="now-h" data-r>這一年，在和高</h2>
+    <div class="gal">
+      <div class="col" data-speed="0"><figure class="ph" data-r><img src="img/g-run.jpg" alt="運動會上全力衝刺的選手" loading="lazy" width="933" height="1400"></figure></div>
+      <div class="col" data-speed=".1"><figure class="ph" data-r><img src="img/g-gym.jpg" alt="活動中心裡同學們一起把東西拋向空中" loading="lazy" width="1400" height="933"></figure><figure class="ph" data-r><img src="img/g-stage.jpg" alt="舞台前泡泡飛舞，同學們舉起手機" loading="lazy" width="1400" height="931"></figure></div>
+      <div class="col" data-speed=".04"><figure class="ph" data-r><img src="img/g-crowd.jpg" alt="下課時間走廊上滿滿的同學" loading="lazy" width="933" height="1400"></figure></div>
+    </div>
   </div>
 </section>
 
@@ -353,7 +377,18 @@ h1{margin:0;font:200 clamp(56px,7.2vw,116px)/.95 var(--num);letter-spacing:-.04e
   const pith=document.getElementById('pith'), pn=pith.firstElementChild;
   const capY=document.getElementById('capY'), capT=document.getElementById('capT');
   const eras=[...document.querySelectorAll('.era')].map(e=>({e,y:+e.dataset.y,slot:e.parentNode,cap:e.dataset.cap||''}));
-  const N=79, p3=document.querySelector('.p3');
+  const N=79, BASE=36, DWELL=5, p3=document.querySelector('.p3');
+  const stops=[...new Set(eras.map(x=>x.y))].filter(y=>y<N).sort((a,b)=>a-b);
+  const TOTAL=(N-1)+DWELL*stops.length;
+  /* 捲動距離 → 年份：遇到有照片的年份先停一下，讓人看得到照片 */
+  function toYear(u){
+    let y=1;
+    for(const st of stops){
+      if(u<=st-y)return y+u; u-=st-y; y=st;
+      if(u<=DWELL)return y; u-=DWELL;
+    }
+    return Math.min(N,y+u);
+  }
   /* 捲到第 y 年：每個框顯示「已到達的最後一張」，之前的往上淡出、之後的在下方待命 */
   function year(y){
     pn.textContent=Math.max(1,y); pith.classList.toggle('full',y>=N);
@@ -364,8 +399,8 @@ h1{margin:0;font:200 clamp(56px,7.2vw,116px)/.95 var(--num);letter-spacing:-.04e
       x.e.classList.toggle('on',mine===x); x.e.classList.toggle('past',x.y<=y&&mine!==x);
       if(x.y<=y)cur=x;
     });
-    capY.textContent='第 '+Math.max(1,y)+' 年';
-    capT.textContent=y>=N?'一年長一圈。橙色那一圈，是今年。':(cur&&y-cur.y<8?cur.cap:'一年長一圈。');
+    capY.textContent='民國 '+(Math.max(1,y)+BASE)+' 年';
+    capT.textContent=y>=N?'一年長一圈。橙色那一圈，是今年。':(cur&&y===cur.y&&cur.cap?cur.cap:'一年長一圈。');
   }
   const R=H.rings(document.getElementById('rings'),{n:N,seed:79,onYear:year});
   let intro=H.reduce?1:0;
@@ -378,7 +413,7 @@ h1{margin:0;font:200 clamp(56px,7.2vw,116px)/.95 var(--num);letter-spacing:-.04e
     const s=hero.style;
     s.setProperty('--p',p.toFixed(4)); s.setProperty('--a',a.toFixed(4));
     s.setProperty('--b',b.toFixed(4)); s.setProperty('--b2',b2.toFixed(4)); s.setProperty('--c',c.toFixed(4));
-    R.set(H.reduce?N:intro+(N-1)*seg(p,.12,.9));
+    R.set(H.reduce?N:intro+toYear(TOTAL*seg(p,.12,.9))-1);
     nav.classList.toggle('solid',a>.6||box.bottom<innerHeight*.5);
   }
 
