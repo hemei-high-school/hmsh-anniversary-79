@@ -14,7 +14,7 @@
 | `img/era-<民國年>.jpg` | 老照片時間軸；`index.html` 的 `data-y`＝民國年 − 36、`data-cap` 寫地點 |
 | `img/now-*.jpg`、`img/g-*.jpg` | 時間軸終點的「現在」照片、「這一年，在和高」照片牆 |
 
-照片一律轉成 JPG 品質 80 並移除 EXIF（含 GPS）；原始檔留在 Drive `115校慶-行銷/校景變遷`、`精彩照片`。
+照片一律用 `tools/web_photo.py` 轉成 JPG 品質 80 並移除 EXIF（含 GPS）；原始檔留在 Drive `115校慶-行銷/校景變遷`、`精彩照片`。
 
 本機預覽：`python3 -m http.server` 後開 `http://localhost:8000`（直接雙擊 HTML 也能看，但字型與部分功能以伺服器開啟為準）。
 
