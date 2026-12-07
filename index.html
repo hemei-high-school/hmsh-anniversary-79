@@ -191,8 +191,18 @@ h1{margin:0;font:300 clamp(56px,7.2vw,116px)/.95 var(--num);letter-spacing:-.04e
 .now{padding-top:clamp(56px,7vw,110px)}
 .gal{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr) minmax(0,1fr);gap:clamp(12px,1.6vw,22px);margin-top:clamp(28px,3vw,44px);align-items:start}
 .col{display:grid;gap:clamp(12px,1.6vw,22px)}
-.gal .ph{position:relative;border-radius:22px;margin:0}
-.gal img{width:100%;height:auto}
+.nowhead{text-align:center;max-width:40em;margin-inline:auto}
+.nowhead h2{margin-bottom:.3em}
+.nowhead .lede{margin:0 auto;color:var(--soft)}
+.nowk{display:flex;align-items:center;justify-content:center;gap:14px;margin:0 0 18px;font:300 clamp(22px,2.4vw,30px)/1 var(--num);letter-spacing:.02em;color:var(--soft)}
+.nowk .o{color:var(--ember);font-weight:500}
+.nowk i{display:block;width:clamp(48px,8vw,110px);height:1px;background:linear-gradient(90deg,currentColor,var(--ember));transform-origin:left;transition:transform 1.4s var(--ease) .3s}
+.js .nowk:not(.in) i{transform:scaleX(0)}
+.gal .ph{position:relative;border-radius:22px;margin:0;overflow:hidden}
+.gal img{width:100%;height:auto;display:block;transform:scale(calc(1 + var(--z,0)*.16));transform-origin:50% 50%;will-change:transform}
+/* 照片進場：由下往上掀開，比一般的淡入更像「翻開相簿」 */
+.motion .gal .ph img{clip-path:inset(100% 0 0 0);transition:clip-path 1.3s var(--ease);transition-delay:calc(var(--i,0) * 140ms)}
+.motion .gal .ph.in img{clip-path:inset(0)}
 .gal .col:nth-child(2){margin-top:12%}
 @media (max-width:700px){.gal{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.gal .col:nth-child(2){grid-column:1/-1;grid-row:2;margin-top:0;grid-template-columns:1fr 1fr}}
 
@@ -264,8 +274,8 @@ h1{margin:0;font:300 clamp(56px,7.2vw,116px)/.95 var(--num);letter-spacing:-.04e
   <a class="mark" href="#top">和美高中 <b>79</b> 週年校慶</a>
   <ul>
     <li><a href="#flow">流程</a></li>
-    <li><a href="#call">徵稿</a></li>
     <li><a href="#info">須知</a></li>
+    <li><a href="#call">徵稿</a></li>
   </ul>
 </nav>
 
@@ -352,13 +362,41 @@ h1{margin:0;font:300 clamp(56px,7.2vw,116px)/.95 var(--num);letter-spacing:-.04e
   <div class="mapspace" id="mapspace"></div>
 </section>
 
+<section class="band" id="info">
+  <div class="wrap">
+    <h2 data-r>到校前請留意</h2>
+    <div class="notes" data-stagger>
+      <div class="note" data-r>
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 20.5V9.5L12 4l8.5 5.5v11"/><path d="M9 20.5v-6h6v6"/><path d="M2 20.5h20"/></svg>
+        <div><h3>交通與停車</h3><p>所有人員統一由西園路 31 號大門進出。校內車位有限，請盡量共乘或騎機車到校；校內車位已滿時，請改停學校周邊。</p></div>
+      </div>
+      <div class="note" data-r>
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v7.5"/><path d="M4.5 3v4.5a2.5 2.5 0 005 0V3"/><path d="M7 10.5V21"/><path d="M16.5 21V3c-2.6 1.6-3.5 5-3.5 8.5h3.5"/></svg>
+        <div><h3>自備環保餐具</h3><p>響應減塑，鼓勵大家帶自己的餐具與杯子來逛園遊會。</p></div>
+      </div>
+      <div class="note" data-r>
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 17.5h19v2.5h-19z"/><path d="M2.5 17.5c0-4.5 1.6-10 3.8-10 1.1 2.1 3 3.3 6.2 3.3 4.4 0 8 2 9 6.7"/><path d="M9 9.8l1.6-1.8M11.6 10.6l1.5-1.9"/></svg>
+        <div><h3>舊鞋救命</h3><p>圖書館當天舉辦舊鞋救命活動，募集運動鞋及大於 A4 的包包。詳情請見和美高中首頁。</p></div>
+      </div>
+      <div class="note" data-r>
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="2.2"/><path d="M12 6.8c0-2.4 1-3.8 2.5-3.8M9.8 9C7.4 9 6 8 6 6.5M14.2 9c2.4 0 3.8 1 3.8 2.5M12 11.2c0 2.4-1 3.8-2.5 3.8"/><path d="M12 11.2V21"/><path d="M4 4l16 16"/></svg>
+        <div><h3>懇辭花圈花籃</h3><p>為響應環保，懇辭花圈花籃，歡迎以代金贊助本校校慶基金，嘉惠學子。</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="band now" aria-labelledby="now-h">
   <div class="wrap">
-    <h2 id="now-h" data-r>這一年，在和高</h2>
-    <div class="gal">
-      <div class="col" data-speed="0"><figure class="ph" data-r><img src="img/g-run.jpg" alt="運動會上全力衝刺的選手" loading="lazy" width="933" height="1400"></figure></div>
-      <div class="col" data-speed=".1"><figure class="ph" data-r><img src="img/g-gym.jpg" alt="活動中心裡同學們一起把東西拋向空中" loading="lazy" width="1400" height="933"></figure><figure class="ph" data-r><img src="img/g-stage.jpg" alt="舞台前泡泡飛舞，同學們舉起手機" loading="lazy" width="1400" height="931"></figure></div>
-      <div class="col" data-speed=".04"><figure class="ph" data-r><img src="img/g-crowd.jpg" alt="下課時間走廊上滿滿的同學" loading="lazy" width="933" height="1400"></figure></div>
+    <header class="nowhead" data-stagger>
+      <p class="nowk" data-r><span>79</span><i></i><span class="o">80</span></p>
+      <h2 id="now-h" data-r>這一年，在和高</h2>
+      <p class="lede" data-r>第 79 圈正在長成，第 80 圈從這裡開始。</p>
+    </header>
+    <div class="gal" data-stagger>
+      <div class="col" data-speed="-.05"><figure class="ph" data-r><img src="img/g-run.jpg" alt="運動會上全力衝刺的選手" loading="lazy" width="933" height="1400"></figure></div>
+      <div class="col" data-speed=".14"><figure class="ph" data-r><img src="img/g-gym.jpg" alt="活動中心裡同學們一起把東西拋向空中" loading="lazy" width="1400" height="933"></figure><figure class="ph" data-r><img src="img/g-stage.jpg" alt="舞台前泡泡飛舞，同學們舉起手機" loading="lazy" width="1400" height="931"></figure></div>
+      <div class="col" data-speed=".03"><figure class="ph" data-r><img src="img/g-crowd.jpg" alt="下課時間走廊上滿滿的同學" loading="lazy" width="933" height="1400"></figure></div>
     </div>
   </div>
 </section>
@@ -398,30 +436,6 @@ h1{margin:0;font:300 clamp(56px,7.2vw,116px)/.95 var(--num);letter-spacing:-.04e
     <div class="fine" data-stagger>
       <p data-r>凡投稿皆致贈小禮物，表達感謝之意。</p>
       <p data-r>也歡迎把這個頁面轉給更多和高人，一起見證和高的過去、現在與未來。</p>
-    </div>
-  </div>
-</section>
-
-<section class="band" id="info">
-  <div class="wrap">
-    <h2 data-r>到校前請留意</h2>
-    <div class="notes" data-stagger>
-      <div class="note" data-r>
-        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 20.5V9.5L12 4l8.5 5.5v11"/><path d="M9 20.5v-6h6v6"/><path d="M2 20.5h20"/></svg>
-        <div><h3>交通與停車</h3><p>所有人員統一由西園路 31 號大門進出。校內車位有限，請盡量共乘或騎機車到校；校內車位已滿時，請改停學校周邊。</p></div>
-      </div>
-      <div class="note" data-r>
-        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v7.5"/><path d="M4.5 3v4.5a2.5 2.5 0 005 0V3"/><path d="M7 10.5V21"/><path d="M16.5 21V3c-2.6 1.6-3.5 5-3.5 8.5h3.5"/></svg>
-        <div><h3>自備環保餐具</h3><p>響應減塑，鼓勵大家帶自己的餐具與杯子來逛園遊會。</p></div>
-      </div>
-      <div class="note" data-r>
-        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 17.5h19v2.5h-19z"/><path d="M2.5 17.5c0-4.5 1.6-10 3.8-10 1.1 2.1 3 3.3 6.2 3.3 4.4 0 8 2 9 6.7"/><path d="M9 9.8l1.6-1.8M11.6 10.6l1.5-1.9"/></svg>
-        <div><h3>舊鞋救命</h3><p>圖書館當天舉辦舊鞋救命活動，募集運動鞋及大於 A4 的包包。詳情請見和美高中首頁。</p></div>
-      </div>
-      <div class="note" data-r>
-        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="2.2"/><path d="M12 6.8c0-2.4 1-3.8 2.5-3.8M9.8 9C7.4 9 6 8 6 6.5M14.2 9c2.4 0 3.8 1 3.8 2.5M12 11.2c0 2.4-1 3.8-2.5 3.8"/><path d="M12 11.2V21"/><path d="M4 4l16 16"/></svg>
-        <div><h3>懇辭花圈花籃</h3><p>為響應環保，懇辭花圈花籃，歡迎以代金贊助本校校慶基金，嘉惠學子。</p></div>
-      </div>
     </div>
   </div>
 </section>
@@ -556,6 +570,17 @@ h1{margin:0;font:300 clamp(56px,7.2vw,116px)/.95 var(--num);letter-spacing:-.04e
       map.style.transform=`translate(${tx.toFixed(1)}px,${ty.toFixed(1)}px) scale(${s.toFixed(4)})`;
     };
     H.onScroll(tick); tick();
+  }
+}
+
+/* 這一年：照片在畫面中由微微放大慢慢拉回原尺寸，像鏡頭往後退 */
+{
+  const H=window.HM, imgs=[...document.querySelectorAll('.gal img')];
+  if(!H.reduce&&imgs.length){
+    const run=()=>{const vh=innerHeight;imgs.forEach(im=>{const r=im.parentNode.getBoundingClientRect();
+      if(r.bottom<-50||r.top>vh+50)return;
+      const q=H.clamp((vh-r.top)/(vh+r.height));im.style.setProperty('--z',(1-q).toFixed(3))})};
+    H.onScroll(run);run();
   }
 }
 </script>
