@@ -1,21 +1,21 @@
 <!DOCTYPE html>
 <html lang="zh-Hant-TW"><head><meta charset="utf-8">
-<!-- footer 背景「迎向 80」：banner 的年輪是走過的 79 年，這裡是地平線上將升起的第 80 年。
+<!-- footer 背景「迎向 80」（加高版：山丘量體加大，壓住頁面底部）：banner 的年輪是走過的 79 年，這裡是地平線上將升起的第 80 年。
      紙雕山丘（綠）＋從山後升起的太陽（橘）＋通往太陽的虛線小路。左側壓低留給 footer 文字。 -->
 <style>
-html,body{margin:0;width:2400px;height:600px;overflow:hidden;background:#08321c}
+html,body{margin:0;width:2400px;height:800px;overflow:hidden;background:#08321c}
 svg{display:block}
 </style></head><body>
-<svg id="s" width="2400" height="600" viewBox="0 0 2400 600">
+<svg id="s" width="2400" height="800" viewBox="0 0 2400 800">
   <defs>
-    <radialGradient id="sky" cx="1880" cy="430" r="1300" gradientUnits="userSpaceOnUse">
+    <radialGradient id="sky" cx="1990" cy="470" r="1400" gradientUnits="userSpaceOnUse">
       <stop offset="0" stop-color="#1d5a35"/><stop offset=".18" stop-color="#124a2b"/><stop offset=".5" stop-color="#0a3720"/><stop offset="1" stop-color="#08321c"/>
     </radialGradient>
     <filter id="sh" x="-10%" y="-40%" width="120%" height="180%"><feDropShadow dx="0" dy="-6" stdDeviation="10" flood-color="#021a0d" flood-opacity=".55"/></filter>
     <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="18"/></filter>
     <linearGradient id="sun" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb070"/><stop offset=".55" stop-color="#f26a1b"/><stop offset="1" stop-color="#d9560f"/></linearGradient>
   </defs>
-  <rect width="2400" height="600" fill="url(#sky)"/>
+  <rect width="2400" height="800" fill="url(#sky)"/>
   <g id="sunG"></g>
   <g id="hills"></g>
 </svg>
@@ -23,7 +23,7 @@ svg{display:block}
 const NS='http://www.w3.org/2000/svg';
 const mk=(p,tag,a)=>{const e=document.createElementNS(NS,tag);for(const k in a)e.setAttribute(k,a[k]);document.getElementById(p).appendChild(e);return e};
 let sd=80;const rnd=()=>(sd=sd*16807%2147483647)/2147483647;
-const SX=1880, SY=430;              // 太陽中心（被山擋住下半）
+const SX=1990, SY=470;              // 太陽中心（被山擋住下半）
 // 太陽：外圈光暈（三層紙板）＋本體
 mk('sunG','circle',{cx:SX,cy:SY,r:150,fill:'#ff9a5c',opacity:.22,filter:'url(#glow)'});
 mk('sunG','circle',{cx:SX,cy:SY,r:128,fill:'url(#sun)'});
@@ -32,10 +32,11 @@ mk('sunG','circle',{cx:SX,cy:SY,r:128,fill:'url(#sun)'});
 
 // 山丘：由遠到近，越近越亮、越高；左側壓低給文字
 const layers=[
-  {base:470,amp:95, col:'#0b4426',seed:3},
-  {base:505,amp:105,col:'#0e532f',seed:7},
-  {base:540,amp:90, col:'#116137',seed:11},
-  {base:575,amp:70, col:'#156d3f',seed:19},
+  {base:560,amp:115,col:'#0b4426',seed:3},
+  {base:610,amp:130,col:'#0e532f',seed:7},
+  {base:660,amp:120,col:'#116137',seed:11},
+  {base:715,amp:95, col:'#156d3f',seed:19},
+  {base:765,amp:60, col:'#197846',seed:23},
 ];
 const hill=(L,x)=>{ // x→y：右側隆起成圓丘、左側趨平
   const t=x/2400, rise=Math.pow(t,1.5);
@@ -44,17 +45,17 @@ const hill=(L,x)=>{ // x→y：右側隆起成圓丘、左側趨平
 };
 const tops=[];
 layers.forEach((L,i)=>{
-  let d='M0 600';const pts=[];
+  let d='M0 800';const pts=[];
   for(let x=0;x<=2400;x+=8){const y=hill(L,x);pts.push([x,y]);d+=` L${x} ${y.toFixed(1)}`}
-  d+=' L2400 600Z';tops.push(pts);
+  d+=' L2400 800Z';tops.push(pts);
   mk('hills','path',{d,fill:L.col,filter:'url(#sh)'});
 });
 // 虛線小路：從最近那層左下，蜿蜒爬上，消失在太陽下方的山稜
-const near=tops[3], far=tops[0];
+const near=tops[4], far=tops[0];
 const P=[];
 for(let k=0;k<=40;k++){
   const u=k/40, x=900+u*(SX-60-900)+Math.sin(u*Math.PI*2.2)*90*(1-u);
-  const yN=hill(layers[3],x)+ (600-hill(layers[3],x))*(1-u)*.55, yF=hill(layers[0],SX-40);
+  const yN=hill(layers[4],x)+ (800-hill(layers[4],x))*(1-u)*.55, yF=hill(layers[0],SX-40);
   const y=yN*(1-u*u)+ (yF+6)*(u*u);
   P.push([x,y]);
 }
