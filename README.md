@@ -15,6 +15,7 @@
 | `img/now-*.jpg`、`img/g-*.jpg` | 時間軸終點的「現在」照片、「這一年，在和高」照片牆 |
 | `img/map.jpg` | 流程段的校園地圖，取自 `hmjh-campus-map` v16-02 無文字底圖；地點標示（點、線、文字卡）寫在 `index.html`，座標是原圖 2560×1807 的像素 |
 | `promo/banner-2000x400.html`／`.png` | 學校網站用 banner（紙雕年輪版）；年輪形狀沿用 `assets/site.js`。改完 HTML 執行 `promo/render.sh` 重新截成 PNG（需本機 Google Chrome，尺寸從檔名讀取） |
+| `promo/footer-bg-2400x600.html`／`.png`、`promo/footer-school-site.snippet.html` | 學校網站 footer：背景圖（同一棵樹錨在右下、外圈只留兩層）與貼進後台的 HTML。背景圖要先上傳到學校網站檔案管理，再把 snippet 裡的網址換成實際位置 |
 
 照片一律用 `tools/web_photo.py` 轉成 JPG 品質 80 並移除 EXIF（含 GPS）；原始檔留在 Drive `115校慶-行銷/校景變遷`、`精彩照片`。
 

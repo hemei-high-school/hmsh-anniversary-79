@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8">
+<link rel="stylesheet" href="../assets/base.css">
+<!-- footer 背景：banner 同一棵樹，放大後錨在右下角；文字由學校網站 footer 的 HTML 提供 -->
+<style>
+:root{color-scheme:light}
+html,body{margin:0;width:2400px;height:600px;overflow:hidden;background:#08321c}
+.b{position:relative;width:2400px;height:600px;overflow:hidden;color:#fff;
+  background:radial-gradient(1100px 700px at 2180px 560px,#0a3d22,#08321c 70%)}
+svg.art{position:absolute;inset:0;width:2400px;height:600px}
+.line{fill:none;stroke:rgba(255,255,255,.2);stroke-width:.7}
+.line.r10{stroke:rgba(255,255,255,.5);stroke-width:1.2}
+.line.rnow{stroke:var(--ember);stroke-width:3.2}
+.crack{fill:none;stroke:rgba(255,255,255,.5);stroke-width:1}
+.pith{position:absolute;left:1810px;top:200px;transform:translate(-50%,-50%);display:grid;justify-items:center;text-align:center}
+.pith b{font:200 60px/1 var(--num);letter-spacing:-.03em;color:var(--ember)}
+.pith small{font:400 15px/1.2 var(--sans);opacity:.8;margin-top:2px}
+
+.copy{position:absolute;left:92px;top:50%;transform:translateY(-50%);display:flex;align-items:center;gap:50px}
+.logo{width:200px;height:200px;border-radius:50%;background:#fff;display:grid;place-items:center;flex:none;
+  box-shadow:0 18px 36px -12px rgba(0,0,0,.55),0 3px 8px rgba(0,0,0,.25)}
+.logo img{width:152px}
+.kicker{margin:0 0 6px;font:400 20px/1.3 var(--sans);opacity:.72;letter-spacing:.06em}
+h1{margin:0;font:300 132px/.9 var(--num);letter-spacing:-.045em;white-space:nowrap;text-shadow:0 10px 30px rgba(0,0,0,.35)}
+.sub{margin:18px 0 0;font:400 32px/1.3 var(--sans);letter-spacing:.1em}
+
+.info{position:absolute;left:1085px;top:50%;transform:translateY(-50%);color:rgba(255,255,255,.78)}
+.date{font:300 46px/1 var(--num);letter-spacing:-.01em;color:#fff;font-variant-numeric:tabular-nums}
+.date small{font:400 18px var(--sans);margin-left:10px;letter-spacing:.06em;opacity:.8}
+.ev{margin:12px 0 0;font:400 18px/1.7 var(--sans)}
+.ev .t{display:inline-block;min-width:3.4em;font:500 18px var(--num)}
+.pill{display:inline-flex;align-items:center;gap:.5em;margin-top:18px;height:46px;padding:0 22px;border-radius:999px;background:var(--ember);color:#1d0e04;font:600 19px/1 var(--sans);letter-spacing:.04em;
+  box-shadow:0 12px 24px -10px rgba(0,0,0,.6),0 2px 4px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.3)}
+.pill svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+</style></head><body>
+<div class="b">
+  <svg class="art" id="art" viewBox="0 0 2400 600">
+    <defs>
+      <filter id="sh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="6" dy="12" stdDeviation="14" flood-color="#000" flood-opacity=".45"/></filter>
+      <filter id="sh2" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="4" dy="8" stdDeviation="7" flood-color="#021a0d" flood-opacity=".55"/></filter>
+      <linearGradient id="hl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".10"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    </defs>
+    <g id="tree" transform="translate(2180 600) scale(1.15) rotate(-8)"></g>
+  </svg>
+  <svg id="gen" style="display:none"></svg>
+</div>
+<script src="../assets/site.js"></script>
+<script>
+// 用網頁同一支年輪產生器（seed 79）取形狀，再重組成紙雕層
+const gen=document.getElementById('gen');
+const R=HM.rings(gen,{n:79,seed:79});R.set(79);
+const rings=R.paths.map(p=>p.getAttribute('d'));
+const bark=gen.querySelector('.bark').getAttribute('d').split('M').filter(Boolean)[0];
+const crack=gen.querySelector('.crack').getAttribute('d');
+const core=gen.querySelector('.core').getAttribute('d');
+const NS='http://www.w3.org/2000/svg', tree=document.getElementById('tree');
+const add=(d,a)=>{const e=document.createElementNS(NS,'path');e.setAttribute('d',d);for(const k in a)e.setAttribute(k,a[k]);tree.appendChild(e);return e};
+// 外圍漣漪：把背景一階一階帶到樹幹的亮綠
+// 外圍漣漪：從樹皮往外一圈一圈長，越外圈越不規則（板根隆起、裂縫凹陷），像老樹幹
+{
+  let sd=1979;const rnd=()=>(sd=sd*16807%2147483647)/2147483647, TAU=Math.PI*2, K=360;
+  const pts=bark.replace(/Z/g,'').split('L').map(q=>q.trim().split(/\s+/).map(Number));
+  const polar=pts.map(([x,y])=>[Math.atan2(y,x),Math.hypot(x,y)]).sort((a,b)=>a[0]-b[0]);
+  const baseR=t=>{ // 樹皮外緣在角度 t 的半徑（線性內插）
+    t=((t+Math.PI)%TAU+TAU)%TAU-Math.PI;
+    let i=polar.findIndex(p=>p[0]>t); if(i<=0)i=polar.length; const a=polar[i-1],b=polar[i%polar.length];
+    const span=((b[0]-a[0])+TAU)%TAU||TAU, f=(((t-a[0])+TAU)%TAU)/span; return a[1]+(b[1]-a[1])*f;
+  };
+  const ang=[...Array(K)].map((_,k)=>k/K*TAU-Math.PI);
+  const dA=(a,b)=>{let d=Math.abs(a-b)%TAU;return d>Math.PI?TAU-d:d};
+  // 共用的板根位置：每一圈都在同樣幾個方向鼓出來，越外越明顯
+  const lumps=[...Array(7)].map(()=>({c:rnd()*TAU-Math.PI,w:.18+rnd()*.25,h:.4+rnd()*.7}));
+  const notches=[...Array(6)].map(()=>({c:rnd()*TAU-Math.PI,w:.05+rnd()*.05}));
+  const fine=[...Array(6)].map((_,i)=>({k:11+i*3+Math.floor(rnd()*3),p:rnd()*TAU,a:.05+rnd()*.06}));
+  const W=[60,75,95,115,140,170], A=[.35,.5,.65,.8,.9,1.0];
+  const C=['#0c4d2b','#0b4828','#0a4325','#0a3e23','#093920','#08351e'];
+  let cur=ang.map(baseR); const layers=[];
+  W.forEach((w,j)=>{
+    const ph=[rnd()*TAU,rnd()*TAU,rnd()*TAU,rnd()*TAU];
+    cur=cur.map((r,k)=>{
+      const t=ang[k];
+      let n=.45*Math.sin(2*t+ph[0])+.3*Math.sin(3*t+ph[1])+.2*Math.sin(5*t+ph[2])+.12*Math.sin(9*t+ph[3]);
+      for(const L of lumps)n+=L.h*Math.exp(-((dA(t,L.c)/L.w)**2));
+      for(const N of notches)n-=1.1*Math.exp(-((dA(t,N.c)/N.w)**2))*(j/5);
+      for(const F of fine)n+=F.a*Math.sin(F.k*t+F.p+j*.7)*(.4+j/5);   // 外圈樹皮的細碎起伏（平滑，不用逐點亂數）
+      return r+w*Math.max(.12,1+A[j]*(n-.35));
+    });
+    layers.push(cur.slice());
+  });
+  const path=rs=>'M'+rs.map((r,k)=>(r*Math.cos(ang[k])).toFixed(1)+' '+(r*Math.sin(ang[k])).toFixed(1)).join('L')+'Z';
+  for(let j=layers.length-4;j>=0;j--)add(path(layers[j]),{fill:C[j],filter:'url(#sh)'});
+}
+// 樹幹（樹皮外緣）
+add('M'+bark,{fill:'#0e5a32',filter:'url(#sh)'});
+add('M'+bark,{fill:'url(#hl)'});
+// 紙雕層：第 79／60／40／20 圈各一片，越內越亮
+[[78,'#0f5e34',''],[59,'#157042','url(#sh2)'],[39,'#1c804b','url(#sh2)'],[19,'#249054','url(#sh2)']].forEach(([i,c,f])=>{const a={fill:c};if(f)a.filter=f;add(rings[i],a)});
+// 年輪線
+rings.forEach((d,i)=>add(d,{class:i===78?'line rnow':((i+1)%10===0?'line r10':'line')}));
+add(crack,{class:'crack'});
+// 樹心：凹下去的深色圓
+add(core,{fill:'#08321c',filter:'url(#sh2)'});
+</script>
+</body></html>
