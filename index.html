@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>和美高中 79 週年校慶</title>
-<meta name="description" content="彰化縣立和美高級中學建校七十九週年校慶園遊會暨校友回娘家，115 年 12 月 19 日（六）。和高八十週年特刊徵文與老照片、舊物徵集。">
-<link rel="icon" href="assets/logo-115.png">
+<title>八秩風華｜和美高中 80 週年</title>
+<meta name="description" content="彰化縣立和美高級中學邁向建校八十週年。八十週年特刊徵文，老照片、舊物與故事徵集。">
+<link rel="icon" href="assets/icon-80.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/base.css">
 <style>
-/* VOICE  occasion：校慶，溫暖但收斂，留白多、線條細
-   IDEA   年輪：一年一圈，捲動就是時間；橙色實線是今年（第 79 圈）；老照片隨年份出現
-   PICTURE 滿版照片＋疊在上面的年輪線稿；捲動時照片收成相框、年輪一圈圈長出來
-   COLOUR 白底、林綠 #0e5a32 為主、新芽綠作線、柿橙 #f26a1b 只給 7／9／80 與主要按鈕
-   TYPE   Manrope 300（7ogether 9o）、200（時間）＋ Noto Sans TC
+/* VOICE  occasion：迎向八十週年，雋永、安靜，像翻一本老相簿
+   IDEA   年輪：79 圈已經長成，第 80 圈是虛線，還在長；老照片裡起了風（assets/livephoto.js）
+   PICTURE 滿版老校景＋疊在上面的年輪；人不多，樹、影子、旗子在動
+   COLOUR 林綠為主、新芽綠作線、柿橙只給 80 與主要按鈕
+   TYPE   Noto Sans TC 300 大字、字距放寬；老照片題字用直排
    LAYOUT 桌機：標題左欄、照片收向右側；手機：標題在上、照片收到下半 */
 
 .nav{position:fixed;inset:0 0 auto;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px;padding:0 max(5vw,16px);padding-top:env(safe-area-inset-top,0px);color:#fff;transition:background .4s,color .4s,box-shadow .4s}
@@ -28,11 +28,12 @@
 .stage{position:sticky;top:0;height:100svh;min-height:560px;overflow:hidden;background:var(--paper)}
 .ph{position:absolute;margin:0;overflow:hidden;background:linear-gradient(150deg,#16703f,#08321c 62%,#0f4a2a)}
 .ph img{width:100%;height:100%;object-fit:cover}
+.live{position:absolute;inset:0;width:100%;height:100%;display:block}
 .ph.empty::before{content:attr(data-f);position:absolute;right:16px;bottom:14px;font:500 13px var(--num);color:rgba(255,255,255,.6);z-index:2}
 .main{inset:0;z-index:1;clip-path:inset(calc(var(--a)*12svh) calc(var(--a)*5vw) calc(var(--a)*12svh) calc(var(--a)*47vw) round calc(var(--a)*28px))}
-.main img{transform:scale(calc(1.12 - var(--a)*.12))}
+.main :is(img,.live){transform:scale(calc(1.12 - var(--a)*.12))}
 .main::before{content:"";position:absolute;inset:0;z-index:1;background:#08321c;opacity:calc(var(--a)*.86)}
-.main::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(4,26,14,.9),rgba(4,26,14,.72) 38%,rgba(4,26,14,.3) 68%,rgba(4,26,14,.15));opacity:calc(1 - var(--a))}
+.main::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,26,14,.6),rgba(4,26,14,0) 16%),linear-gradient(90deg,rgba(4,26,14,.86),rgba(4,26,14,.66) 34%,rgba(4,26,14,.16) 64%,rgba(4,26,14,0));opacity:calc(1 - var(--a))}
 .slot{position:absolute;z-index:3;border-radius:22px;overflow:hidden;background:#d9d2c3;box-shadow:0 30px 60px -30px rgba(8,50,28,.45)}
 .p2{--w:min(25vw,360px);width:var(--w);aspect-ratio:3/2;left:max(44vw,calc(5vw + var(--cw) + 28px));top:calc(9svh + (1 - var(--q))*(83svh - var(--w)/1.5));transform:translate(calc(var(--q)*-1.5vw),calc((1 - var(--b))*80svh))}
 .p3{--w:min(18vw,260px);width:var(--w);aspect-ratio:4/3;right:3vw;top:calc(9svh + var(--q)*(83svh - var(--w)*.75));opacity:0;translate:0 60px;transition:opacity .9s var(--ease),translate 1.2s var(--ease)}
@@ -49,7 +50,7 @@
 .rings{--rc:color-mix(in srgb,#fff calc(100% - var(--a)*100%),var(--ringc))}
 .ring{fill:none;stroke:var(--rc);stroke-width:.8;vector-effect:non-scaling-stroke}
 .ring.r10{stroke-width:1.5}
-.ring.rnow{stroke:var(--ember);stroke-width:2.8}
+.ring.rnow{stroke:var(--ember);stroke-width:2.8;stroke-linecap:round;stroke-dasharray:5 7}
 .core{fill:#08321c;stroke:var(--rc);stroke-width:1;vector-effect:non-scaling-stroke;opacity:calc((var(--a) - .8)*5)}
 .bark{fill:var(--rc);fill-opacity:.16;stroke:var(--rc);stroke-width:1.2;vector-effect:non-scaling-stroke;opacity:0}
 .crack{fill:none;stroke:var(--rc);stroke-width:1;stroke-linejoin:round;vector-effect:non-scaling-stroke;opacity:0}
@@ -59,17 +60,16 @@
 .pith.full b{color:var(--ember)}
 .copy{position:absolute;z-index:4;left:max(5vw,16px);top:50%;transform:translateY(-50%);width:var(--cw);color:color-mix(in srgb,#fff calc(100% - var(--a)*100%),var(--title))}
 .kicker{margin:0 0 18px;font-size:15px;opacity:.85}
-h1{margin:0;font:300 clamp(56px,7.2vw,116px)/.95 var(--num);letter-spacing:-.04em;white-space:nowrap}
+h1{margin:0;font:300 clamp(56px,7.4vw,112px)/1.1 var(--sans);letter-spacing:.06em;white-space:nowrap}
 .sub{margin:22px 0 0;font:300 clamp(20px,2.1vw,28px)/1.45 var(--sans);letter-spacing:.06em}
-.when{margin:26px 0 0;font-size:16px;line-height:1.7}
-.when b{font:500 clamp(20px,1.8vw,24px) var(--num);margin-right:.4em}
-.when .t{display:inline-block;min-width:3.4em;font:500 1.05em var(--num);font-variant-numeric:tabular-nums}
+.sub,.when{text-wrap:balance}
+.when{margin:22px 0 0;font-size:17px;line-height:1.9;opacity:.92;max-width:24em}
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
 .copy .cta{gap:14px;margin-top:34px}
 .copy .cta .btn{min-height:58px;padding:0 30px;font-size:18px;font-weight:600;letter-spacing:.04em;box-shadow:0 10px 26px -12px rgba(0,0,0,.55)}
 .copy .cta .btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s var(--ease)}
 .copy .cta .btn:hover svg{transform:translateY(3px)}
-/* 首屏兩顆按鈕：滑到哪顆，哪顆就是橘色實心，另一顆變成外框；沒滑過時「看流程」是主按鈕 */
+/* 首屏兩顆按鈕：滑到哪顆，哪顆就是橘色實心，另一顆變成外框；沒滑過時「投稿」是主按鈕 */
 .copy .cta .btn{transition:transform .45s var(--ease),background .3s,color .3s,box-shadow .3s}
 .copy .cta .btn.ghost{box-shadow:inset 0 0 0 2px currentColor}
 .copy .cta .btn:is(:hover,:focus-visible){background:var(--ember);color:#1d0e04;box-shadow:inset 0 0 0 2px var(--ember),0 16px 32px -12px rgba(242,106,27,.75)}
@@ -106,112 +106,25 @@ h1{margin:0;font:300 clamp(56px,7.2vw,116px)/.95 var(--num);letter-spacing:-.04e
 @media (max-width:760px) and (max-height:700px){.when{display:none}}
 @supports not (color:color-mix(in srgb,red 50%,blue)){.copy{color:#fff}.rings{--rc:#cfe8c0}.main{clip-path:none}.slot,.capt{display:none}}
 
-/* 流程 */
-.flow{padding-bottom:0}
-.flow .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.9fr);gap:clamp(32px,5vw,88px);align-items:start}
-.flow header{grid-column:1/-1;text-align:center;margin-bottom:clamp(16px,3vw,48px)}
-.flow header h2{font-size:clamp(40px,5.6vw,80px);letter-spacing:-.02em}
-.flow header .lede{margin-inline:auto}
-.flow .legend{justify-content:center}
-.legend{display:flex;flex-wrap:wrap;gap:8px 24px;list-style:none;padding:0;margin:22px 0 0;font-size:15px;color:var(--soft)}
-.legend i{display:inline-block;width:26px;height:1.5px;vertical-align:middle;margin-right:10px;background:var(--forest)}
-.legend i.o{background:var(--ember)}
-.tl{list-style:none;margin:0;padding:0}
-.tl li{display:grid;grid-template-columns:6.2em 44px minmax(0,1fr);column-gap:12px;padding-bottom:38px}
-.tl time{text-align:right;color:var(--forest);white-space:nowrap}
-.tl time b{display:block;font:200 clamp(32px,3.6vw,46px)/1 var(--num);letter-spacing:-.02em}
-.tl h3{font-size:clamp(20px,1.7vw,24px)}
-.tl time small{display:block;margin-top:6px;font:400 13px var(--num);color:var(--soft)}
-.tl li.o{color:var(--ink)}
-.tl li.o time{color:var(--ember-t)}
-.tl h3+p{margin:2px 0 0;color:var(--soft);font-size:16px}
-.tl p+h3{margin-top:14px}
-.rail{position:relative}
-.rail::before,.tl li.o .rail::after{content:"";position:absolute;left:12px;top:0;bottom:-38px;width:1.5px;background:var(--forest);transform-origin:top}
-.tl li.o .rail::after{left:30px;background:var(--ember)}
-.tl li:first-child .rail::before,.tl li.br .rail::after{top:15px}
-.tl li.end{padding-bottom:0}
-.tl li.end .rail::before{bottom:auto;height:15px}
-.tl li.end h3{color:var(--forest)}
-.rail i{position:absolute;top:9px;left:7px;width:12px;height:12px;border-radius:50%;background:var(--paper);border:1.5px solid var(--forest);z-index:1}
-.tl li.o .rail i{left:25px;border-color:var(--ember)}
-.rail svg{position:absolute;left:0;top:-31px;width:44px;height:44px;overflow:visible;fill:none;stroke:var(--ember);stroke-width:1.5}
-.rail svg path{stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--f,1))}
-/* 線隨捲動往下畫：--f 是這一列畫到哪（0–1），由腳本依位置計算 */
-.motion .tl li{--f:0}
-.motion .rail::before,.motion .tl li.o .rail::after{transform:scaleY(var(--f))}
-.motion .tl li.br .rail::after,.motion .tl li.end .rail::before{transform:scaleY(clamp(0,calc(var(--f)*3 - 1),1))}
-.rail i{transition:background .4s,transform .4s var(--ease)}
-.motion .tl li .rail i{transform:scale(.6)}
-.motion .tl li.lit .rail i{transform:none;background:var(--forest)}
-.motion .tl li.o.lit .rail i,.motion .tl li.end.lit .rail i{background:var(--ember)}
-.tl li.both time{color:var(--forest)}
-.tl li.o .rail i.g{left:7px;border-color:var(--forest)}
-.motion .tl li.o.lit .rail i.g{background:var(--forest)}
-.tl li.both h3::before{content:"";display:inline-block;width:18px;height:1.5px;margin-right:10px;vertical-align:middle;background:var(--forest)}
-.tl li.both h3.e::before{background:var(--ember)}
-.tl li.both p{padding-left:28px}
-.tl li.both h3{padding-left:28px;text-indent:-28px}
-.motion .tl li.end.lit .rail i{background:var(--forest);box-shadow:0 0 0 5px color-mix(in srgb,var(--forest) 18%,transparent)}
-.flow .wrap{position:relative;z-index:1}
-.mapslot{position:sticky;top:max(110px,calc(50svh - 230px));height:min(calc(100svh - 220px),460px)}
-
-/* 地圖：右欄的卡片，捲過流程後放大成滿版，再一個一個拉線標出地點 */
-.mapstage{position:relative;z-index:2;width:100vw;margin-inline:calc(50% - 50vw);pointer-events:none}
-.motion .mapstage{position:sticky;top:0;height:100svh}
-.mapgo .wrap{margin-top:-100svh}
-.mapwin{position:absolute;inset:0;overflow:hidden;background:#fcf8ef;pointer-events:auto}
-.map{position:absolute;left:0;top:0;width:2560px;aspect-ratio:2560/1807;transform-origin:0 0}
-.map>img{position:absolute;inset:0;width:100%;height:100%}
-.map::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 60px 30px #fcf8ef;pointer-events:none}
-.map svg{position:absolute;inset:0;width:100%;height:100%;z-index:1;overflow:visible}
-.ld{fill:none;stroke:var(--forest);stroke-width:1.6;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .8s var(--ease)}
-.pin{fill:var(--forest);stroke:#fff;stroke-width:3;vector-effect:non-scaling-stroke;transform-box:fill-box;transform-origin:center;transform:scale(0);transition:transform .5s var(--ease)}
-.halo{fill:var(--forest);opacity:0;transform-box:fill-box;transform-origin:center}
-.k-o .ld{stroke:var(--ember)}.k-o .pin,.k-o .halo{fill:var(--ember)}
-.mk.on .ld{stroke-dashoffset:0;transition-delay:.25s}
-.mk.on .pin{transform:none}
-.mk.on .halo{animation:halo 2.4s var(--ease) .3s infinite}
-@keyframes halo{0%{opacity:.35;transform:scale(1)}100%{opacity:0;transform:scale(3.2)}}
-.lab{position:absolute;z-index:2;left:var(--x);top:var(--y);width:max-content;max-width:min(260px,62vw);padding:11px 16px 12px;border-radius:16px;background:rgba(255,255,255,.95);box-shadow:0 18px 40px -22px rgba(8,50,28,.5);color:#16251c;font-size:14px;line-height:1.5;opacity:0;translate:0 -50%;transform:translateY(10px);transition:opacity .6s var(--ease),transform .8s var(--ease)}
-.lab.l{translate:-100% -50%}
-.mk.on+.lab,.lab.on{opacity:1;transform:none;transition-delay:.7s}
-.lab b{display:block;font-size:16px;font-weight:500;color:#0e5a32}
-.lab.o b{color:#c24f0b}
-.lab time{font:500 14px var(--num);color:#0e5a32;margin-right:.5em}
-.lab.o time{color:#c24f0b}
-.lab span{display:block}
-.maphead{position:absolute;z-index:3;left:max(5vw,16px);top:88px;max-width:24em;opacity:0;transform:translateY(12px);transition:opacity .6s var(--ease),transform .8s var(--ease)}
-.maphead.on{opacity:1;transform:none}
-.maphead h3{margin:0;font-size:clamp(20px,1.8vw,26px);color:#0e5a32}
-.maphead p{margin:4px 0 0;font-size:15px;color:#4a5a50}
-.mapspace{height:240svh}
-@media (max-width:860px){.flow .wrap{grid-template-columns:minmax(0,1fr)}.mapslot{display:none}.mapspace{height:300svh}.maphead{top:76px}.lab{font-size:13px;padding:9px 12px}.lab b{font-size:15px}}
-/* 不要動態：地圖放在流程下方，地點全部直接顯示 */
-.flow:not(.mapgo){display:flex;flex-direction:column}
-.flow:not(.mapgo) .mapstage{order:2;margin-top:48px;overflow-x:auto;pointer-events:auto}
-.flow:not(.mapgo) .mapwin{position:relative;width:max(100%,900px);aspect-ratio:2560/1807}
-.flow:not(.mapgo) .map{width:100%}
-.flow:not(.mapgo) .mapspace,.flow:not(.mapgo) .maphead{display:none}
-/* 靜態地圖（窄螢幕／減少動態）：整張圖放進版面寬度，上面只有編號圓點，地點說明列在圖下方 */
-.mpin,.maplist{display:none}
-.flow.mapstatic{padding-bottom:clamp(56px,9vw,100px)}
-.flow.mapstatic .mapstage{position:relative;height:auto;width:auto;margin:40px 0 0;overflow:visible;border-radius:22px;box-shadow:0 18px 40px -26px rgba(8,50,28,.45)}
-.flow.mapstatic .mapwin{width:100%;border-radius:22px}
-.mapstatic .map::after{box-shadow:inset 0 0 24px 10px #fcf8ef}
-.mapstatic .lab,.mapstatic .map svg{display:none}
-.mapstatic .mpin{display:grid;place-items:center;position:absolute;z-index:2;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;background:var(--forest-f);color:#fff;font:600 15px/1 var(--num);box-shadow:0 0 0 3px #fff,0 6px 14px -4px rgba(8,50,28,.6)}
-.mapstatic .mpin.o{background:var(--ember)}
-.mapstatic .maplist{display:grid;gap:12px;order:3;list-style:none;margin:18px 0 0;padding:0}
-.maplist li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:14px;align-items:start;padding:14px 16px;border-radius:16px;background:var(--mist);font-size:15px;line-height:1.55}
-.maplist i{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--forest-f);color:#fff;font:600 15px/1 var(--num);font-style:normal}
-.maplist li.o i{background:var(--ember)}
-.maplist b{display:block;font-size:16px;font-weight:600;color:var(--title)}
-.maplist li.o b{color:var(--ember-t)}
-.maplist span{display:block;color:var(--soft)}
-.maplist time{font:500 14px var(--num);color:var(--title);margin-right:.5em}
-.maplist li.o time{color:var(--ember-t)}
-@media (max-width:480px){.tl li{grid-template-columns:4.3em 40px minmax(0,1fr);column-gap:8px}}
+/* 光陰：三張老校景依捲動交替淡入，旁邊是直排題字 */
+.reel{position:relative;background:#061a10;color:#fff}
+.motion .reel{height:380svh}
+.reel-in{position:relative}
+.motion .reel-in{position:sticky;top:0;height:100svh;overflow:hidden}
+.shot{position:relative;isolation:isolate;margin:0;height:100svh;overflow:hidden;background:#061a10} /* isolation：不加的話，上一張的題字會浮到下一張上面 */
+.motion .shot{position:absolute;inset:0;height:auto;opacity:var(--o,0)}
+.shot .pic{position:absolute;inset:0}
+.shot .pic img{width:100%;height:100%;object-fit:cover}
+.shot::after{content:"";position:absolute;inset:0;background:linear-gradient(270deg,rgba(4,20,12,.88),rgba(4,20,12,.6) 24%,rgba(4,20,12,0) 56%),linear-gradient(0deg,rgba(4,20,12,.5),rgba(4,20,12,0) 30%)}
+.shot.lt::after{background:linear-gradient(90deg,rgba(4,20,12,.88),rgba(4,20,12,.6) 24%,rgba(4,20,12,0) 56%),linear-gradient(0deg,rgba(4,20,12,.5),rgba(4,20,12,0) 30%)}
+.verse{position:absolute;z-index:2;right:max(7vw,28px);top:50%;margin:0;writing-mode:vertical-rl;font:300 clamp(26px,3.1vw,46px)/1.9 var(--sans);letter-spacing:.22em;text-shadow:0 2px 24px rgba(4,20,12,.6);translate:0 -50%;white-space:nowrap}
+.shot.lt .verse{right:auto;left:max(7vw,28px)}
+.verse span{display:block;opacity:var(--v,1);transform:translateY(calc((1 - var(--v,1))*36px))}
+.verse span+span{opacity:var(--v2,1);transform:translateY(calc((1 - var(--v2,1))*36px));padding-inline-start:1.6em}
+.shot figcaption{position:absolute;z-index:2;left:max(5vw,20px);bottom:max(5svh,28px);display:flex;align-items:baseline;gap:14px;font-size:15px;color:rgba(255,255,255,.85)}
+.shot.lt figcaption{left:auto;right:max(5vw,20px)}
+@media (max-width:760px){.shot::after,.shot.lt::after{background:linear-gradient(rgba(4,20,12,.42),rgba(4,20,12,.42)),linear-gradient(0deg,rgba(4,20,12,.5),rgba(4,20,12,0) 30%)}}
+.shot figcaption b{font:200 clamp(26px,2.6vw,38px)/1 var(--num);color:#fff}
 
 /* 這一年：三欄照片，各欄捲動速度不同 */
 .now{padding-top:clamp(56px,7vw,110px)}
@@ -267,15 +180,6 @@ h1{margin:0;font:300 clamp(56px,7.2vw,116px)/.95 var(--num);letter-spacing:-.04e
 @media (max-width:960px){.cl{grid-template-columns:minmax(0,1fr)}.cl-a{grid-auto-flow:column;justify-content:start;align-items:center}.cl-a img{width:96px;height:96px}.call .fine{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:600px){.cl-a img,.cl-a span{display:none}.cl-a,.cl-a .btn{width:100%;justify-content:center}}
 
-/* 須知 */
-/* 須知：淺綠底，跟上面的流程、下面的「這一年」分開，表示它還屬於 79 週年當天 */
-.info{background:var(--mist)}
-.notes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,4vw,56px) clamp(28px,5vw,80px);margin-top:clamp(36px,4vw,56px)}
-.note{display:grid;grid-template-columns:44px minmax(0,1fr);gap:18px;align-items:start}
-.note .ic{width:40px;height:40px;color:var(--forest)}
-.note p{margin:4px 0 0;color:var(--soft)}
-@media (max-width:700px){.notes{grid-template-columns:minmax(0,1fr)}}
-
 /* 頁尾 */
 .foot{background:var(--forest-f);color:#fff}
 .foot .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px 48px;align-items:center}
@@ -283,7 +187,6 @@ h1{margin:0;font:300 clamp(56px,7.2vw,116px)/.95 var(--num);letter-spacing:-.04e
 .foot .lede{color:rgba(255,255,255,.8)}
 .foot .cta{margin:0}
 .sign{grid-column:1/-1;display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding-top:32px;border-top:1px solid rgba(255,255,255,.2);font-size:14px;color:rgba(255,255,255,.78)}
-.sign img{width:76px;height:76px;border-radius:50%;background:#fff;padding:4px}
 .sign p{margin:0}
 .sign a{color:#fff}
 .ask{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:24px 40px;flex-wrap:wrap;padding-top:32px;border-top:1px solid rgba(255,255,255,.2)}
@@ -299,17 +202,17 @@ h1{margin:0;font:300 clamp(56px,7.2vw,116px)/.95 var(--num);letter-spacing:-.04e
 <body>
 
 <nav class="nav" aria-label="主選單">
-  <a class="mark" href="#top">和美高中 <b>79</b> 週年校慶</a>
+  <a class="mark" href="#top">和美高中 <b>80</b> 週年</a>
   <ul>
-    <li><a href="#flow">流程</a></li>
-    <li><a href="#info">須知</a></li>
+    <li><a href="#reel">光陰</a></li>
     <li><a href="#call">徵稿</a></li>
+    <li><a href="#ask">意見調查</a></li>
   </ul>
 </nav>
 
 <header class="hero" id="top">
   <div class="stage">
-    <figure class="ph main" data-f="img/hero-1.jpg"><img src="img/hero-1.jpg" alt="和美高中校園"></figure>
+    <figure class="ph main" id="heroPic"><img src="img/live-67-yard.jpg" alt="民國 67 年的內操場，兩棵大樹的枝影落在地上" data-live data-focus=".62,.45" style="object-position:62% 45%" data-wind=".74,.14,.44,.30,1.1;.19,.25,.26,.24,1;.50,.86,.42,.15,.55"></figure>
     <svg class="rings" id="rings" aria-hidden="true"></svg>
     <div class="pith" id="pith" aria-hidden="true"><b>0</b><small>週年</small></div>
     <!-- 老照片時間軸：data-y 是第幾週年（＝民國年 − 36；捲到這一年就換上，並停留一下），data-cap 是左下說明。
@@ -317,100 +220,47 @@ h1{margin:0;font:300 clamp(56px,7.2vw,116px)/.95 var(--num);letter-spacing:-.04e
     <div class="slot p2">
       <figure class="ph era" data-y="22" data-f="era-58.jpg" data-cap="校門口"><img src="img/era-58.jpg" alt="民國 58 年的校門口，黑白照片" loading="lazy"><figcaption>民國 58 年</figcaption></figure>
       <figure class="ph era" data-y="37" data-f="era-73.jpg" data-cap="東邊大樓"><img src="img/era-73.jpg" alt="民國 73 年的東邊大樓" loading="lazy"><figcaption>民國 73 年</figcaption></figure>
-      <figure class="ph era" data-y="66" data-f="era-102.jpg" data-cap="校門入口"><img src="img/era-102.jpg" alt="民國 102 年的校門入口" loading="lazy"><figcaption>民國 102 年</figcaption></figure>
       <figure class="ph era" data-y="79" data-f="now-violin.jpg" data-cap=""><img src="img/now-violin.jpg" alt="學生在校園裡拉小提琴" loading="lazy"><figcaption>現在</figcaption></figure>
     </div>
     <div class="slot p3">
-      <figure class="ph era" data-y="31" data-f="era-67.jpg" data-cap="內操場"><img src="img/era-67.jpg" alt="民國 67 年的內操場與兩棵大樹" loading="lazy"><figcaption>民國 67 年</figcaption></figure>
-      <figure class="ph era" data-y="46" data-f="era-82.jpg" data-cap="校園東側"><img src="img/era-82.jpg" alt="民國 82 年的校園東側" loading="lazy"><figcaption>民國 82 年</figcaption></figure>
+      <figure class="ph era" data-y="31" data-f="era-67-office.jpg" data-cap="行政大樓"><img src="img/era-67-office.jpg" alt="民國 67 年的行政大樓與樹" loading="lazy"><figcaption>民國 67 年</figcaption></figure>
+      <figure class="ph era" data-y="66" data-f="era-102.jpg" data-cap="校門入口"><img src="img/era-102.jpg" alt="民國 102 年的校門入口" loading="lazy"><figcaption>民國 102 年</figcaption></figure>
       <figure class="ph era" data-y="79" data-f="now-band.jpg" data-cap=""><img src="img/now-band.jpg" alt="管樂社在戶外演奏" loading="lazy"><figcaption>現在</figcaption></figure>
     </div>
 
     <div class="copy" data-stagger>
-      <p class="kicker" data-r data-manual>彰化縣立和美高級中學・建校七十九週年校慶</p>
-      <h1 data-r data-manual><span class="o">7</span>ogether <span class="o">9</span>o</h1>
-      <p class="sub" data-r data-manual>聚力攜手 79 載，和高躍進 80 采</p>
-      <p class="when" data-r data-manual><b>115.12.19</b>星期六<br><span class="t">8:45</span>開幕典禮<br><span class="t">10:20</span>校慶園遊會、校友暨退休教師回娘家</p>
+      <p class="kicker" data-r data-manual>彰化縣立和美高級中學・迎向建校八十週年</p>
+      <h1 data-r data-manual>八秩風華</h1>
+      <p class="sub" data-r data-manual>七十九圈年輪已成，第八十圈待你落筆</p>
+      <p class="when" data-r data-manual>和高八十週年特刊，徵求你的文章、老照片與舊物故事。</p>
       <div class="cta" data-r data-manual>
-        <a class="btn alt" href="#flow">看 79 週年校慶流程<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
-        <a class="btn ghost" href="#call">80週年校慶徵文<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+        <a class="btn alt" href="#call">為特刊投稿<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+        <a class="btn ghost" href="#relics">分享老照片<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
       </div>
     </div>
     <p class="capt" aria-live="off"><b id="capY">民國 37 年</b><span id="capT"></span></p>
-    <div class="cue" aria-hidden="true"><span>往下捲動，走過 79 年</span><i></i></div>
+    <div class="cue" aria-hidden="true"><span>往下捲動，細數年輪</span><i></i></div>
   </div>
 </header>
 
 <main>
-<section class="band flow" id="flow">
-  <div class="mapstage" id="mapstage">
-    <div class="mapwin">
-      <div class="map" id="map">
-        <img src="img/map.jpg" alt="和美高中校園鳥瞰地圖" width="2560" height="1807" loading="lazy">
-        <svg viewBox="0 0 2560 1807" aria-hidden="true">
-          <g class="mk"><path class="ld" pathLength="1" d="M898 1650L660 1590L590 1590"/><circle class="halo" cx="898" cy="1650" r="15"/><circle class="pin" cx="898" cy="1650" r="15"/></g>
-          <g class="mk"><path class="ld" pathLength="1" d="M2029 680L2110 330L2170 330"/><circle class="halo" cx="2029" cy="680" r="15"/><circle class="pin" cx="2029" cy="680" r="15"/></g>
-          <g class="mk"><path class="ld" pathLength="1" d="M937 1004L770 380L700 380"/><circle class="halo" cx="937" cy="1004" r="15"/><circle class="pin" cx="937" cy="1004" r="15"/></g>
-          <g class="mk k-o"><path class="ld" pathLength="1" d="M1182 1327L1400 1600L1470 1600"/><circle class="halo" cx="1182" cy="1327" r="15"/><circle class="pin" cx="1182" cy="1327" r="15"/></g>
-        </svg>
-        <p class="lab l" style="--x:calc(23.05% + -14px);--y:87.99%"><b>西園路 1 號大門</b><span>當天所有人員統一由此進出</span></p>
-        <p class="lab" style="--x:calc(84.77% + 14px);--y:18.26%"><b>活動中心</b><span><time>09:00</time>開幕典禮及頒獎</span></p>
-        <p class="lab l" style="--x:calc(27.34% + -14px);--y:21.03%"><b>內集合場</b><span><time>10:20</time>園遊會開賣</span></p>
-        <p class="lab o" style="--x:calc(57.42% + 14px);--y:88.54%"><b>圖資大樓 2F 自學書坊</b><span><time>10:20</time>校友暨退休教師回娘家</span><span><time>11:00</time>會務報告</span><span><time>11:30</time>溫馨餐敘</span></p>
-      </div>
-    </div>
-    <div class="maphead"><h3>當天地點</h3><p>所有人員統一由西園路 1 號大門進出。</p></div>
-  </div>
-  <div class="wrap">
-    <header data-stagger>
-      <h2 data-r>79 週年校慶流程</h2>
-      <p class="lede" data-r>8:45 開場，10:20 園遊會開賣、校友回娘家。</p>
-      <ul class="legend" data-r><li><i></i>校慶園遊會</li><li><i class="o"></i>校友暨退休教師回娘家</li></ul>
-    </header>
-
-    <ol class="tl" data-stagger>
-      <li data-r><time><b>08:45</b><small>至 09:00</small></time><span class="rail"><i></i></span>
-        <div><h3>表演時間</h3><p>開幕前的暖場演出</p></div></li>
-      <li data-r><time><b>09:00</b><small>至 10:00</small></time><span class="rail"><i></i></span>
-        <div><h3>開幕典禮及頒獎</h3><p>活動中心</p></div></li>
-      <li class="o br both" data-r><time><b>10:20</b></time><span class="rail"><svg aria-hidden="true"><path pathLength="1" d="M12 0C12 26 30 18 30 40"/></svg><i class="g"></i><i></i></span>
-        <div><h3>園遊會開賣</h3><p>內集合場</p><h3 class="e">校友暨退休教師回娘家</h3><p>圖資大樓 2F 自學書坊・至 13:00</p></div></li>
-      <li class="o" data-r><time><b>10:30</b><small>至 11:00</small></time><span class="rail"><i></i></span>
-        <div><h3>報到</h3><p>現場有古箏演奏</p></div></li>
-      <li class="o" data-r><time><b>11:00</b><small>至 11:30</small></time><span class="rail"><i></i></span>
-        <div><h3>校友會及基金會會務報告</h3><p>圖資大樓 2F 自學書坊</p></div></li>
-      <li class="o" data-r><time><b>11:30</b><small>起</small></time><span class="rail"><i></i></span>
-        <div><h3>溫馨餐敘</h3><p>和老同學、老同事一起吃頓飯</p></div></li>
-      <li class="end" data-r><time><b>13:00</b></time><span class="rail"><svg aria-hidden="true"><path pathLength="1" d="M30 0C30 22 12 14 12 40"/></svg><i></i></span>
-        <div><h3>活動結束</h3></div></li>
-    </ol>
-
-    <div class="mapslot" id="mapslot" aria-hidden="true"></div>
-  </div>
-  <div class="mapspace" id="mapspace"></div>
-</section>
-
-<section class="band info" id="info">
-  <div class="wrap">
-    <h2 data-r>到校前請留意</h2>
-    <div class="notes" data-stagger>
-      <div class="note" data-r>
-        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 20.5V9.5L12 4l8.5 5.5v11"/><path d="M9 20.5v-6h6v6"/><path d="M2 20.5h20"/></svg>
-        <div><h3>交通與停車</h3><p>所有人員統一由西園路 1 號大門進出。校內車位有限，請盡量共乘或騎機車到校；校內車位已滿時，請改停學校周邊。</p></div>
-      </div>
-      <div class="note" data-r>
-        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v7.5"/><path d="M4.5 3v4.5a2.5 2.5 0 005 0V3"/><path d="M7 10.5V21"/><path d="M16.5 21V3c-2.6 1.6-3.5 5-3.5 8.5h3.5"/></svg>
-        <div><h3>自備環保餐具</h3><p>響應減塑，鼓勵大家帶自己的餐具與杯子來逛園遊會。</p></div>
-      </div>
-      <div class="note" data-r>
-        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 17.5h19v2.5h-19z"/><path d="M2.5 17.5c0-4.5 1.6-10 3.8-10 1.1 2.1 3 3.3 6.2 3.3 4.4 0 8 2 9 6.7"/><path d="M9 9.8l1.6-1.8M11.6 10.6l1.5-1.9"/></svg>
-        <div><h3>舊鞋救命</h3><p>圖書館當天舉辦舊鞋救命活動，募集運動鞋及大於 A4 的包包。詳情請見和美高中首頁。</p></div>
-      </div>
-      <div class="note" data-r>
-        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="2.2"/><path d="M12 6.8c0-2.4 1-3.8 2.5-3.8M9.8 9C7.4 9 6 8 6 6.5M14.2 9c2.4 0 3.8 1 3.8 2.5M12 11.2c0 2.4-1 3.8-2.5 3.8"/><path d="M12 11.2V21"/><path d="M4 4l16 16"/></svg>
-        <div><h3>懇辭花圈花籃</h3><p>為響應環保，懇辭花圈花籃，歡迎以代金贊助本校校慶基金，嘉惠學子。</p></div>
-      </div>
-    </div>
+<section class="reel" id="reel" aria-label="光陰：老校景">
+  <div class="reel-in">
+    <figure class="shot">
+      <div class="pic"><img src="img/live-62-gate.jpg" alt="民國 62 年的西園路大門" loading="lazy" data-live data-focus=".04,.6" style="object-position:4% 60%" data-wind=".42,.64,.10,.07,.8;.05,.63,.08,.05,.7"></div>
+      <p class="verse"><span>西園路上，</span><span>多少晨昏由此進。</span></p>
+      <figcaption><b>民國 62 年</b>西園路大門</figcaption>
+    </figure>
+    <figure class="shot lt">
+      <div class="pic"><img src="img/live-67-hall.jpg" alt="民國 67 年的校門入口，圓環上一排國旗" loading="lazy" data-live data-focus=".5,.62" style="object-position:50% 62%" data-wind=".26,.67,.16,.12,1.7;.50,.65,.14,.12,1.7;.78,.67,.14,.12,1.7;.52,.55,.08,.10,.5"></div>
+      <p class="verse"><span>旗影輕揚，</span><span>猶記少年初到時。</span></p>
+      <figcaption><b>民國 67 年</b>校門入口</figcaption>
+    </figure>
+    <figure class="shot">
+      <div class="pic"><img src="img/live-82-shade.jpg" alt="民國 82 年的校園東側，樹蔭框住整片操場" loading="lazy" data-live data-focus=".55,.4" style="object-position:55% 40%" data-wind=".75,.12,.36,.34,1.7;.20,.12,.34,.36,1.4;.24,.50,.10,.10,.8;.82,.55,.16,.12,.6"></div>
+      <p class="verse"><span>濃蔭如舊，</span><span>一聲鐘響又一秋。</span></p>
+      <figcaption><b>民國 82 年</b>校園東側</figcaption>
+    </figure>
   </div>
 </section>
 
@@ -419,7 +269,7 @@ h1{margin:0;font:300 clamp(56px,7.2vw,116px)/.95 var(--num);letter-spacing:-.04e
     <header class="nowhead" data-stagger>
       <p class="nowk" data-r><span>79</span><i></i><span class="o">80</span></p>
       <h2 id="now-h" data-r>這一年，在和高</h2>
-      <p class="lede" data-r>第 79 圈正在長成，第 80 圈從這裡開始。</p>
+      <p class="lede" data-r>第 79 圈已經長成，第 80 圈從這裡開始。</p>
     </header>
     <div class="gal" data-stagger>
       <div class="col" data-speed="-.05"><figure class="ph" data-r><img src="img/g-run.jpg" alt="運動會上全力衝刺的選手" loading="lazy" width="933" height="1400"></figure></div>
@@ -454,7 +304,7 @@ h1{margin:0;font:300 clamp(56px,7.2vw,116px)/.95 var(--num);letter-spacing:-.04e
         <div class="cl-b" data-r><p>教學生涯或三年五載，或二秩三旬，休戚甘苦皆與和高歷史疊合。披荊斬棘，豐桃碩李，誰能無感？子曰：「盍各言爾志？」和高即將邁入八十週年，和高的過去、現在及未來，需要您的見證與瞻勉。特刊編輯小組誠邀　賜稿。</p><dl class="spec"><div><dt>題目</dt><dd>自訂</dd></div><div><dt>收件</dt><dd>線上投稿表單</dd></div></dl></div>
         <div class="cl-a" data-r><img src="assets/qr-writing.png" alt="特刊徵文表單 QR code" width="128" height="128" loading="lazy"><span>掃描或點按鈕投稿</span><a class="btn" href="https://forms.gle/qvtaKhnR7yJoi1aw7" target="_blank" rel="noopener">我要投稿<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></div>
       </article>
-      <article class="cl r" style="--n:3" data-stagger>
+      <article class="cl r" id="relics" style="--n:3" data-stagger>
         <div class="cl-h" data-r><span class="no">04</span><p class="who">所有和高人</p><h3 class="theme">「八秩風華・時光拾遺」</h3></div>
         <div class="cl-b" data-r><p>泛黃的畢業照、舊款制服、社團徽章、獎狀或成績單，只要能代表你和和美高中的連結，都歡迎。</p><dl class="spec"><div><dt>徵集</dt><dd>老照片或舊物件，翻拍或拍下實物皆可</dd></div><div><dt>附上</dt><dd>照片或物件背後的故事</dd></div><div><dt>收件</dt><dd>線上投稿表單</dd></div></dl></div>
         <div class="cl-a" data-r><img src="assets/qr-relics.png" alt="老照片舊物徵集表單 QR code" width="128" height="128" loading="lazy"><span>掃描或點按鈕投稿</span><a class="btn" href="https://forms.gle/1X6yznoFccz6qsV38" target="_blank" rel="noopener">上傳照片與故事<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></div>
@@ -479,9 +329,9 @@ h1{margin:0;font:300 clamp(56px,7.2vw,116px)/.95 var(--num);letter-spacing:-.04e
       <a class="btn alt" href="https://forms.gle/qvtaKhnR7yJoi1aw7" target="_blank" rel="noopener">徵文投稿</a>
       <a class="btn light" href="https://forms.gle/1X6yznoFccz6qsV38" target="_blank" rel="noopener">老照片・舊物投稿</a>
     </div>
-    <div class="ask" data-stagger>
+    <div class="ask" id="ask" data-stagger>
       <div class="ask-t">
-        <p class="kicker" data-r>今年 79，明年 80</p>
+        <p class="kicker" data-r>79 已成，80 將至</p>
         <h3 data-r>您期待一場什麼樣的 80 週年校慶？</h3>
         <p data-r>有哪些值得重溫的回憶、想實現的創意？邀請您一起為 80 週年校慶集思廣益。</p>
       </div>
@@ -491,7 +341,6 @@ h1{margin:0;font:300 clamp(56px,7.2vw,116px)/.95 var(--num);letter-spacing:-.04e
       </div>
     </div>
     <div class="sign">
-      <img src="assets/logo-115.png" alt="115 年園遊會環保標章" width="76" height="76">
       <div>
         <p>彰化縣立和美高級中學・彰化縣和美鎮西園路 31 號</p>
         <p>和高八十週年特刊編輯小組 ・ <a href="visual-guidelines.html">視覺規範</a></p>
@@ -501,6 +350,7 @@ h1{margin:0;font:300 clamp(56px,7.2vw,116px)/.95 var(--num);letter-spacing:-.04e
 </footer>
 
 <script src="assets/site.js"></script>
+<script src="assets/livephoto.js"></script>
 <script>
 {
   const H=window.HM, hero=document.querySelector('.hero'), nav=document.querySelector('.nav');
@@ -508,9 +358,10 @@ h1{margin:0;font:300 clamp(56px,7.2vw,116px)/.95 var(--num);letter-spacing:-.04e
   const pith=document.getElementById('pith'), pn=pith.firstElementChild;
   const capY=document.getElementById('capY'), capT=document.getElementById('capT');
   const eras=[...document.querySelectorAll('.era')].map(e=>({e,y:+e.dataset.y,slot:e.parentNode,cap:e.dataset.cap||''}));
-  const N=79, BASE=36, DWELL=5, p3=document.querySelector('.p3'), p2=document.querySelector('.p2');
+  /* LAST：第 80 圈（虛線、還在長）佔的捲動距離，比前面每一圈都長，讓人看得到它慢慢出現 */
+  const N=80, BASE=36, DWELL=5, LAST=9, p3=document.querySelector('.p3'), p2=document.querySelector('.p2');
   const stops=[...new Set(eras.map(x=>x.y))].filter(y=>y<N).sort((a,b)=>a-b);
-  const TOTAL=(N-1)+DWELL*stops.length;
+  const TOTAL=(N-2)+DWELL*stops.length+LAST;
   /* 捲動距離 → 年份：遇到有照片的年份先停一下，讓人看得到照片 */
   function toYear(u){
     let y=1;
@@ -518,7 +369,7 @@ h1{margin:0;font:300 clamp(56px,7.2vw,116px)/.95 var(--num);letter-spacing:-.04e
       if(u<=st-y)return y+u; u-=st-y; y=st;
       if(u<=DWELL)return y; u-=DWELL;
     }
-    return Math.min(N,y+u);
+    return Math.min(N,y+u/LAST);
   }
   /* 捲到第 y 年：每個框顯示「已到達的最後一張」，之前的往上淡出、之後的在下方待命 */
   function year(y){
@@ -548,6 +399,7 @@ h1{margin:0;font:300 clamp(56px,7.2vw,116px)/.95 var(--num);letter-spacing:-.04e
     R.set(H.reduce?N:intro+toYear(TOTAL*seg(p,.12,.9))-1);
     nav.classList.toggle('solid',a>.6||box.bottom<innerHeight*.5);
     hero.classList.toggle('gone',a>.55);
+    document.getElementById('heroPic').toggleAttribute('data-hide',a>.98);
   }
 
   if(!H.reduce){
@@ -558,63 +410,20 @@ h1{margin:0;font:300 clamp(56px,7.2vw,116px)/.95 var(--num);letter-spacing:-.04e
   H.onScroll(tick); tick();
   requestAnimationFrame(()=>document.querySelectorAll('.copy [data-r]').forEach(e=>e.classList.add('in')));
 }
-/* 流程與地圖 */
+/* 光陰：捲動進度 0–1 分給三張照片，前後交疊淡入；題字的兩句先後浮上來 */
 {
-  const H=window.HM, clamp=H.clamp, seg=(p,a,b)=>clamp((p-a)/(b-a)), ease=t=>1-Math.pow(1-t,3);
-  const flow=document.getElementById('flow'), st=document.getElementById('mapstage'), win=st.querySelector('.mapwin');
-  const map=document.getElementById('map'), slot=document.getElementById('mapslot'), sp=document.getElementById('mapspace'), head=st.querySelector('.maphead');
-  const marks=[...map.querySelectorAll('.mk')], labs=[...map.querySelectorAll('.lab')], tls=[...document.querySelectorAll('.tl li')];
-  const dots=marks.map(g=>{const c=g.querySelector('.pin');return [c.cx.baseVal.value/2560,c.cy.baseVal.value/1807]});
-  const LAB0=.48, LABSTEP=.11;   // 地圖滿版後，每個地點出現的捲動進度
-  /* 窄螢幕（手機、直拿平板）：不做滿版飛入，地圖是一張靜態圖＋編號，下面列出四個地點。
-     原本的做法在手機上要滑三個螢幕高，地圖又比畫面寬、標籤會被切掉 */
-  const narrow=matchMedia('(max-width:860px)');
-  const pins=marks.map((g,i)=>{const e=document.createElement('span');e.className='mpin'+(g.classList.contains('k-o')?' o':'');
-    e.textContent=i+1;e.style.left=dots[i][0]*100+'%';e.style.top=dots[i][1]*100+'%';map.appendChild(e);return e});
-  const list=document.createElement('ol');list.className='maplist';
-  labs.forEach((l,i)=>{const li=document.createElement('li');if(l.classList.contains('o'))li.className='o';
-    li.innerHTML='<i>'+(i+1)+'</i><div>'+l.innerHTML+'</div>';list.appendChild(li)});
-  st.after(list);
-  const statik=()=>H.reduce||narrow.matches;
-  const setMode=()=>{
-    const on=statik();
-    flow.classList.toggle('mapgo',!on); flow.classList.toggle('mapstatic',on);
-    if(on){win.style.clipPath='';win.style.opacity='';map.style.transform='';map.style.width='';marks.concat(labs).forEach(e=>e.classList.add('on'))}
-  };
-  setMode(); narrow.addEventListener('change',setMode);
-  {
-    const tick=()=>{
-      const vw=innerWidth, vh=innerHeight;
-      /* 流程線：每一列畫到哪，看它離視窗 62% 高度多遠 */
-      if(!H.reduce)tls.forEach(li=>{const r=li.getBoundingClientRect(),f=clamp((vh*.62-r.top)/Math.max(r.height,1));
-        li.style.setProperty('--f',f.toFixed(3)); li.classList.toggle('lit',f>.04)});
-      if(statik())return;
-
-      const sr=sp.getBoundingClientRect(), q=clamp((vh-sr.top)/sr.height), m=ease(seg(q,.2,.45));
-      const mh=vh*1.02, mw=mh*2560/1807; map.style.width=mw+'px';
-      const stR=st.getBoundingClientRect(), side=getComputedStyle(slot).display!=='none';
-      let c;
-      if(side){const r=slot.getBoundingClientRect();c={l:r.left,t:Math.max(r.top-stR.top,parseFloat(getComputedStyle(slot).top)),w:r.width,h:r.height}}
-      else c={l:vw*.06,t:vh*.28,w:vw*.88,h:vh*.44};
-      const L=c.l*(1-m), T=c.t*(1-m), W=c.w+(vw-c.w)*m, Hh=c.h+(vh-c.h)*m;
-      win.style.clipPath=`inset(${T}px ${vw-L-W}px ${vh-T-Hh}px ${L}px round ${28*(1-m)}px)`;
-      win.style.opacity=side?1:clamp(m*5);
-
-      /* 地點依序出現；地圖比畫面寬（手機）時，跟著目前的地點平移 */
-      const k=(q-LAB0)/LABSTEP;
-      marks.forEach((g,i)=>{const on=k>=i;g.classList.toggle('on',on);labs[i].classList.toggle('on',on)});
-      head.classList.toggle('on',q>LAB0-.04&&(side||k<.2));
-      const focus=i=>{const l=labs[i],lx=parseFloat(getComputedStyle(l).left)/mw,lw=l.offsetWidth/mw;
-        return (dots[i][0]+(l.classList.contains('l')?lx-lw:lx+lw))/2};
-      let fx=.5;
-      if(mw>vw){const n=marks.length-1,a=Math.min(n,Math.max(0,Math.floor(k))),b=Math.min(n,a+1),t=ease(clamp((k-a-.3)/.5));
-        fx=focus(a)+(focus(b)-focus(a))*(k<0?0:t)}
-      const s=c.h/mh+(1-c.h/mh)*m, FX=.56+(fx-.56)*m, FY=.56-.06*m;
-      let tx=L+W/2-FX*mw*s, ty=T+Hh/2-FY*mh*s;
-      if(mw*s>W)tx=Math.min(L,Math.max(L+W-mw*s,tx));
-      map.style.transform=`translate(${tx.toFixed(1)}px,${ty.toFixed(1)}px) scale(${s.toFixed(4)})`;
+  const H=window.HM, reel=document.getElementById('reel'), shots=[...reel.querySelectorAll('.shot')], n=shots.length;
+  if(!H.reduce){
+    const run=()=>{
+      const r=reel.getBoundingClientRect(), k=H.clamp(-r.top/(reel.offsetHeight-innerHeight))*n;
+      shots.forEach((s,i)=>{
+        const o=i?H.clamp((k-i+.18)/.36):1, v=H.clamp((k-i+(i?-.12:.3))/.22), v2=H.clamp((k-i+(i?-.26:.16))/.22);
+        const covered=i<n-1&&k-i>1.18;           // 已被下一張完全蓋住
+        s.style.setProperty('--o',o.toFixed(3));s.style.setProperty('--v',v.toFixed(3));s.style.setProperty('--v2',v2.toFixed(3));
+        s.toggleAttribute('data-hide',o===0||covered);
+      });
     };
-    H.onScroll(tick); tick();
+    H.onScroll(run);run();
   }
 }
 
