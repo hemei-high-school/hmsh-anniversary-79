@@ -6,11 +6,10 @@
 <title>八秩風華｜和美高中 80 週年</title>
 <meta name="description" content="彰化縣立和美高級中學邁向建校八十週年。八十週年特刊徵文，老照片、舊物與故事徵集。">
 <link rel="icon" href="assets/icon-80.svg" type="image/svg+xml">
-<script>/* 主題色試看：網址加 ?tone=indigo／crimson／sepia；選定後把該組寫成預設並移除這行 */{const t=new URLSearchParams(location.search).get("tone");if(/^(indigo|crimson|sepia)$/.test(t))document.documentElement.dataset.tone=t}</script>
-<link rel="stylesheet" href="assets/base.css?v=80e">
+<link rel="stylesheet" href="assets/base.css?v=80f">
 <style>
 /* VOICE  occasion：迎向八十週年，雋永、安靜，像翻一本老相簿
-   IDEA   年輪：79 圈已經長成，第 80 圈是虛線，還在長；老照片裡起了風（assets/livephoto.js）
+   IDEA   年輪：79 圈已經長成，第 80 圈是虛線，還在長；老照片緩慢推近，或只讓樹葉、旗子、人物微微動（assets/livephoto.js）
    PICTURE 滿版老校景＋疊在上面的年輪；人不多，樹、影子、旗子在動
    COLOUR 林綠為主、新芽綠作線、柿橙只給 80 與主要按鈕
    TYPE   標題與題字 Noto Serif TC 700（老照片題字直排），內文 Noto Sans TC，數字 Manrope
@@ -31,6 +30,9 @@
 .ph{position:absolute;margin:0;overflow:hidden;background:linear-gradient(150deg,var(--forest-f),var(--deep) 62%,var(--c1))}
 .ph img{width:100%;height:100%;object-fit:cover}
 .live{position:absolute;inset:0;width:100%;height:100%;display:block}
+/* Ken Burns：整張老照片等比例、很慢地推近再退回，不扭動任何局部。只動 scale，不和捲動用的 transform 打架 */
+@media (prefers-reduced-motion:no-preference){.kb{animation:kb 22s ease-in-out infinite alternate}}
+@keyframes kb{from{scale:1}to{scale:1.09}}
 video.live{object-fit:cover;opacity:0;transition:opacity .6s}
 video.live.play{opacity:1}
 .ph.empty::before{content:attr(data-f);position:absolute;right:16px;bottom:14px;font:500 13px var(--num);color:rgba(255,255,255,.6);z-index:2}
@@ -216,7 +218,7 @@ h1{margin:0;font:700 clamp(56px,7.4vw,112px)/1.15 var(--serif);letter-spacing:.0
 
 <header class="hero" id="top">
   <div class="stage">
-    <figure class="ph main" id="heroPic"><img src="img/live-67-yard.jpg" alt="民國 67 年的內操場，兩棵大樹的枝影落在地上" data-live data-focus=".62,.45" style="object-position:62% 45%" data-wind=".74,.14,.44,.30,1.1;.19,.25,.26,.24,1;.50,.86,.42,.15,.55"></figure>
+    <figure class="ph main" id="heroPic"><img src="img/live-67-yard.jpg" alt="民國 67 年的內操場，兩棵大樹的枝影落在地上" class="kb" style="object-position:62% 45%;transform-origin:62% 45%"></figure>
     <svg class="rings" id="rings" aria-hidden="true"></svg>
     <div class="pith" id="pith" aria-hidden="true"><b>0</b><small>週年</small></div>
     <!-- 老照片時間軸：data-y 是第幾週年（＝民國年 − 36；捲到這一年就換上，並停留一下），data-cap 是左下說明。
@@ -251,7 +253,7 @@ h1{margin:0;font:700 clamp(56px,7.4vw,112px)/1.15 var(--serif);letter-spacing:.0
 <section class="reel" id="reel" aria-label="光陰：老校景">
   <div class="reel-in">
     <figure class="shot">
-      <div class="pic"><img src="img/live-62-gate.jpg" alt="民國 62 年的西園路大門" loading="lazy" data-live data-focus=".04,.6" style="object-position:4% 60%"></div>
+      <div class="pic"><img src="img/live-62-gate.jpg" alt="民國 62 年的西園路大門" loading="lazy" class="kb" style="object-position:4% 60%;transform-origin:30% 60%"></div>
       <p class="verse"><span>西園路上，</span><span>多少晨昏由此進。</span></p>
       <figcaption><b>民國 62 年</b>西園路大門</figcaption>
     </figure>
@@ -353,8 +355,8 @@ h1{margin:0;font:700 clamp(56px,7.4vw,112px)/1.15 var(--serif);letter-spacing:.0
   </div>
 </footer>
 
-<script src="assets/site.js?v=80e"></script>
-<script src="assets/livephoto.js?v=80e"></script>
+<script src="assets/site.js?v=80f"></script>
+<script src="assets/livephoto.js?v=80f"></script>
 <script>
 {
   const H=window.HM, hero=document.querySelector('.hero'), nav=document.querySelector('.nav');

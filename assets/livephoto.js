@@ -1,5 +1,6 @@
 /* 起風的老照片：在 <img data-live> 上疊一層 WebGL 畫布，讓照片裡的枝葉、旗子、影子輕輕動，
-   校舍不動；再加上很慢的推近、雲影飄過、滑鼠移動時的前後景視差。
+   校舍不動；再加上很慢的推近、雲影飄過。
+   注意：data-wind 的範圍不可碰到建築，否則牆面會跟著扭。建築為主的照片不要用這支，改用 class="kb"（index.html）。
 
    data-wind="cx,cy,rx,ry,amp; …"  會動的橢圓區域（最多 4 個）。座標是照片比例 0–1，左上角為 0,0；
                                    amp 是擺動強度，1 為一般樹枝，旗子可到 1.6，地上影子約 .5。
@@ -10,7 +11,7 @@
   if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   const VS='attribute vec2 p;varying vec2 v;void main(){v=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0.,1.);}';
   const FS=`precision highp float;
-varying vec2 v;uniform sampler2D tex;uniform vec2 cov,foc,ptr;uniform float t,asp;uniform vec4 w[4];uniform float amp[4];
+varying vec2 v;uniform sampler2D tex;uniform vec2 cov,foc;uniform float t,asp;uniform vec4 w[4];uniform float amp[4];
 #if NP>0
 uniform vec3 pp[NP];uniform vec2 band;
 #endif
@@ -18,8 +19,6 @@ void main(){
   float zoom=1.05+.035*sin(t*.07);
   vec2 uv=foc*(1.-cov)+v*cov;
   uv=(uv-.5)/zoom+.5;
-  float near=smoothstep(.45,1.,uv.y);
-  uv+=ptr*mix(-.004,.010,near);
   float m=0.;
   for(int i=0;i<4;i++){float d=length((uv-w[i].xy)/w[i].zw);m+=amp[i]*(1.-smoothstep(.35,1.,d));}
   float gust=.55+.45*sin(t*.31+uv.x*2.)*sin(t*.17+1.);
@@ -50,8 +49,7 @@ void main(){
   gl_FragColor=vec4(c,1.);
 }`;
   const all=[];
-  let px=0,py=0,sx=0,sy=0,raf=0,last=0;
-  addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){px=e.clientX/innerWidth*2-1;py=e.clientY/innerHeight*2-1}},{passive:true});
+  let raf=0,last=0;
 
   function make(img){
     const cv=document.createElement('canvas');cv.setAttribute('aria-hidden','true');cv.className='live';
@@ -74,13 +72,13 @@ void main(){
     gl.uniform2fv(u('foc'),(img.dataset.focus||'.5,.5').split(',').map(Number));
     if(pe.length){gl.uniform3fv(u('pp'),new Float32Array(pe.flat()));
       gl.uniform2f(u('band'),Math.min(...pe.map(k=>k[1]-k[2]*1.35)),Math.max(...pe.map(k=>k[1]+k[2]*.25)))}
-    const U={t:u('t'),cov:u('cov'),ptr:u('ptr')}, o={on:false,img};
+    const U={t:u('t'),cov:u('cov')}, o={on:false,img};
     const size=()=>{
       const w=img.offsetWidth,h=img.offsetHeight,d=Math.min(devicePixelRatio||1,1.5);if(!w||!h)return;
       cv.width=Math.round(w*d);cv.height=Math.round(h*d);gl.viewport(0,0,cv.width,cv.height);
       const a=w/h;gl.uniform2f(U.cov,Math.min(1,a/ia),Math.min(1,ia/a));
     };
-    o.draw=t=>{gl.uniform1f(U.t,t);gl.uniform2f(U.ptr,sx,sy);gl.drawArrays(gl.TRIANGLES,0,3)};
+    o.draw=t=>{gl.uniform1f(U.t,t);gl.drawArrays(gl.TRIANGLES,0,3)};
     cv.addEventListener('webglcontextlost',()=>{o.dead=true;cv.remove()});
     img.after(cv);size();new ResizeObserver(size).observe(img);
     new IntersectionObserver(es=>{o.on=es[es.length-1].isIntersecting;if(o.on&&!raf)raf=requestAnimationFrame(loop)}).observe(img);
@@ -92,7 +90,6 @@ void main(){
     const live=all.filter(o=>o.on&&!o.dead);if(!live.length)return;
     raf=requestAnimationFrame(loop);
     if(now-last<32)return;last=now;
-    sx+=(px-sx)*.05;sy+=(py-sy)*.05;
     live.forEach(o=>{if(!o.img.closest('[data-hide]'))o.draw(now/1000)});
   }
   document.querySelectorAll('img[data-live]').forEach(i=>{

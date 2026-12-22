@@ -9,8 +9,8 @@
 | `index.html` | 網頁：首屏年輪、光陰（老校景）、這一年、徵稿、頁尾意見調查 |
 | `visual-guidelines.html` | 視覺規範：年輪意象、色彩、字體、線條、動態 |
 | `assets/site.js` | 年輪產生器、依序進場、視差 |
-| `assets/base.css` | 共用色彩與字體變數 |
-| `assets/livephoto.js` | 起風的老照片：`<img data-live>` 上疊 WebGL 畫布，只讓 `data-wind` 圈出的枝葉、旗子、影子輕輕動；不支援 WebGL 或減少動態時顯示原圖 |
+| `assets/base.css` | 共用色彩與字體變數。預設是 80 週年黛藍；79 週年的綠用 `<html data-tone="79">` |
+| `assets/livephoto.js` | 起風的老照片：`<img data-live>` 上疊 WebGL 畫布，只讓 `data-wind` 圈出的枝葉、`data-people` 標出的人物輕輕動（範圍不可碰到建築）；建築為主的照片改用 `class="kb"` 緩慢推近；不支援 WebGL 或減少動態時顯示原圖 |
 | `img/live-67-hall.mp4` | 「光陰」第二張的旗幟飄揚影片，疊在同名照片上；做法與重跑方式見 `tools/flags/README.md` |
 | `img/live-<民國年>-*.jpg` | 會動的大張老校景：67-yard 是首屏，62-gate、67-hall、82-shade 是「光陰」段 |
 | `img/era-<民國年>.jpg` | 老照片時間軸；`index.html` 的 `data-y`＝民國年 − 36、`data-cap` 寫地點 |

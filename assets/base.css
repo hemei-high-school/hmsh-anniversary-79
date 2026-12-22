@@ -3,6 +3,21 @@
 
 :root{
   color-scheme:light dark;
+  /* 80 週年：黛藍取自民國 67 年老窗框，配金色細線與橙色按鈕。
+     --sh 是照片壓暗與陰影的顏色（RGB）；--night 最深的底；--c1–4／--a1–4 是四張徵稿卡的底色與強調色 */
+  --paper:light-dark(#fbf8f1,#0d141d);--mist:light-dark(#eeebe1,#151f2b);--line:light-dark(#ddd6c6,#2a3644);
+  --ink:light-dark(#1a2430,#e6e9ee);--soft:light-dark(#566170,#a9b4c0);
+  --forest:light-dark(#1f4468,#9cc3e6);--forest-f:#1f4468;--deep:#10273f;--night:#0a1624;--sh:8 20 34;
+  --ringc:#cfae6d;--ember:#ee7a35;--ember-t:light-dark(#b9500f,#ffa069);--title:light-dark(#1b3b5a,#e6e9ee);
+  --c1:#1b3f62;--a1:#a9d0f0;--c2:#64301a;--a2:#ffb285;--c3:#47401f;--a3:#e8d491;--c4:#26384a;--a4:#ecd9b4;
+  --sprout:#cfae6d;
+  --ease:cubic-bezier(.2,.7,.2,1);
+  --sans:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+  --serif:"Noto Serif TC","Songti TC","PMingLiU",serif;
+  --num:"Manrope","Noto Sans TC",system-ui,sans-serif;
+}
+/* 79 週年的綠，只給 promo/ 裡 79 週年的 banner 用：<html data-tone="79"> */
+:root[data-tone="79"]{
   --paper:light-dark(#ffffff,#0b1711);
   --mist:light-dark(#eef4ec,#122119);
   --line:light-dark(#d5e2d3,#26392c);
@@ -19,30 +34,7 @@
   --ember:#f26a1b;
   --ember-t:light-dark(#c24f0b,#ff9a5c);
   --title:light-dark(#0e5a32,#e4eee6);
-  --ease:cubic-bezier(.2,.7,.2,1);
-  --sans:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
-  --serif:"Noto Serif TC","Songti TC","PMingLiU",serif;
-  --num:"Manrope","Noto Sans TC",system-ui,sans-serif;
 }
-/* 主題色候選 */
-:root[data-tone=indigo]{ /* 黛藍：取自民國 67 年老窗框的藍 */
-  --paper:light-dark(#fbf8f1,#0d141d);--mist:light-dark(#eeebe1,#151f2b);--line:light-dark(#ddd6c6,#2a3644);
-  --ink:light-dark(#1a2430,#e6e9ee);--soft:light-dark(#566170,#a9b4c0);
-  --forest:light-dark(#1f4468,#9cc3e6);--forest-f:#1f4468;--deep:#10273f;--night:#0a1624;--sh:8 20 34;
-  --ringc:#cfae6d;--ember:#ee7a35;--ember-t:light-dark(#b9500f,#ffa069);--title:light-dark(#1b3b5a,#e6e9ee);
-  --c1:#1b3f62;--a1:#a9d0f0;--c2:#64301a;--a2:#ffb285;--c3:#47401f;--a3:#e8d491;--c4:#26384a;--a4:#ecd9b4}
-:root[data-tone=crimson]{ /* 棗紅：校名紅字與紅磚 */
-  --paper:light-dark(#fcf8f2,#180e0e);--mist:light-dark(#f3ebe1,#241616);--line:light-dark(#e4d6c8,#3d2827);
-  --ink:light-dark(#2b1a19,#f0e6e2);--soft:light-dark(#6d5651,#c0aba5);
-  --forest:light-dark(#7a2226,#eda59b);--forest-f:#7a2226;--deep:#4a1417;--night:#230b0d;--sh:30 9 9;
-  --ringc:#d9a566;--ember:#e8a13c;--ember-t:light-dark(#96590a,#f3bd6c);--title:light-dark(#6e1d21,#f0e6e2);
-  --c1:#6d1f24;--a1:#f6c27a;--c2:#5a3413;--a2:#ffc183;--c3:#3d3a22;--a3:#e3d59a;--c4:#2b3339;--a4:#ecd9b4}
-:root[data-tone=sepia]{ /* 茶褐：老相紙與木頭 */
-  --paper:light-dark(#faf5ea,#17110b);--mist:light-dark(#f0e7d6,#221a12);--line:light-dark(#dfd0b8,#3a2e22);
-  --ink:light-dark(#2c2118,#efe6d8);--soft:light-dark(#6b5a49,#bcab97);
-  --forest:light-dark(#6a4423,#dcb588);--forest-f:#5f3d20;--deep:#3a2513;--night:#1d130a;--sh:26 16 7;
-  --ringc:#d8ab6c;--ember:#e0702a;--ember-t:light-dark(#a94c10,#f79c63);--title:light-dark(#553518,#efe6d8);
-  --c1:#5b3a1e;--a1:#f0c78c;--c2:#6a2c17;--a2:#ffb08a;--c3:#3f4024;--a3:#dcd79a;--c4:#2f3638;--a4:#ecd9b4}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
