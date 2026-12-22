@@ -6,13 +6,14 @@
 <title>八秩風華｜和美高中 80 週年</title>
 <meta name="description" content="彰化縣立和美高級中學邁向建校八十週年。八十週年特刊徵文，老照片、舊物與故事徵集。">
 <link rel="icon" href="assets/icon-80.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="assets/base.css?v=80b">
 <style>
 /* VOICE  occasion：迎向八十週年，雋永、安靜，像翻一本老相簿
    IDEA   年輪：79 圈已經長成，第 80 圈是虛線，還在長；老照片裡起了風（assets/livephoto.js）
    PICTURE 滿版老校景＋疊在上面的年輪；人不多，樹、影子、旗子在動
    COLOUR 林綠為主、新芽綠作線、柿橙只給 80 與主要按鈕
-   TYPE   Noto Sans TC 300 大字、字距放寬；老照片題字用直排
+   TYPE   標題與題字 Noto Serif TC 700（老照片題字直排），內文 Noto Sans TC，數字 Manrope
+   COPY   年輪只用看的，文案不說破
    LAYOUT 桌機：標題左欄、照片收向右側；手機：標題在上、照片收到下半 */
 
 .nav{position:fixed;inset:0 0 auto;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px;padding:0 max(5vw,16px);padding-top:env(safe-area-inset-top,0px);color:#fff;transition:background .4s,color .4s,box-shadow .4s}
@@ -60,8 +61,8 @@
 .pith.full b{color:var(--ember)}
 .copy{position:absolute;z-index:4;left:max(5vw,16px);top:50%;transform:translateY(-50%);width:var(--cw);color:color-mix(in srgb,#fff calc(100% - var(--a)*100%),var(--title))}
 .kicker{margin:0 0 18px;font-size:15px;opacity:.85}
-h1{margin:0;font:300 clamp(56px,7.4vw,112px)/1.1 var(--sans);letter-spacing:.06em;white-space:nowrap}
-.sub{margin:22px 0 0;font:300 clamp(20px,2.1vw,28px)/1.45 var(--sans);letter-spacing:.06em}
+h1{margin:0;font:700 clamp(56px,7.4vw,112px)/1.15 var(--serif);letter-spacing:.06em;white-space:nowrap}
+.sub{margin:20px 0 0;font:600 clamp(20px,2vw,27px)/1.55 var(--serif);letter-spacing:.06em}
 .sub,.when{text-wrap:balance}
 .when{margin:22px 0 0;font-size:17px;line-height:1.9;opacity:.92;max-width:24em}
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
@@ -117,7 +118,7 @@ h1{margin:0;font:300 clamp(56px,7.4vw,112px)/1.1 var(--sans);letter-spacing:.06e
 .shot .pic img{width:100%;height:100%;object-fit:cover}
 .shot::after{content:"";position:absolute;inset:0;background:linear-gradient(270deg,rgba(4,20,12,.88),rgba(4,20,12,.6) 24%,rgba(4,20,12,0) 56%),linear-gradient(0deg,rgba(4,20,12,.5),rgba(4,20,12,0) 30%)}
 .shot.lt::after{background:linear-gradient(90deg,rgba(4,20,12,.88),rgba(4,20,12,.6) 24%,rgba(4,20,12,0) 56%),linear-gradient(0deg,rgba(4,20,12,.5),rgba(4,20,12,0) 30%)}
-.verse{position:absolute;z-index:2;right:max(7vw,28px);top:50%;margin:0;writing-mode:vertical-rl;font:300 clamp(26px,3.1vw,46px)/1.9 var(--sans);letter-spacing:.22em;text-shadow:0 2px 24px rgba(4,20,12,.6);translate:0 -50%;white-space:nowrap}
+.verse{position:absolute;z-index:2;right:max(7vw,28px);top:50%;margin:0;writing-mode:vertical-rl;font:700 clamp(28px,3.4vw,52px)/1.8 var(--serif);letter-spacing:.18em;text-shadow:0 1px 3px rgba(4,20,12,.5),0 2px 24px rgba(4,20,12,.7);translate:0 -50%;white-space:nowrap}
 .shot.lt .verse{right:auto;left:max(7vw,28px)}
 .verse span{display:block;opacity:var(--v,1);transform:translateY(calc((1 - var(--v,1))*36px))}
 .verse span+span{opacity:var(--v2,1);transform:translateY(calc((1 - var(--v2,1))*36px));padding-inline-start:1.6em}
@@ -150,10 +151,10 @@ h1{margin:0;font:300 clamp(56px,7.4vw,112px)/1.1 var(--sans);letter-spacing:.06e
 .call h2{color:#fff}
 .call .lede{color:rgba(243,239,230,.78)}
 .call .kicker{color:rgba(243,239,230,.72);letter-spacing:.06em}
-.call h2{margin-left:-.5em}
+.call h2{margin-left:-.5em;font-family:var(--serif)}
 .call .motto span{display:inline-block}
 .call .lede{text-wrap:pretty}
-.call .motto{margin:.2em 0 1.4em;font:300 clamp(20px,2vw,28px)/1.5 var(--sans);letter-spacing:.08em;color:#f3efe6}
+.call .motto{margin:.2em 0 1.4em;font:600 clamp(20px,2vw,28px)/1.6 var(--serif);letter-spacing:.08em;color:#f3efe6}
 .calls{display:grid;gap:20px;margin-top:clamp(40px,5vw,72px)}
 .cl{--bg:#0d4a2b;--acc:#a6d65a;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.45fr) 190px;gap:clamp(24px,3.5vw,56px);align-items:start;padding:clamp(28px,3.4vw,52px);border-radius:32px;background:var(--bg);box-shadow:0 -24px 60px -30px rgba(0,0,0,.7)}
 .cl.a{--bg:#5b2a10;--acc:#ffab73}
@@ -161,7 +162,7 @@ h1{margin:0;font:300 clamp(56px,7.4vw,112px)/1.1 var(--sans);letter-spacing:.06e
 .cl.r{--bg:#1d2f34;--acc:#e9d6b0}
 .no{display:block;font:200 clamp(44px,4.4vw,64px)/1 var(--num);color:var(--acc);letter-spacing:-.03em}
 .cl .who{margin:16px 0 6px;font-size:15px;font-weight:500;color:var(--acc);letter-spacing:.08em}
-.cl .theme{margin:0;font:300 clamp(24px,2.3vw,34px)/1.35 var(--sans);letter-spacing:.04em;color:#fff;text-wrap:balance}
+.cl .theme{margin:0;font:700 clamp(24px,2.3vw,34px)/1.4 var(--serif);letter-spacing:.04em;color:#fff;text-wrap:balance}
 .cl-b>p{margin:0;color:rgba(243,239,230,.9)}
 .cl .spec{margin:20px 0 0;border-top:1px solid rgba(255,255,255,.16);font-size:15px}
 .cl .spec div{display:grid;grid-template-columns:3.2em minmax(0,1fr);gap:12px;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.16)}
@@ -231,7 +232,7 @@ h1{margin:0;font:300 clamp(56px,7.4vw,112px)/1.1 var(--sans);letter-spacing:.06e
     <div class="copy" data-stagger>
       <p class="kicker" data-r data-manual>彰化縣立和美高級中學・迎向建校八十週年</p>
       <h1 data-r data-manual>八秩風華</h1>
-      <p class="sub" data-r data-manual>七十九圈年輪已成，第八十圈待你落筆</p>
+      <p class="sub" data-r data-manual>七十九載弦歌未輟，八十華章待君落筆</p>
       <p class="when" data-r data-manual>和高八十週年特刊，徵求你的文章、老照片與舊物故事。</p>
       <div class="cta" data-r data-manual>
         <a class="btn alt" href="#call">為特刊投稿<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
@@ -239,7 +240,7 @@ h1{margin:0;font:300 clamp(56px,7.4vw,112px)/1.1 var(--sans);letter-spacing:.06e
       </div>
     </div>
     <p class="capt" aria-live="off"><b id="capY">民國 37 年</b><span id="capT"></span></p>
-    <div class="cue" aria-hidden="true"><span>往下捲動，細數年輪</span><i></i></div>
+    <div class="cue" aria-hidden="true"><span>往下捲動，走進舊時光</span><i></i></div>
   </div>
 </header>
 
@@ -269,7 +270,7 @@ h1{margin:0;font:300 clamp(56px,7.4vw,112px)/1.1 var(--sans);letter-spacing:.06e
     <header class="nowhead" data-stagger>
       <p class="nowk" data-r><span>79</span><i></i><span class="o">80</span></p>
       <h2 id="now-h" data-r>這一年，在和高</h2>
-      <p class="lede" data-r>第 79 圈已經長成，第 80 圈從這裡開始。</p>
+      <p class="lede" data-r>舊歲方收，新篇待啟。</p>
     </header>
     <div class="gal" data-stagger>
       <div class="col" data-speed="-.05"><figure class="ph" data-r><img src="img/g-run.jpg" alt="運動會上全力衝刺的選手" loading="lazy" width="933" height="1400"></figure></div>
@@ -323,7 +324,7 @@ h1{margin:0;font:300 clamp(56px,7.4vw,112px)/1.1 var(--sans);letter-spacing:.06e
   <div class="wrap">
     <div data-stagger>
       <h2 data-r>一起把和高的故事寫下去</h2>
-      <p class="lede" data-r>一篇文章、一張老照片，都是和高年輪裡的一道線。</p>
+      <p class="lede" data-r>一篇文章、一張老照片，都是和高歲月裡的一頁。</p>
     </div>
     <div class="cta">
       <a class="btn alt" href="https://forms.gle/qvtaKhnR7yJoi1aw7" target="_blank" rel="noopener">徵文投稿</a>
@@ -349,8 +350,8 @@ h1{margin:0;font:300 clamp(56px,7.4vw,112px)/1.1 var(--sans);letter-spacing:.06e
   </div>
 </footer>
 
-<script src="assets/site.js"></script>
-<script src="assets/livephoto.js"></script>
+<script src="assets/site.js?v=80b"></script>
+<script src="assets/livephoto.js?v=80b"></script>
 <script>
 {
   const H=window.HM, hero=document.querySelector('.hero'), nav=document.querySelector('.nav');
