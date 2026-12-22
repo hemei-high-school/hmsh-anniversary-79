@@ -30,6 +30,8 @@
 .ph{position:absolute;margin:0;overflow:hidden;background:linear-gradient(150deg,#16703f,#08321c 62%,#0f4a2a)}
 .ph img{width:100%;height:100%;object-fit:cover}
 .live{position:absolute;inset:0;width:100%;height:100%;display:block}
+video.live{object-fit:cover;opacity:0;transition:opacity .6s}
+video.live.play{opacity:1}
 .ph.empty::before{content:attr(data-f);position:absolute;right:16px;bottom:14px;font:500 13px var(--num);color:rgba(255,255,255,.6);z-index:2}
 .main{inset:0;z-index:1;clip-path:inset(calc(var(--a)*12svh) calc(var(--a)*5vw) calc(var(--a)*12svh) calc(var(--a)*47vw) round calc(var(--a)*28px))}
 .main :is(img,.live){transform:scale(calc(1.12 - var(--a)*.12))}
@@ -253,7 +255,7 @@ h1{margin:0;font:700 clamp(56px,7.4vw,112px)/1.15 var(--serif);letter-spacing:.0
       <figcaption><b>民國 62 年</b>西園路大門</figcaption>
     </figure>
     <figure class="shot lt">
-      <div class="pic"><img src="img/live-67-hall.jpg" alt="民國 67 年的校門入口，圓環上一排國旗" loading="lazy" data-live data-focus=".5,.62" style="object-position:50% 62%" data-wind=".26,.67,.16,.12,1.7;.50,.65,.14,.12,1.7;.78,.67,.14,.12,1.7;.52,.55,.08,.10,.5"></div>
+      <div class="pic"><img src="img/live-67-hall.jpg" alt="民國 67 年的校門入口，圓環上一排國旗隨風飄揚" loading="lazy" style="object-position:50% 62%"><video class="live" data-src="img/live-67-hall.mp4?v=80c" style="object-position:50% 62%" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></div>
       <p class="verse"><span>旗影輕揚，</span><span>猶記少年初到時。</span></p>
       <figcaption><b>民國 67 年</b>校門入口</figcaption>
     </figure>
@@ -422,8 +424,16 @@ h1{margin:0;font:700 clamp(56px,7.4vw,112px)/1.15 var(--serif);letter-spacing:.0
         const covered=i<n-1&&k-i>1.18;           // 已被下一張完全蓋住
         s.style.setProperty('--o',o.toFixed(3));s.style.setProperty('--v',v.toFixed(3));s.style.setProperty('--v2',v2.toFixed(3));
         s.toggleAttribute('data-hide',o===0||covered);
+        const vd=s.querySelector('video');
+        if(vd){
+          /* 旗幟影片：快捲到「光陰」時才下載，看得到才播；不能自動播放（例如省電模式）就留著底下的原照片 */
+          if(!vd.src&&r.top<innerHeight*1.5&&r.bottom>0)vd.src=vd.dataset.src;
+          const see=vd.src&&o>0&&!covered&&r.top<innerHeight&&r.bottom>0;
+          if(see&&vd.paused)vd.play().catch(()=>{}); else if(!see&&!vd.paused)vd.pause();
+        }
       });
     };
+    reel.querySelectorAll('video').forEach(v=>v.addEventListener('playing',()=>v.classList.add('play')));
     H.onScroll(run);run();
   }
 }
