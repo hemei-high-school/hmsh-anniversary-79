@@ -15,8 +15,9 @@
 | `img/live-<民國年>-*.jpg` | 會動的大張老校景：67-yard 是首屏，62-gate、67-hall、82-shade 是「光陰」段 |
 | `img/era-<民國年>.jpg` | 老照片時間軸；`index.html` 的 `data-y`＝民國年 − 36、`data-cap` 寫地點 |
 | `img/now-*.jpg`、`img/g-*.jpg` | 時間軸終點的「現在」照片、「這一年，在和高」照片牆 |
-| `promo/banner-2000x400.html`／`.png` | 學校網站用 banner（紙雕年輪版）；年輪形狀沿用 `assets/site.js`。改完 HTML 執行 `promo/render.sh` 重新截成 PNG（需本機 Google Chrome，尺寸從檔名讀取）；高解析螢幕用 `SCALE=2 promo/render.sh banner-2000x400.html` 輸出 `@2x`（4000×800） |
-| `promo/footer-dawn-2400x800.html`／`.png`、`promo/footer-school-site.snippet.html` | 學校網站 footer「迎向 80」：紙雕山丘＋山後升起的橘色太陽＋通往太陽的虛線小路，加高版讓山丘壓住頁面底部（banner 是走過的 79 年，footer 是將來的第 80 年）。背景圖已上傳到學校網站 `open_files/圖書館/資媒組/網站用圖/footer-79.jpg`（@2x 轉 JPG 品質 82：`magick X@2x.png -strip -interlace JPEG -quality 82 X.jpg`），snippet 已填入該網址（中文路徑以百分比編碼） |
+| `promo/banner-80-2000x400.html`、`promo/footer-80-2400x800.html`、`promo/footer-80-school-site.snippet.html` | **目前版本**：80 週年黛藍的學校網站 banner 與 footer。產圖同下一列；交付用 @2x 轉 JPG 品質 82。樹心避開學校網站輪播的左右箭頭（約在寬度 7%、92%） |
+| `promo/banner-2000x400.html`／`.png` | 79 週年（舊）：學校網站用 banner（紙雕年輪版）；年輪形狀沿用 `assets/site.js`。改完 HTML 執行 `promo/render.sh` 重新截成 PNG（需本機 Google Chrome，尺寸從檔名讀取）；高解析螢幕用 `SCALE=2 promo/render.sh banner-2000x400.html` 輸出 `@2x`（4000×800） |
+| `promo/footer-dawn-2400x800.html`／`.png`、`promo/footer-school-site.snippet.html` | 79 週年（舊）：學校網站 footer「迎向 80」：紙雕山丘＋山後升起的橘色太陽＋通往太陽的虛線小路，加高版讓山丘壓住頁面底部（banner 是走過的 79 年，footer 是將來的第 80 年）。背景圖已上傳到學校網站 `open_files/圖書館/資媒組/網站用圖/footer-79.jpg`（@2x 轉 JPG 品質 82：`magick X@2x.png -strip -interlace JPEG -quality 82 X.jpg`），snippet 已填入該網址（中文路徑以百分比編碼） |
 
 照片一律用 `tools/web_photo.py` 轉成 JPG 品質 80 並移除 EXIF（含 GPS）；原始檔留在 Drive `115校慶-行銷/校景變遷`、`精彩照片`。
 
